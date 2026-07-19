@@ -1,0 +1,56 @@
+{
+  "characters": {
+    "player": {
+      "id": "player",
+      "name": "主角",
+      "description": "三年前在北边废墟被发现的昏迷者，手中攥着残破镜片。",
+      "is_player": true,
+      "base_stats": {
+        "max_hp": 100,
+        "attack_damage": 15,
+        "damage_reduction": 0,
+        "movement_speed": 200,
+        "attack_speed": 100,
+        "crit_chance": 5,
+        "crit_damage": 50,
+        "hp_regen": 0
+      },
+      "equipment_slots": ["weapon", "armor", "accessory"],
+      "skill_slots": 3,
+      "can_be_sacrificed": false
+    },
+    "alan": {
+      "id": "alan",
+      "name": "阿兰",
+      "description": "阿嬷的女儿，向往外面的世界。刚加入队伍，战斗经验不足。",
+      "is_player": false,
+      "base_stats": {
+        "max_hp": 80,
+        "attack_damage": 8,
+        "damage_reduction": 0,
+        "movement_speed": 190,
+        "attack_speed": 100,
+        "crit_chance": 5,
+        "crit_damage": 50,
+        "hp_regen": 0
+      },
+      "equipment_slots": ["weapon", "armor", "accessory"],
+      "skill_slots": 3,
+      "can_be_sacrificed": true,
+      "affinity": {
+        "level": 0,
+        "exp": 0,
+        "exp_to_next": 20
+      },
+      "principle": "freedom",
+      "join_condition": "quest:revenge_blade",
+      "behavior": "follow_and_fight"
+    }
+  },
+  "affinity_levels": [
+    {"level": 0, "exp_min": 0, "exp_max": 19, "title": "初识", "reward": ""},
+    {"level": 1, "exp_min": 20, "exp_max": 49, "title": "同行", "reward": "unlock_passive"},
+    {"level": 2, "exp_min": 50, "exp_max": 79, "title": "信赖", "reward": "unlock_slot"},
+    {"level": 3, "exp_min": 80, "exp_max": 100, "title": "羁绊", "reward": "hidden_story"}
+  ]
+}

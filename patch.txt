@@ -1,0 +1,86 @@
+文件: scenes/Main.tscn
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/Player.gd" id=1]
+
+[node name="Player" type="CharacterBody2D"]
+position = Vector2(640, 360)
+script = ExtResource(1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 0)
+shape = SubResource(1)
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, -8)
+scale = Vector2(1.5, 1.5)
+texture = null
+centered = true
+modulate = Color(1, 1, 1, 1)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+enabled = true
+
+# 添加一个红色方块，无论如何都会显示
+[node name="ColorRect" type="ColorRect" parent="."]
+position = Vector2(100, 100)
+size = Vector2(100, 100)
+color = Color(1, 0, 0, 1)
+
+[sub_resource type="RectangleShape2D" id=1]
+size = Vector2(24, 32)
+
+---
+文件: scripts/Player.gd
+extends CharacterBody2D
+
+@export var speed: float = 200.0
+@export var jump_velocity: float = -400.0
+
+var gravity: float = ProjectSettings.get_setting("physics/2d/default_gravity")
+
+func _physics_process(delta: float) -> void:
+    var direction: float = Input.get_axis("move_left", "move_right")
+    velocity.x = direction * speed
+    if Input.is_action_just_pressed("move_jump") and is_on_floor():
+        velocity.y = jump_velocity
+    if not is_on_floor():
+        velocity.y += gravity * delta
+    move_and_slide()
+
+---
+文件: project.godot
+; Engine configuration file.
+config_version=5
+
+[application]
+
+config/name="镜弑"
+config/description=""
+config/version="0.0.1"
+run/main_scene="res://scenes/Main.tscn"
+config/features=PackedStringArray("4.7", "Forward Plus")
+config/icon="res://icon.svg"
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/size/mode=2
+window/stretch/mode="canvas_items"
+window/stretch/aspect="keep"
+
+[input]
+
+move_left={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"key_label":0,"key_code":65,"physical_key_code":0,"key_echo":false,"pressed":false,"shift_pressed":false,"alt_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"command_or_control_pressed":false,"canceled":false)]
+}
+move_right={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"key_label":0,"key_code":68,"physical_key_code":0,"key_echo":false,"pressed":false,"shift_pressed":false,"alt_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"command_or_control_pressed":false,"canceled":false)]
+}
+move_jump={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"key_label":0,"key_code":32,"physical_key_code":0,"key_echo":false,"pressed":false,"shift_pressed":false,"alt_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"command_or_control_pressed":false,"canceled":false)]
+}

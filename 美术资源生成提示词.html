@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>美术资源生成提示词约束文档</title>
+<style>
+  body { font-family: "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; max-width: 960px; margin: 0 auto; padding: 24px; background: #1a1d24; color: #d4d8e0; line-height: 1.7; }
+  h1 { color: #fbbf24; border-bottom: 2px solid #3a4257; padding-bottom: 10px; }
+  h2 { color: #7c5cff; margin-top: 36px; border-left: 4px solid #7c5cff; padding-left: 12px; }
+  h3 { color: #4dcc6e; margin-top: 24px; }
+  table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+  th, td { border: 1px solid #3a4257; padding: 8px 12px; text-align: left; }
+  th { background: #2a2f3a; color: #fbbf24; }
+  td { background: #22262f; }
+  code { background: #2a2f3a; padding: 2px 6px; border-radius: 3px; color: #fbbf24; font-size: 0.9em; }
+  pre { background: #15171c; border: 1px solid #3a4257; border-radius: 6px; padding: 16px; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word; }
+  pre code { background: none; color: #a8d8ea; padding: 0; }
+  .callout { background: #2a2020; border-left: 4px solid #b33333; padding: 12px 16px; margin: 16px 0; border-radius: 0 6px 6px 0; }
+  .callout.ok { background: #1a2a1a; border-color: #4dcc6e; }
+  .swatch { display: inline-block; width: 16px; height: 16px; border-radius: 3px; vertical-align: middle; margin-right: 4px; border: 1px solid #555; }
+  .prompt-block { background: #1e1e28; border: 1px dashed #7c5cff; border-radius: 6px; padding: 16px; margin: 12px 0; }
+  .prompt-block::before { content: "📋 复制此Prompt"; display: block; color: #7c5cff; font-weight: bold; margin-bottom: 8px; font-size: 0.85em; }
+</style>
+</head>
+<body>
+
+<h1>美术资源生成提示词约束文档</h1>
+<p>本文档定义<code>镜渊词场</code>项目所有AI生成美术资源的风格约束与提示词模板。所有资源必须通过这些约束保证风格统一。</p>
+
+<h2>一、全局风格锚点（不可变）</h2>
+<table>
+  <tr><th>维度</th><th>约束</th><th>禁止</th></tr>
+  <tr><td>风格</td><td>像素艺术 / 16-bit JRPG / 柔和奇幻</td><td>写实3D、高饱和霓虹、油画厚涂</td></tr>
+  <tr><td>饱和度</td><td>中低，柔和暖调</td><td>纯原色、荧光色</td></tr>
+  <tr><td>线条</td><td>圆润手绘感像素，轮廓用最深阴影色非纯黑</td><td>锐利几何硬边（瓦片除外）</td></tr>
+  <tr><td>光影</td><td>左上45°光源，柔光漫射</td><td>强对比硬阴影、全黑阴影</td></tr>
+  <tr><td>氛围</td><td>宁静、神秘、带温度</td><td>血腥、机械、冰冷</td></tr>
+  <tr><td>背景</td><td>透明PNG（alpha通道），无白边锯齿</td><td>纯色绿幕（生成后需处理）、白底</td></tr>
+</table>
+
+<h2>二、限定调色板</h2>
+<p>所有素材必须从以下调色板取色，禁止突兀高饱和。</p>
+<table>
+  <tr><th>用途</th><th>色名</th><th>色值</th><th>预览</th></tr>
+  <tr><td rowspan="3">背景层</td><td>暮蓝</td><td>#3a4257</td><td><span class="swatch" style="background:#3a4257"></span></td></tr>
+  <tr><td>雾灰</td><td>#5a6478</td><td><span class="swatch" style="background:#5a6478"></span></td></tr>
+  <tr><td>暖土</td><td>#d4c4a8</td><td><span class="swatch" style="background:#d4c4a8"></span></td></tr>
+  <tr><td rowspan="4">角色层</td><td>玩家绿</td><td>#4dcc6e</td><td><span class="swatch" style="background:#4dcc6e"></span></td></tr>
+  <tr><td>阿兰粉</td><td>#e699c0</td><td><span class="swatch" style="background:#e699c0"></span></td></tr>
+  <tr><td>怪物红</td><td>#b33333</td><td><span class="swatch" style="background:#b33333"></span></td></tr>
+  <tr><td>NPC米黄</td><td>#ccb280</td><td><span class="swatch" style="background:#ccb280"></span></td></tr>
+  <tr><td rowspan="2">强调色</td><td>品牌紫</td><td>#7c5cff</td><td><span class="swatch" style="background:#7c5cff"></span></td></tr>
+  <tr><td>金色</td><td>#fbbf24</td><td><span class="swatch" style="background:#fbbf24"></span></td></tr>
+  <tr><td rowspan="2">光照</td><td>火炉暖橙</td><td>#ffb866</td><td><span class="swatch" style="background:#ffb866"></span></td></tr>
+  <tr><td>月光冷蓝</td><td>#6b8cd4</td><td><span class="swatch" style="background:#6b8cd4"></span></td></tr>
+</table>
+
+<h2>三、尺寸与布局规范</h2>
+<table>
+  <tr><th>资源类型</th><th>单帧/单瓦尺寸</th><th>备注</th></tr>
+  <tr><td>角色精灵图</td><td>32×48 px（宽×高）</td><td>脚底对齐每帧底部边缘y=48</td></tr>
+  <tr><td>怪物精灵图</td><td>32×32 px（小怪）</td><td>脚底对齐底部</td></tr>
+  <tr><td>瓦片</td><td>32×32 px</td><td>无缝拼接，边缘连续</td></tr>
+  <tr><td>UI图标</td><td>64×64 px</td><td>透明背景</td></tr>
+  <tr><td>背景层</td><td>宽幅（2560×720）</td><td>ParallaxBackground用</td></tr>
+</table>
+
+<h3>角色Spritesheet帧布局（每角色一张图）</h3>
+<pre><code>      帧0  帧1  帧2  帧3  帧4  帧5
+idle  [  ][  ][  ][  ]            ← 4帧 6fps 循环
+run   [  ][  ][  ][  ][  ][  ]   ← 6帧 12fps 循环
+jump  [  ][  ][  ]               ← 3帧 10fps 不循环
+attack[  ][  ][  ][  ]            ← 4帧 15fps 第2帧命中
+hurt  [  ]                        ← 1帧 持续0.3s
+die   [  ][  ][  ][  ]            ← 4帧 8fps 停最后帧</code></pre>
+<div class="callout">
+  <strong>脚底对齐硬指标：</strong>每帧角色脚底必须画在帧底边（y=最大值）。换帧时角色不能上下抖动。违反直接打回。
+</div>
+
+<h2>四、各资源生成Prompt模板</h2>
+
+<h3>4.1 主角（Player）精灵图</h3>
+<p>绿斗篷精灵冒险者，赤褐发，尖耳，单手直剑。森林绿配色。</p>
+<div class="prompt-block">
+<pre><code>[GAME SPRITE SHEET]: Pixel art 16-bit JRPG style sprite sheet of a young male elf adventurer with auburn short hair, pointed ears, green eyes. Wearing a forest green hooded cloak fastened with two gold metal clasps, matching green tunic with geometric diamond patterns at the hem, cream tight pants, brown leather double belt with gold buckle, knee-high dark brown boots. Holding a single-handed silver straight sword with gold guard. 
+
+Layout: 6 rows × 6 columns grid of animation frames on transparent background. Each frame 64x96 pixels. Row 1: idle (4 frames, breathing animation, cloak swaying slightly). Row 2: run (6 frames, running cycle, legs alternating, cloak flowing). Row 3: jump (3 frames: crouch, airborne, falling). Row 4: attack (4 frames: windup, slash with sword extended, recover, sheathe). Row 5: hurt (1 frame, recoiling backward). Row 6: die (4 frames: stumble, fall to knees, collapse, lying still).
+
+CRITICAL: Feet aligned to bottom edge of every frame. Consistent proportions across all frames. Left-upper 45 degree light source. Limited muted palette: forest green #4A7C59, dark green #2F4F2F, auburn #CD853F, brown leather #8B4513, gold #DAA520, silver #E8E8E8, skin #F5DEB3. NO anti-aliasing, crisp pixel edges. Transparent background PNG. Soft fantasy atmosphere, warm lighting.</code></pre>
+</div>
+
+<h3>4.2 怪物（Enemy）精灵图</h3>
+<p>黑狼人，肌肉发达，猩红眼，利爪。深灰配色。</p>
+<div class="prompt-block">
+<pre><code>[GAME SPRITE SHEET]: Pixel art 16-bit dark fantasy style sprite sheet of a muscular black werewolf monster. Humanoid wolf with dark gray-black fur #2A2A2A, glowing crimson red eyes #FF0000, bared white fangs, spiky dark mane pointing backward, powerful build with defined muscles, clawed paws with bone-colored tips #D4B494, wolf tail curving upward. Standing on two legs, beast-like reverse-jointed hind legs.
+
+Layout: 5 rows × 6 columns grid on transparent background. Each frame 64x64 pixels. Row 1: idle (4 frames, breathing, tail swaying). Row 2: walk (6 frames, quadrupedal-leaning gait). Row 3: attack (4 frames: rear back, lunge with claws extended, slash follow-through, recover). Row 4: hurt (1 frame, flinching). Row 5: die (4 frames: stagger, collapse forward, dissolve).
+
+CRITICAL: Feet aligned to bottom edge of every frame. Consistent muscle proportions. Left-upper light source. Limited palette: dark gray #2A2A2A, shadow black #151515, highlight gray #454545, crimson eye #FF0000, fang white #F0F0E0, claw bone #D4B494. NO anti-aliasing. Crisp pixel edges. Transparent background PNG. Menacing but not gory.</code></pre>
+</div>
+
+<h3>4.3 阿兰（Companion）精灵图</h3>
+<p>白甲精灵女骑士，淡金发，蓝宝石腰带，细剑。圣洁优雅。</p>
+<div class="prompt-block">
+<pre><code>[GAME SPRITE SHEET]: Pixel art 16-bit JRPG style sprite sheet of a female elf paladin knight. Long pale blonde hair to waist, pointed elf ears, amber eyes, gentle expression. Wearing white holy plate armor with chainmail underneath, white hooded cloak draped from shoulders, brown leather double belt with blue sapphire gem centerpiece, white skirt armor with side plates, white knee-high boots with separate knee guards, white gauntlets. Holding a slender rapier sword.
+
+Layout: 6 rows × 6 columns grid on transparent background. Each frame 64x96 pixels. Row 1: idle (4 frames, breathing, cloak and hair swaying). Row 2: run (6 frames, elegant running, skirt armor bouncing). Row 3: jump (3 frames: leap up, apex, descend). Row 4: attack (4 frames: rapier thrust, lunge, withdraw, guard). Row 5: hurt (1 frame, stagger). Row 6: die (4 frames: kneel, fall, still).
+
+CRITICAL: Feet aligned to bottom edge. Consistent armor design across frames. Left-upper light source. Limited palette: white #FAFAFA, shadow gray-purple #C8C8D8, skin #F5D5C5, blonde #F0E6D6, sapphire blue #5B9BD5, leather brown #8B6F47, silver #FFFFFF. NO anti-aliasing. Crisp pixel edges. Transparent background PNG. Noble sacred atmosphere.</code></pre>
+</div>
+
+<h3>4.4 奶奶（Grandma NPC）精灵图</h3>
+<p>和蔼老妇人，灰发发髻，朴素长裙。米黄暖色。</p>
+<div class="prompt-block">
+<pre><code>[GAME SPRITE SHEET]: Pixel art 16-bit JRPG style sprite sheet of a kind elderly grandmother NPC. Gray hair in a bun, warm wrinkled face, gentle smile. Wearing a simple cream-yellow long dress with brown shawl over shoulders, white apron, brown walking shoes. Slightly hunched posture, hands clasped in front.
+
+Layout: 2 rows × 4 columns grid on transparent background. Each frame 64x80 pixels. Row 1: idle (4 frames, gentle breathing, shawl swaying). Row 2: talk (3 frames, gesture variations).
+
+CRITICAL: Feet aligned to bottom edge. Consistent proportions. Left-upper light source. Limited palette: cream yellow #ccb280, brown shawl #8B6F47, gray hair #C0C0C0, skin #F5DEB3, apron white #F5F5DC. NO anti-aliasing. Crisp pixel edges. Transparent background PNG. Warm cozy atmosphere.</code></pre>
+</div>
+
+<h3>4.5 地面/草地瓦片集</h3>
+<p>32×32无缝瓦片，室外草地+泥土路径。</p>
+<div class="prompt-block">
+<pre><code>[GAME TILESET]: Pixel art 16-bit style seamless tileset for a 2D platformer ground. 32x32 pixels per tile, arranged in a 4x4 grid (128x128 total). 
+
+Tiles needed: 1. Flat grass top (green, grass blades texture). 2. Dirt below grass (brown earth with small rocks). 3. Pure dirt path (worn earth). 4. Grass corner left. 5. Grass corner right. 6. Stone ground (gray cobblestone). 7. Grass with flowers (small purple and yellow flowers). 8. Dirt with roots.
+
+CRITICAL: Seamless tiling - edges must connect perfectly with no visible seams. Consistent 32px grid alignment. Limited palette: grass green #4dcc6e, dark grass #3a8a4e, dirt brown #8B6F47, dark dirt #5D4A30, stone gray #888888, flower purple #7c5cff, flower yellow #fbbf24. NO anti-aliasing. Crisp pixel edges. Transparent or solid background. Soft fantasy outdoor atmosphere.</code></pre>
+</div>
+
+<h3>4.6 室内瓦片集（村舍地板/墙壁）</h3>
+<div class="prompt-block">
+<pre><code>[GAME TILESET]: Pixel art 16-bit style seamless tileset for a cottage interior. 32x32 pixels per tile, arranged in a 4x4 grid (128x128 total).
+
+Tiles needed: 1. Wood plank floor (horizontal planks, warm brown). 2. Wood floor with rug edge. 3. Stone wall (gray bricks with mortar). 4. Wooden wall (vertical planks). 5. Floor-to-wall transition. 6. Window on wall. 7. Dark corner. 8. Decorated floor (cracked plank).
+
+CRITICAL: Seamless tiling. Consistent 32px grid. Limited palette: warm wood #8B6F47, dark wood #5D3A1A, stone gray #6B6B6B, mortar #4A4A4A, warm light #ffb866. NO anti-aliasing. Crisp pixel edges. Cozy warm interior atmosphere, fireplace lighting.</code></pre>
+</div>
+
+<h2>五、验收检查清单</h2>
+<div class="callout ok">
+  <p>每张生成图必须逐项核对，不通过则重新生成：</p>
+  <p>□ 透明背景（PNG带alpha），无白边锯齿</p>
+  <p>□ 配色在调色板范围内，无突兀高饱和</p>
+  <p>□ 脚底对齐每帧底部边缘（角色）</p>
+  <p>□ 瓦片边缘无缝拼接</p>
+  <p>□ 无抗锯齿模糊，像素锐利</p>
+  <p>□ 帧间比例一致（头身比、装备位置不变形）</p>
+  <p>□ 风格关键词命中：soft fantasy / muted palette / 16-bit pixel art / warm lighting</p>
+</div>
+
+<h2>六、Godot导入设置</h2>
+<pre><code># project.godot 全局设置（像素锐利）
+[rendering]
+textures/canvas_textures/default_texture_filter=0  # Nearest
+
+# 单张图导入设置（Import面板）
+Filter = off (取消勾选)
+Compression = Lossless
+Mipmaps = off</code></pre>
+
+</body>
+</html>

@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://byq8c0j2chp4a"]
+
+[ext_resource type="Script" uid="uid://bdoc6n6ps455a" path="res://scripts/CharacterAnimDemo.gd" id="1_demo"]
+
+[node name="CharacterAnimDemo" type="Node2D" unique_id=403244961]
+script = ExtResource("1_demo")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=924803047]
+position = Vector2(640, 400)
+zoom = Vector2(2, 2)
+
+[node name="Background" type="ColorRect" parent="." unique_id=937759328]
+offset_left = -1000.0
+offset_top = -1000.0
+offset_right = 2000.0
+offset_bottom = 2000.0
+color = Color(0.12, 0.14, 0.18, 1)
+
+[node name="Label" type="Label" parent="." unique_id=915672028]
+offset_left = 200.0
+offset_top = 180.0
+offset_right = 1080.0
+offset_bottom = 250.0
+scale = Vector2(1.5, 1.5)
+text = "A/D 移动  |  Space 跳跃  |  J 攻击  |  机娘部件PNG + 描边shader + 深度着色"
+horizontal_alignment = 1
+vertical_alignment = 1

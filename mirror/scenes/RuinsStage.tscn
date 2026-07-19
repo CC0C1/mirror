@@ -1,0 +1,114 @@
+[gd_scene format=3 uid="uid://d0xodo6gfr1r7"]
+
+[ext_resource type="Script" uid="uid://2oh4hrbviseh" path="res://scripts/RuinsStage.gd" id="1_stage"]
+[ext_resource type="Script" uid="uid://dqhf5u2jxagt8" path="res://characters/player/Player.gd" id="2_player"]
+[ext_resource type="Script" uid="uid://d3vxy0yw3xptq" path="res://characters/enemy/wolf/Enemy.gd" id="3_enemy"]
+[ext_resource type="Script" uid="uid://cdi37o14nr6mx" path="res://characters/npc/grandma/NPC.gd" id="4_npc"]
+[ext_resource type="Script" uid="uid://bvm6ek6qttjxx" path="res://scripts/WordUI.gd" id="5_ui"]
+
+[sub_resource type="RectangleShape2D" id="shape_body"]
+size = Vector2(24, 32)
+
+[sub_resource type="RectangleShape2D" id="shape_attack"]
+size = Vector2(36, 32)
+
+[sub_resource type="RectangleShape2D" id="shape_ground"]
+size = Vector2(2560, 40)
+
+[sub_resource type="RectangleShape2D" id="shape_wall"]
+size = Vector2(40, 600)
+
+[node name="RuinsStage" type="Node2D" unique_id=1287227686]
+script = ExtResource("1_stage")
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=1213992235]
+position = Vector2(183, 500)
+collision_layer = 9
+collision_mask = 9
+floor_snap_length = 8.0
+script = ExtResource("2_player")
+
+[node name="Body" type="ColorRect" parent="Player" unique_id=873555132]
+offset_left = -12.0
+offset_top = -32.0
+offset_right = 12.0
+mouse_filter = 2
+color = Color(0.4, 0.6, 0.7, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=812413104]
+position = Vector2(0, -16)
+shape = SubResource("shape_body")
+
+[node name="AttackArea" type="Area2D" parent="Player" unique_id=1303635956]
+collision_mask = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player/AttackArea" unique_id=1057335718]
+position = Vector2(24, -16)
+shape = SubResource("shape_attack")
+
+[node name="Monster" type="CharacterBody2D" parent="." unique_id=1625415097]
+position = Vector2(1900, 500)
+floor_snap_length = 8.0
+script = ExtResource("3_enemy")
+
+[node name="Body" type="ColorRect" parent="Monster" unique_id=428844687]
+offset_left = -12.0
+offset_top = -32.0
+offset_right = 12.0
+mouse_filter = 2
+color = Color(0.7, 0.3, 0.3, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Monster" unique_id=587723572]
+position = Vector2(0, -16)
+shape = SubResource("shape_body")
+
+[node name="AttackArea" type="Area2D" parent="Monster" unique_id=602908535]
+collision_mask = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Monster/AttackArea" unique_id=1123287845]
+position = Vector2(24, -16)
+shape = SubResource("shape_attack")
+
+[node name="MemoryGhost" type="Area2D" parent="." unique_id=1090127819]
+position = Vector2(467, 500)
+script = ExtResource("4_npc")
+npc_id = "grandma"
+npc_name = "记忆残影"
+
+[node name="Body" type="ColorRect" parent="MemoryGhost" unique_id=1301389922]
+offset_left = -12.0
+offset_top = -32.0
+offset_right = 12.0
+mouse_filter = 2
+color = Color(0.5, 0.8, 0.9, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MemoryGhost" unique_id=1466562338]
+position = Vector2(0, -16)
+shape = SubResource("shape_body")
+
+[node name="Ground" type="StaticBody2D" parent="." unique_id=434542320]
+position = Vector2(1280, 540)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground" unique_id=2056346381]
+shape = SubResource("shape_ground")
+
+[node name="LeftWall" type="StaticBody2D" parent="." unique_id=864751176]
+position = Vector2(-20, 300)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LeftWall" unique_id=1920967223]
+shape = SubResource("shape_wall")
+
+[node name="RightWall" type="StaticBody2D" parent="." unique_id=926035731]
+position = Vector2(2580, 300)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RightWall" unique_id=453022796]
+shape = SubResource("shape_wall")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1472030773]
+limit_left = 0
+limit_right = 2560
+
+[node name="GlobalUI" type="CanvasLayer" parent="." unique_id=1378698823]
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1806316903]
+script = ExtResource("5_ui")

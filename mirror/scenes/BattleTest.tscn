@@ -1,0 +1,141 @@
+[gd_scene format=3 uid="uid://capejmwstxyy3"]
+
+[ext_resource type="Script" path="res://characters/player/Player.gd" id="1_player"]
+[ext_resource type="Script" path="res://characters/enemy/wolf/Enemy.gd" id="2_enemy"]
+[ext_resource type="Script" uid="uid://bvm6ek6qttjxx" path="res://scripts/WordUI.gd" id="3_wordui"]
+
+[sub_resource type="RectangleShape2D" id="ground_shape"]
+size = Vector2(900, 40)
+
+[sub_resource type="RectangleShape2D" id="wall_shape"]
+size = Vector2(40, 500)
+
+[sub_resource type="RectangleShape2D" id="platform_shape"]
+size = Vector2(120, 16)
+
+[sub_resource type="RectangleShape2D" id="player_shape"]
+size = Vector2(24, 32)
+
+[sub_resource type="RectangleShape2D" id="player_attack_shape"]
+size = Vector2(36, 28)
+
+[sub_resource type="RectangleShape2D" id="enemy_shape"]
+size = Vector2(24, 32)
+
+[sub_resource type="RectangleShape2D" id="enemy_attack_shape"]
+size = Vector2(36, 32)
+
+[node name="Main" type="Node2D" unique_id=1002184889]
+
+[node name="BackgroundColor" type="ColorRect" parent="." unique_id=1385333800]
+offset_right = 800.0
+offset_bottom = 450.0
+mouse_filter = 2
+color = Color(0.08, 0.09, 0.12, 1)
+
+[node name="Ground" type="StaticBody2D" parent="." unique_id=347509682]
+position = Vector2(400, 410)
+
+[node name="GroundColor" type="ColorRect" parent="Ground" unique_id=1825473353]
+offset_left = -450.0
+offset_top = 0.0
+offset_right = 450.0
+offset_bottom = 40.0
+mouse_filter = 2
+color = Color(0.15, 0.15, 0.18, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground" unique_id=57215752]
+shape = SubResource("ground_shape")
+
+[node name="LeftWall" type="StaticBody2D" parent="." unique_id=1862831249]
+position = Vector2(-20, 225)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LeftWall" unique_id=890453406]
+shape = SubResource("wall_shape")
+
+[node name="RightWall" type="StaticBody2D" parent="." unique_id=656421294]
+position = Vector2(820, 225)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RightWall" unique_id=1485816224]
+shape = SubResource("wall_shape")
+
+[node name="Platform1" type="StaticBody2D" parent="." unique_id=206956232]
+position = Vector2(320, 310)
+
+[node name="PlatformColor" type="ColorRect" parent="Platform1" unique_id=1967638378]
+offset_left = -60.0
+offset_top = -8.0
+offset_right = 60.0
+offset_bottom = 8.0
+mouse_filter = 2
+color = Color(0.22, 0.24, 0.32, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform1" unique_id=1328103306]
+shape = SubResource("platform_shape")
+
+[node name="Platform2" type="StaticBody2D" parent="." unique_id=1231049385]
+position = Vector2(560, 250)
+
+[node name="PlatformColor" type="ColorRect" parent="Platform2" unique_id=782607954]
+offset_left = -60.0
+offset_top = -8.0
+offset_right = 60.0
+offset_bottom = 8.0
+mouse_filter = 2
+color = Color(0.22, 0.24, 0.32, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform2" unique_id=205713073]
+shape = SubResource("platform_shape")
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=1603087443]
+position = Vector2(200, 390)
+collision_layer = 9
+collision_mask = 9
+floor_snap_length = 8.0
+script = ExtResource("1_player")
+
+[node name="Body" type="ColorRect" parent="Player" unique_id=378977711]
+offset_left = -12.0
+offset_top = -32.0
+offset_right = 12.0
+offset_bottom = 0.0
+mouse_filter = 2
+color = Color(0.3, 0.8, 0.3, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=972019109]
+position = Vector2(0, -16)
+shape = SubResource("player_shape")
+
+[node name="AttackArea" type="Area2D" parent="Player" unique_id=1177252499]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player/AttackArea" unique_id=643093779]
+position = Vector2(20, 0)
+shape = SubResource("player_attack_shape")
+
+[node name="Enemy" type="CharacterBody2D" parent="." unique_id=654967138]
+position = Vector2(600, 390)
+collision_layer = 1
+collision_mask = 9
+floor_snap_length = 8.0
+script = ExtResource("2_enemy")
+
+[node name="Body" type="ColorRect" parent="Enemy" unique_id=1615634924]
+offset_left = -12.0
+offset_top = -32.0
+offset_right = 12.0
+offset_bottom = 0.0
+mouse_filter = 2
+color = Color(0.7, 0.2, 0.2, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemy" unique_id=245526616]
+position = Vector2(0, -16)
+shape = SubResource("enemy_shape")
+
+[node name="AttackArea" type="Area2D" parent="Enemy" unique_id=120045340]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemy/AttackArea" unique_id=132305001]
+position = Vector2(22, 0)
+shape = SubResource("enemy_attack_shape")
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=2008969719]
+script = ExtResource("3_wordui")

@@ -1,0 +1,133 @@
+{
+  "dialogues": {
+	"wake_up": {
+	  "scene": "机械废墟·苏醒点",
+	  "nodes": [
+		{
+		  "speaker": "记忆残影",
+		  "portrait_side": "left",
+		  "text": "核心重新启动了……你终于醒了。在这里躺了不知多少个周期。",
+		  "next": 1
+		},
+		{
+		  "type": "choice",
+		  "options": [
+			{"text": "这里是……哪里？我又是谁？", "next": 2},
+			{"text": "我的核心……为什么熄灭了？", "next": 2},
+			{"text": "我记得……碎片，散落各处……", "next": 2}
+		  ]
+		},
+		{
+		  "speaker": "记忆残影",
+		  "portrait_side": "left",
+		  "text": "这里是机械坟场——被丢弃者的归宿。你曾是最强的战斗单位，但核心耗尽后被抛弃在此。你的记忆碎成了镜片，散落在废墟各处。",
+		  "actions": ["give_item:shard"],
+		  "next": 3
+		},
+		{
+		  "speaker": "记忆残影",
+		  "portrait_side": "left",
+		  "text": "去废墟里走走吧。那些闪烁的碎片，封存着你失去的过去。找回它们，你才能想起自己为何而战。",
+		  "actions": ["start_quest:first_explore"],
+		  "next": -1
+		}
+	  ]
+	},
+	"revive": {
+	  "scene": "机械废墟·核心重启",
+	  "nodes": [
+		{
+		  "speaker": "记忆残影",
+		  "portrait_side": "left",
+		  "text": "核心过载了……我勉强稳住了你的系统。别再硬撑了。",
+		  "next": 1
+		},
+		{
+		  "speaker": "记忆残影",
+		  "portrait_side": "left",
+		  "text": "我从碎片里提取了残余能量，修复了你的战斗模块。现在，你应该能对付废墟深处那个失控的残骸了。",
+		  "actions": ["give_item:sword", "give_item:armor_cloth", "give_item:potion_heal:3", "give_skill:skill_gale", "give_skill:skill_tough", "give_skill:skill_smash"],
+		  "next": -1
+		}
+	  ]
+	},
+	"get_quest": {
+	  "scene": "机械废墟·苏醒点",
+	  "nodes": [
+		{
+		  "speaker": "记忆残影",
+		  "portrait_side": "left",
+		  "text": "那只失控的机械残骸还在废墟深处游荡。它霸占着一块核心记忆碎片。",
+		  "next": 1
+		},
+		{
+		  "speaker": "记忆残影",
+		  "portrait_side": "left",
+		  "text": "清除它，我就能解锁你更深层的记忆。去吧——找回你失去的力量。",
+		  "actions": ["start_quest:revenge_blade"],
+		  "next": -1
+		}
+	  ]
+	},
+	"alan_join": {
+	  "scene": "机械废墟·残骸旁",
+	  "nodes": [
+		{
+		  "speaker": "同伴碎片",
+		  "portrait_side": "right",
+		  "text": "你居然摧毁了它！……我观察你很久了。",
+		  "next": 1
+		},
+		{
+		  "speaker": "同伴碎片",
+		  "portrait_side": "right",
+		  "text": "我是另一个被丢弃的机甲核心，只剩意识残片了。我的机体早已报废，但……如果你愿意，我可以寄宿在你的系统里，与你同行。",
+		  "next": 2
+		},
+		{
+		  "type": "choice",
+		  "options": [
+			{"text": "一起走吧。我需要同伴。", "next": 3},
+			{"text": "你的意识还稳定吗？", "next": 4}
+		  ]
+		},
+		{
+		  "speaker": "同伴碎片",
+		  "portrait_side": "right",
+		  "text": "很好。我会作为辅助系统运行，不会拖慢你的核心。一起找回我们的过去吧。",
+		  "actions": ["recruit_alan"],
+		  "next": -1
+		},
+		{
+		  "speaker": "同伴碎片",
+		  "portrait_side": "right",
+		  "text": "不稳定……但还能撑住。与其在废墟里慢慢消散，不如拼一次。我相信你能带我走得更远。",
+		  "actions": ["recruit_alan"],
+		  "next": -1
+		}
+	  ]
+	},
+	"grandma_idle": {
+	  "scene": "机械废墟·苏醒点",
+	  "nodes": [
+		{
+		  "speaker": "记忆残影",
+		  "portrait_side": "left",
+		  "text": "废墟深处还有更多碎片。每找回一块，你就能想起更多。小心那些失控的残骸。",
+		  "next": -1
+		}
+	  ]
+	},
+	"alan_idle": {
+	  "scene": "机械废墟",
+	  "nodes": [
+		{
+		  "speaker": "同伴碎片",
+		  "portrait_side": "right",
+		  "text": "与你同行，我的意识似乎也稳定了些。继续走吧。",
+		  "next": -1
+		}
+	  ]
+	}
+  }
+}

@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://dnfp4m2hnvliv"]
+
+[ext_resource type="Script" uid="uid://byvi0bflnqahs" path="res://scripts/HeroAnimTest.gd" id="0_test"]
+[ext_resource type="PackedScene" uid="uid://b02n45rvvsfqb" path="res://scenes/主角.tscn" id="2_hero"]
+
+[node name="HeroAnimTest" type="Node2D" unique_id=55366636]
+script = ExtResource("0_test")
+
+[node name="Hero" parent="." unique_id=1149862300 instance=ExtResource("2_hero")]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=145399947]
+position = Vector2(0, -50)
+zoom = Vector2(3, 3)
+
+[node name="Label" type="Label" parent="." unique_id=1379019952]
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 400.0
+offset_bottom = 160.0
+text = "主角骨骼动画测试
+1=idle 2=walk 3=run
+4=jump_start 5=jump_loop 6=fall
+7=land 8=crouch 9=hurt
+A/D翻转方向"

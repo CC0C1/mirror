@@ -1,0 +1,45 @@
+// 好感度状态机
+class AffinitySystem:
+    int currentLevel = 0
+    int exp = 0
+    List<LevelData> levels = loadLevelsFromConfig()
+
+    // 获取当前等级的任务
+    Task getCurrentTask():
+        return levels[currentLevel].task
+
+    // 获取下一级奖励预览（仅当存在下一级）
+    RewardPreview getNextRewardPreview():
+        if currentLevel + 1 < levels.size():
+            return levels[currentLevel + 1].reward_preview
+        else:
+            return null  // 已满级
+
+    // 检查是否可预览下一级
+    bool canPreviewNextLevel():
+        return currentLevel + 1 < levels.size()
+
+    // 增加经验值，自动判断是否升级
+    void addExp(int amount):
+        exp += amount
+        while currentLevel < levels.size() - 1 and exp >= levels[currentLevel + 1].required_exp:
+            // 升级
+            currentLevel += 1
+            // 解锁新任务
+            unlockTask(levels[currentLevel].task)
+            // 触发升级事件（如UI刷新）
+            onLevelUp(currentLevel)
+
+    // 检查任务是否已完成（由外部调用）
+    void onTaskCompleted():
+        // 任务完成后，自动触发升级检查（经验值已由任务奖励增加）
+        // 但也可通过其他方式增加经验
+        checkLevelUp()
+
+    // 获取当前可显示的任务列表（当前等级任务 + 下一等级奖励预览）
+    DisplayData getDisplayData():
+        DisplayData data
+        data.currentTask = getCurrentTask()
+        data.nextReward = getNextRewardPreview()
+        data.visible = canPreviewNextLevel()
+        return data

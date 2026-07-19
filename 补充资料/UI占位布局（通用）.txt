@@ -1,0 +1,15 @@
+┌──────────────────────────────────────┐
+│  好感度 (Lv.<LEVEL>)                │
+│  经验值: <EXP> / <REQUIRED_EXP>    │
+│                                       │
+│  [当前任务]                          │
+│  <TASK_TITLE>                        │
+│  <TASK_DESCRIPTION>                 │
+│  <TASK_OBJECTIVE>                   │
+│                                       │
+│  下一级奖励预览:                     │
+│  <REWARD_PREVIEW_LABEL>            │
+│  <REWARD_PREVIEW_CONTENT>          │
+│                                       │
+│  [接受任务]  [稍后再说]             │
+└──────────────────────────────────────┘

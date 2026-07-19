@@ -1,0 +1,218 @@
+[gd_scene format=4 uid="uid://beve0njh36rfc"]
+
+[ext_resource type="Script" uid="uid://dqhf5u2jxagt8" path="res://characters/player/Player.gd" id="1_player"]
+[ext_resource type="Script" uid="uid://d3vxy0yw3xptq" path="res://characters/enemy/wolf/Enemy.gd" id="2_enemy"]
+[ext_resource type="Script" uid="uid://bvm6ek6qttjxx" path="res://scripts/WordUI.gd" id="3_wordui"]
+[ext_resource type="Script" uid="uid://cdi37o14nr6mx" path="res://characters/npc/grandma/NPC.gd" id="4_npc"]
+[ext_resource type="Script" uid="uid://cow70odtueew6" path="res://scripts/DoorTrigger.gd" id="14_door"]
+[ext_resource type="Texture2D" uid="uid://c2prai46t0peh" path="res://art/props/prop_sakura_tree.png" id="15_sakura"]
+[ext_resource type="Texture2D" uid="uid://0gl2jytk17w8" path="res://art/props/prop_shrine.png" id="16_shrine"]
+[ext_resource type="Texture2D" uid="uid://bsc5bw8tpmiyq" path="res://art/props/prop_bell_tower.png" id="17_bell"]
+[ext_resource type="Texture2D" uid="uid://cuixvjunuv04w" path="res://art/props/prop_cottage_ext.png" id="18_cottage_ext"]
+[ext_resource type="Texture2D" uid="uid://d3qxt4qc1y62q" path="res://art/props/prop_church.png" id="19_church"]
+[ext_resource type="Texture2D" uid="uid://cghbjrgbpp42j" path="res://art/props/prop_house.png" id="20_house"]
+[ext_resource type="Texture2D" uid="uid://dgbuob6wtgr8t" path="res://art/props/prop_temple.png" id="21_temple"]
+[ext_resource type="Texture2D" uid="uid://ba7ti1wacoank" path="res://art/props/prop_gate_tower.png" id="22_gate"]
+[ext_resource type="Script" uid="uid://c0yspea5vw4em" path="res://scripts/VillageScene.gd" id="25_village"]
+[ext_resource type="TileSet" uid="uid://c6d8gp7c8y820" path="res://art/tilesets/tileset_ground.tres" id="26_tileset"]
+
+[sub_resource type="RectangleShape2D" id="enemy_shape"]
+size = Vector2(24, 32)
+
+[sub_resource type="RectangleShape2D" id="enemy_attack_shape"]
+size = Vector2(36, 32)
+
+[sub_resource type="RectangleShape2D" id="npc_shape"]
+size = Vector2(24, 32)
+
+[sub_resource type="RectangleShape2D" id="ground_shape"]
+size = Vector2(2560, 40)
+
+[sub_resource type="RectangleShape2D" id="left_wall_shape"]
+size = Vector2(40, 720)
+
+[sub_resource type="RectangleShape2D" id="right_wall_shape"]
+size = Vector2(40, 600)
+
+[sub_resource type="RectangleShape2D" id="player_shape"]
+size = Vector2(24, 32)
+
+[sub_resource type="RectangleShape2D" id="player_attack_shape"]
+size = Vector2(36, 32)
+
+[sub_resource type="RectangleShape2D" id="door_trigger_shape"]
+size = Vector2(80, 100)
+
+[node name="Village" type="Node2D" unique_id=545923221]
+script = ExtResource("25_village")
+
+[node name="OutdoorGroup" type="Node2D" parent="." unique_id=1310404010]
+
+[node name="CottageExterior" type="Sprite2D" parent="OutdoorGroup" unique_id=1752919809]
+position = Vector2(876, 363)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("18_cottage_ext")
+
+[node name="Tree1" type="Sprite2D" parent="OutdoorGroup" unique_id=412110233]
+position = Vector2(1524, 244)
+scale = Vector2(0.23, 0.23)
+texture = ExtResource("15_sakura")
+
+[node name="Tree2" type="Sprite2D" parent="OutdoorGroup" unique_id=876605598]
+position = Vector2(2139, 177)
+scale = Vector2(0.286, 0.286)
+texture = ExtResource("15_sakura")
+
+[node name="House" type="Sprite2D" parent="OutdoorGroup" unique_id=1111135780]
+position = Vector2(1174, 382)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("20_house")
+
+[node name="Shrine" type="Sprite2D" parent="OutdoorGroup" unique_id=1881409652]
+position = Vector2(1643, 358)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("16_shrine")
+
+[node name="BellTower" type="Sprite2D" parent="OutdoorGroup" unique_id=2038865413]
+position = Vector2(2085, 380)
+scale = Vector2(0.45, 0.45)
+texture = ExtResource("17_bell")
+
+[node name="Church" type="Sprite2D" parent="OutdoorGroup" unique_id=1138602568]
+position = Vector2(1907, 371)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("19_church")
+
+[node name="Temple" type="Sprite2D" parent="OutdoorGroup" unique_id=2130537576]
+position = Vector2(1410, 379)
+scale = Vector2(0.45, 0.45)
+texture = ExtResource("21_temple")
+
+[node name="GateTower" type="Sprite2D" parent="OutdoorGroup" unique_id=594582762]
+position = Vector2(2354, 368)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("22_gate")
+
+[node name="Monster" type="CharacterBody2D" parent="OutdoorGroup" unique_id=1555572076]
+position = Vector2(1900, 520)
+floor_snap_length = 8.0
+script = ExtResource("2_enemy")
+
+[node name="Body" type="ColorRect" parent="OutdoorGroup/Monster" unique_id=2020589343]
+offset_left = -12.0
+offset_top = -32.0
+offset_right = 12.0
+mouse_filter = 2
+color = Color(0.7, 0.2, 0.2, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="OutdoorGroup/Monster" unique_id=517912427]
+position = Vector2(0, -16)
+shape = SubResource("enemy_shape")
+
+[node name="AttackArea" type="Area2D" parent="OutdoorGroup/Monster" unique_id=376486996]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="OutdoorGroup/Monster/AttackArea" unique_id=272253061]
+position = Vector2(24, -16)
+shape = SubResource("enemy_attack_shape")
+
+[node name="IndoorGroup" type="Node2D" parent="." unique_id=1987942014]
+
+[node name="Grandma" type="Area2D" parent="IndoorGroup" unique_id=55607917]
+position = Vector2(467, 520)
+script = ExtResource("4_npc")
+npc_id = "grandma"
+npc_name = "阿嬷"
+
+[node name="Body" type="ColorRect" parent="IndoorGroup/Grandma" unique_id=848441407]
+offset_left = -12.0
+offset_top = -32.0
+offset_right = 12.0
+mouse_filter = 2
+color = Color(0.8, 0.7, 0.5, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="IndoorGroup/Grandma" unique_id=1373286588]
+position = Vector2(0, -16)
+shape = SubResource("npc_shape")
+
+[node name="Ground" type="StaticBody2D" parent="." unique_id=342377557]
+position = Vector2(1280, 540)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground" unique_id=1080177213]
+shape = SubResource("ground_shape")
+
+[node name="LeftWall" type="StaticBody2D" parent="." unique_id=1325516659]
+position = Vector2(-20, 300)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LeftWall" unique_id=329268753]
+position = Vector2(0, 60)
+shape = SubResource("left_wall_shape")
+
+[node name="RightWall" type="StaticBody2D" parent="." unique_id=373992743]
+position = Vector2(2580, 300)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RightWall" unique_id=299565509]
+shape = SubResource("right_wall_shape")
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=1225932867]
+position = Vector2(183, 520)
+collision_layer = 9
+collision_mask = 9
+floor_snap_length = 8.0
+script = ExtResource("1_player")
+
+[node name="Body" type="ColorRect" parent="Player" unique_id=2070000001]
+offset_left = -12.0
+offset_top = -32.0
+offset_right = 12.0
+mouse_filter = 2
+color = Color(0.3, 0.8, 0.3, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=636131960]
+position = Vector2(0, -16)
+shape = SubResource("player_shape")
+
+[node name="AttackArea" type="Area2D" parent="Player" unique_id=1865761444]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player/AttackArea" unique_id=282575569]
+position = Vector2(24, -16)
+shape = SubResource("player_attack_shape")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Player" unique_id=1588257755]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=47684369]
+limit_left = -3
+limit_top = 291
+limit_right = 2557
+limit_bottom = 1011
+limit_smoothed = true
+
+[node name="DoorTriggerIndoor" type="Area2D" parent="." unique_id=281219438]
+position = Vector2(629, 480)
+script = ExtResource("14_door")
+target_group_path = NodePath("../OutdoorGroup")
+current_group_path = NodePath("../IndoorGroup")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DoorTriggerIndoor" unique_id=1152584693]
+shape = SubResource("door_trigger_shape")
+
+[node name="DoorTriggerOutdoor" type="Area2D" parent="." unique_id=1378531860]
+position = Vector2(629, 480)
+monitoring = false
+script = ExtResource("14_door")
+target_group_path = NodePath("../IndoorGroup")
+current_group_path = NodePath("../OutdoorGroup")
+prompt_text = "[S] 回到村舍"
+direction = "down"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DoorTriggerOutdoor" unique_id=1576995820]
+shape = SubResource("door_trigger_shape")
+
+[node name="GlobalUI" type="CanvasLayer" parent="." unique_id=1927134249]
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=544574376]
+script = ExtResource("3_wordui")
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=225177509]
+tile_map_data = PackedByteArray("AAAAABEAAAAAAAMAAAABABEAAAAAAAMAAAACABEAAAAAAAMAAAADABEAAAAAAAMAAAAEABEAAAAAAAMAAAAFABEAAAAAAAMAAAAGABEAAAAAAAMAAAAHABEAAAAAAAMAAAAIABEAAAAAAAMAAAAJABEAAAAAAAMAAAAKABEAAAAAAAMAAAALABEAAAAAAAMAAAAMABEAAAAAAAMAAAANABEAAAAAAAMAAAAOABEAAAAAAAMAAAAPABEAAAAAAAMAAAAQABEAAAAAAAMAAAARABEAAAAAAAMAAAASABEAAAAAAAMAAAATABEAAAAAAAMAAAAUABEAAAAAAAMAAAAUABAAAAAAAAIAAAAVABAAAAAAAAIAAAAWABAAAAAAAAIAAAAXABAAAAAAAAIAAAAYABAAAAAAAAIAAAAZABAAAAAAAAIAAAAZABEAAAAAAAMAAAAaABEAAAAAAAMAAAAbABEAAAAAAAMAAAAcABEAAAAAAAMAAAAdABEAAAAAAAMAAAAYABEAAAAAAAMAAAAXABEAAAAAAAMAAAAWABEAAAAAAAMAAAAVABEAAAAAAAMAAAAFABAAAAABAAAAAAAGABAAAAABAAAAAAAHABAAAAABAAAAAAAIABAAAAABAAAAAAAJABAAAAABAAAAAAAKABAAAAABAAAAAAALABAAAAABAAAAAAAMABAAAAABAAAAAAANABAAAAABAAAAAAAOABAAAAABAAAAAAAPABAAAAABAAAAAAAQABAAAAABAAAAAAARABAAAAABAAAAAAASABAAAAABAAAAAAAJAA0AAAABAAAAAAAKAA0AAAABAAAAAAALAA0AAAABAAAAAAAMAA0AAAABAAAAAAANAA0AAAABAAAAAAAOAA0AAAABAAAAAAAPAA0AAAABAAAAAAAQAA0AAAABAAAAAAALAAsAAAABAAAAAAAMAAsAAAABAAAAAAANAAsAAAABAAAAAAAOAAsAAAABAAAAAAAPAAsAAAABAAAAAAAQAAsAAAABAAAAAAARAAsAAAABAAAAAAA=")
+tile_set = ExtResource("26_tileset")
+y_sort_origin = 520

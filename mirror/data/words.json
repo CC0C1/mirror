@@ -1,0 +1,334 @@
+{
+  "directions": {
+    "speed":    { "name": "增速", "opposite": "control" },
+    "control":  { "name": "控制", "opposite": "speed" },
+    "attack":   { "name": "攻击", "opposite": "defense" },
+    "defense":  { "name": "防御", "opposite": "attack" },
+    "crit":     { "name": "暴击", "opposite": "recovery" },
+    "recovery": { "name": "恢复", "opposite": "crit" },
+    "gather":   { "name": "采集", "opposite": "scout" },
+    "scout":    { "name": "探查", "opposite": "gather" }
+  },
+  "words": [
+    {
+      "id": "swift",
+      "name": "疾风",
+      "description": "+20%移动速度",
+      "direction": "speed",
+      "rarity": "normal",
+      "tags": ["movement", "buff"],
+      "stats": [
+        { "stat_id": "movement_speed", "type": "increased", "value": 20 }
+      ]
+    },
+    {
+      "id": "haste",
+      "name": "疾行",
+      "description": "+15%移速，+10%攻速",
+      "direction": "speed",
+      "rarity": "magic",
+      "tags": ["movement", "haste"],
+      "stats": [
+        { "stat_id": "movement_speed", "type": "increased", "value": 15 },
+        { "stat_id": "attack_speed", "type": "increased", "value": 10 }
+      ]
+    },
+    {
+      "id": "tempest",
+      "name": "风暴",
+      "description": "+25%移速(more)，+15%攻速",
+      "direction": "speed",
+      "rarity": "rare",
+      "tags": ["movement", "tempest"],
+      "stats": [
+        { "stat_id": "movement_speed", "type": "more", "value": 25 },
+        { "stat_id": "attack_speed", "type": "increased", "value": 15 }
+      ]
+    },
+    {
+      "id": "slow",
+      "name": "定身",
+      "description": "降低敌人15%移速",
+      "direction": "control",
+      "rarity": "normal",
+      "tags": ["debuff", "enemy"],
+      "stats": [
+        { "stat_id": "enemy_speed", "type": "less", "value": 15 }
+      ]
+    },
+    {
+      "id": "deep_freeze",
+      "name": "极寒",
+      "description": "降低敌人35%移速(more)",
+      "direction": "control",
+      "rarity": "magic",
+      "tags": ["debuff", "enemy", "frost"],
+      "stats": [
+        { "stat_id": "enemy_speed", "type": "more", "value": -35 }
+      ]
+    },
+    {
+      "id": "sharp_blade",
+      "name": "利刃",
+      "description": "+10攻击伤害",
+      "direction": "attack",
+      "rarity": "normal",
+      "tags": ["offense", "melee"],
+      "stats": [
+        { "stat_id": "attack_damage", "type": "flat", "value": 10 }
+      ]
+    },
+    {
+      "id": "heavy_strike",
+      "name": "重击",
+      "description": "+5攻击，+20%暴击伤害",
+      "direction": "attack",
+      "rarity": "normal",
+      "tags": ["offense", "heavy"],
+      "stats": [
+        { "stat_id": "attack_damage", "type": "flat", "value": 5 },
+        { "stat_id": "crit_damage", "type": "increased", "value": 20 }
+      ]
+    },
+    {
+      "id": "berserker",
+      "name": "狂战",
+      "description": "+15攻击，+15%攻速，-10%最大生命",
+      "direction": "attack",
+      "rarity": "magic",
+      "tags": ["offense", "berserk", "risk"],
+      "stats": [
+        { "stat_id": "attack_damage", "type": "flat", "value": 15 },
+        { "stat_id": "attack_speed", "type": "increased", "value": 15 },
+        { "stat_id": "max_hp", "type": "less", "value": 10 }
+      ]
+    },
+    {
+      "id": "executioner",
+      "name": "处刑",
+      "description": "+20%攻击(more)，+40%暴击伤害",
+      "direction": "attack",
+      "rarity": "rare",
+      "tags": ["offense", "execute"],
+      "stats": [
+        { "stat_id": "attack_damage", "type": "more", "value": 20 },
+        { "stat_id": "crit_damage", "type": "increased", "value": 40 }
+      ]
+    },
+    {
+      "id": "iron_wall",
+      "name": "铁壁",
+      "description": "+15%伤害减免",
+      "direction": "defense",
+      "rarity": "normal",
+      "tags": ["defense", "survival"],
+      "stats": [
+        { "stat_id": "damage_reduction", "type": "increased", "value": 15 }
+      ]
+    },
+    {
+      "id": "vital",
+      "name": "旺盛",
+      "description": "+30最大生命",
+      "direction": "defense",
+      "rarity": "normal",
+      "tags": ["defense", "hp"],
+      "stats": [
+        { "stat_id": "max_hp", "type": "flat", "value": 30 }
+      ]
+    },
+    {
+      "id": "bastion",
+      "name": "堡垒",
+      "description": "+40生命，+10%伤害减免",
+      "direction": "defense",
+      "rarity": "magic",
+      "tags": ["defense", "fortress"],
+      "stats": [
+        { "stat_id": "max_hp", "type": "flat", "value": 40 },
+        { "stat_id": "damage_reduction", "type": "increased", "value": 10 }
+      ]
+    },
+    {
+      "id": "undying",
+      "name": "不朽",
+      "description": "+50%最大生命(more)，+3/s回复，-10%移速",
+      "direction": "defense",
+      "rarity": "rare",
+      "tags": ["defense", "immortal", "risk"],
+      "stats": [
+        { "stat_id": "max_hp", "type": "more", "value": 50 },
+        { "stat_id": "hp_regen", "type": "flat", "value": 3 },
+        { "stat_id": "movement_speed", "type": "less", "value": 10 }
+      ]
+    },
+    {
+      "id": "fury",
+      "name": "暴怒",
+      "description": "+15%暴击率",
+      "direction": "crit",
+      "rarity": "normal",
+      "tags": ["offense", "crit"],
+      "stats": [
+        { "stat_id": "crit_chance", "type": "increased", "value": 15 }
+      ]
+    },
+    {
+      "id": "lethal",
+      "name": "致命",
+      "description": "+30%暴击伤害",
+      "direction": "crit",
+      "rarity": "normal",
+      "tags": ["offense", "crit"],
+      "stats": [
+        { "stat_id": "crit_damage", "type": "increased", "value": 30 }
+      ]
+    },
+    {
+      "id": "assassin",
+      "name": "刺客",
+      "description": "+20%暴击率，+25%暴伤，-10%生命",
+      "direction": "crit",
+      "rarity": "magic",
+      "tags": ["offense", "crit", "risk"],
+      "stats": [
+        { "stat_id": "crit_chance", "type": "increased", "value": 20 },
+        { "stat_id": "crit_damage", "type": "increased", "value": 25 },
+        { "stat_id": "max_hp", "type": "less", "value": 10 }
+      ]
+    },
+    {
+      "id": "storm_strike",
+      "name": "雷击",
+      "description": "+25%暴击率(more)，+10%攻速",
+      "direction": "crit",
+      "rarity": "rare",
+      "tags": ["offense", "crit", "lightning"],
+      "stats": [
+        { "stat_id": "crit_chance", "type": "more", "value": 25 },
+        { "stat_id": "attack_speed", "type": "increased", "value": 10 }
+      ]
+    },
+    {
+      "id": "regen",
+      "name": "再生",
+      "description": "每秒回复2点生命",
+      "direction": "recovery",
+      "rarity": "normal",
+      "tags": ["healing", "sustain"],
+      "stats": [
+        { "stat_id": "hp_regen", "type": "flat", "value": 2 }
+      ]
+    },
+    {
+      "id": "vampire",
+      "name": "吸血",
+      "description": "+4/s回复，+5攻击",
+      "direction": "recovery",
+      "rarity": "magic",
+      "tags": ["healing", "lifesteal"],
+      "stats": [
+        { "stat_id": "hp_regen", "type": "flat", "value": 4 },
+        { "stat_id": "attack_damage", "type": "flat", "value": 5 }
+      ]
+    },
+    {
+      "id": "phoenix",
+      "name": "凤凰",
+      "description": "+5/s回复(翻倍)，+25%生命，+5%减伤，-10%移速",
+      "direction": "recovery",
+      "rarity": "rare",
+      "tags": ["healing", "phoenix", "risk"],
+      "stats": [
+        { "stat_id": "hp_regen", "type": "flat", "value": 5 },
+        { "stat_id": "hp_regen", "type": "more", "value": 100 },
+        { "stat_id": "max_hp", "type": "increased", "value": 25 },
+        { "stat_id": "damage_reduction", "type": "increased", "value": 5 },
+        { "stat_id": "movement_speed", "type": "less", "value": 10 }
+      ]
+    },
+    {
+      "id": "greedy",
+      "name": "贪婪",
+      "description": "+30%词碎片掉落率",
+      "direction": "gather",
+      "rarity": "normal",
+      "tags": ["loot", "economy"],
+      "stats": [
+        { "stat_id": "drop_rate", "type": "increased", "value": 30 }
+      ]
+    },
+    {
+      "id": "fortune",
+      "name": "幸运",
+      "description": "+40%掉落率，+15生命",
+      "direction": "gather",
+      "rarity": "magic",
+      "tags": ["loot", "luck"],
+      "stats": [
+        { "stat_id": "drop_rate", "type": "increased", "value": 40 },
+        { "stat_id": "max_hp", "type": "flat", "value": 15 }
+      ]
+    },
+    {
+      "id": "insight",
+      "name": "洞察",
+      "description": "显示Boss词场信息",
+      "direction": "scout",
+      "rarity": "normal",
+      "tags": ["info", "utility"],
+      "stats": [
+        { "stat_id": "boss_info", "type": "flat", "value": 1 }
+      ]
+    },
+    {
+      "id": "clairvoyant",
+      "name": "透视",
+      "description": "显示Boss词场，+15%掉落率",
+      "direction": "scout",
+      "rarity": "magic",
+      "tags": ["info", "utility", "vision"],
+      "stats": [
+        { "stat_id": "boss_info", "type": "flat", "value": 2 },
+        { "stat_id": "drop_rate", "type": "increased", "value": 15 }
+      ]
+    },
+    {
+      "id": "abyss",
+      "name": "深渊",
+      "description": "降低敌人40%移速(more)，-10%自身攻速",
+      "direction": "control",
+      "rarity": "rare",
+      "tags": ["debuff", "enemy", "frost", "risk"],
+      "stats": [
+        { "stat_id": "enemy_speed", "type": "more", "value": -40 },
+        { "stat_id": "attack_speed", "type": "less", "value": 10 }
+      ]
+    },
+    {
+      "id": "plunder",
+      "name": "掠夺",
+      "description": "+60%掉落率(more)，-15%攻击伤害",
+      "direction": "gather",
+      "rarity": "rare",
+      "tags": ["loot", "greed", "risk"],
+      "stats": [
+        { "stat_id": "drop_rate", "type": "more", "value": 60 },
+        { "stat_id": "attack_damage", "type": "less", "value": 15 }
+      ]
+    },
+    {
+      "id": "omniscience",
+      "name": "全知",
+      "description": "显示Boss全部词场，+30%掉落率(more)，-10%移速",
+      "direction": "scout",
+      "rarity": "rare",
+      "tags": ["info", "utility", "vision", "risk"],
+      "stats": [
+        { "stat_id": "boss_info", "type": "flat", "value": 3 },
+        { "stat_id": "drop_rate", "type": "more", "value": 30 },
+        { "stat_id": "movement_speed", "type": "less", "value": 10 }
+      ]
+    }
+  ]
+}

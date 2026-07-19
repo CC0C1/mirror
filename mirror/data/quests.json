@@ -1,0 +1,49 @@
+{
+  "quests": {
+    "first_explore": {
+      "id": "first_explore",
+      "title": "废墟初探",
+      "description": "记忆残影让你去废墟中寻找散落的记忆碎片。那些闪烁的光点，封存着你失去的过去。",
+      "type": "main",
+      "objectives": [
+        {"id": "leave_house", "text": "离开苏醒点", "target": 1, "current": 0},
+        {"id": "collect_item", "text": "采集1块记忆碎片", "target": 1, "current": 0}
+      ],
+      "rewards": ["give_item:potion_heal:2", "give_item:wood_rock:3"],
+      "next_quest": "revenge_blade"
+    },
+    "revenge_blade": {
+      "id": "revenge_blade",
+      "title": "清除残骸",
+      "description": "废墟深处盘踞着一只失控的机械残骸，它霸占着核心记忆碎片。清除它，才能解锁更深的记忆。",
+      "type": "main",
+      "objectives": [
+        {"id": "kill_monster", "text": "击杀失控机械残骸", "target": 1, "current": 0}
+      ],
+      "rewards": ["give_item:shard:3"],
+      "next_quest": "alan_loyalty_1"
+    },
+    "alan_loyalty_1": {
+      "id": "alan_loyalty_1",
+      "title": "初次同行",
+      "description": "同伴碎片刚加入你的系统。带它探索废墟深处，让它见识你曾经的战场。",
+      "type": "companionship",
+      "objectives": [
+        {"id": "explore_ruins", "text": "探索废墟深处", "target": 1, "current": 0}
+      ],
+      "rewards": ["affinity_up:alan:20"],
+      "next_quest": "alan_loyalty_2"
+    },
+    "alan_loyalty_2": {
+      "id": "alan_loyalty_2",
+      "title": "破晓试炼",
+      "description": "同伴碎片需要实战数据来稳定意识。击杀3只精英机械残骸，帮它建立战斗信心。",
+      "type": "companionship",
+      "objectives": [
+        {"id": "kill_elites", "text": "击杀精英残骸 0/3", "target": 3, "current": 0}
+      ],
+      "rewards": ["affinity_up:alan:30", "unlock_passive:alan"],
+      "next_quest": ""
+    }
+  }
+}

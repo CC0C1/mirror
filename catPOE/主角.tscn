@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://cvwbroy0ueqcn"]
+
+[node name="主角" type="Node2D" unique_id=540610782]
+
+[node name="身体" type="CharacterBody2D" parent="." unique_id=845837558]

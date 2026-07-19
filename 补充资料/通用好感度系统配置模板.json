@@ -1,0 +1,90 @@
+{
+  "system_name": "好感度系统",
+  "description": "通用好感度等级系统，支持任务、奖励预览、占位内容",
+  "version": "1.0",
+  "fields": {
+    "level": "当前等级（整数，从0开始）",
+    "exp": "当前经验值（整数）",
+    "required_exp": "升到下一级所需经验值（整数）",
+    "task": "当前等级对应的任务（对象）",
+    "reward_preview": "下一级奖励预览（对象，可为null）"
+  },
+  "levels": [
+    {
+      "level": 0,
+      "required_exp": "<EXP_TO_LEVEL_1>",
+      "task": {
+        "id": "<TASK_ID_0>",
+        "title": "<TASK_TITLE_0>",
+        "description": "<TASK_DESC_0>",
+        "objective": "<TASK_OBJECTIVE_0>",
+        "unlock_condition": "<UNLOCK_CONDITION_0>"
+      },
+      "reward_preview": {
+        "label": "下一级奖励预览",
+        "content": "<REWARD_DESC_1>"
+      },
+      "unlock_next_preview_at_level": 1
+    },
+    {
+      "level": 1,
+      "required_exp": "<EXP_TO_LEVEL_2>",
+      "task": {
+        "id": "<TASK_ID_1>",
+        "title": "<TASK_TITLE_1>",
+        "description": "<TASK_DESC_1>",
+        "objective": "<TASK_OBJECTIVE_1>",
+        "unlock_condition": "<UNLOCK_CONDITION_1>"
+      },
+      "reward_preview": {
+        "label": "下一级奖励预览",
+        "content": "<REWARD_DESC_2>"
+      },
+      "unlock_next_preview_at_level": 2
+    },
+    {
+      "level": 2,
+      "required_exp": "<EXP_TO_LEVEL_3>",
+      "task": {
+        "id": "<TASK_ID_2>",
+        "title": "<TASK_TITLE_2>",
+        "description": "<TASK_DESC_2>",
+        "objective": "<TASK_OBJECTIVE_2>",
+        "unlock_condition": "<UNLOCK_CONDITION_2>"
+      },
+      "reward_preview": {
+        "label": "???",
+        "content": "???"
+      },
+      "unlock_next_preview_at_level": -1
+    },
+    {
+      "level": 3,
+      "required_exp": "<EXP_TO_LEVEL_4>",
+      "task": {
+        "id": "<TASK_ID_3>",
+        "title": "???",
+        "description": "???",
+        "objective": "???",
+        "unlock_condition": "???"
+      },
+      "reward_preview": null,
+      "unlock_next_preview_at_level": -1
+    }
+  ],
+  "rules": {
+    "preview_visibility": "玩家只能看到当前等级的下一级奖励预览；越级奖励（相隔两级以上）显示为 '???'",
+    "task_unlock": "完成当前等级任务后，自动解锁下一等级的任务",
+    "exp_gain_sources": [
+      {
+        "source": "<SOURCE_1>",
+        "exp_amount": "<EXP_AMOUNT_1>"
+      },
+      {
+        "source": "<SOURCE_2>",
+        "exp_amount": "<EXP_AMOUNT_2>"
+      }
+    ],
+    "max_level": 3
+  }
+}

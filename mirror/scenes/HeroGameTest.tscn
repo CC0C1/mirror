@@ -1,0 +1,57 @@
+[gd_scene load_steps=5 format=3 uid="uid://b8h2p7n3lax4c"]
+
+[ext_resource type="PackedScene" uid="uid://b02n45rvvsfqb" path="res://scenes/主角.tscn" id="1_hero"]
+[ext_resource type="Script" path="res://scripts/PlayerController.gd" id="2_ctrl"]
+
+[sub_resource type="RectangleShape2D" id="shape_ground"]
+size = Vector2(4000, 40)
+
+[sub_resource type="RectangleShape2D" id="shape_body"]
+size = Vector2(60, 140)
+
+[node name="HeroGameTest" type="Node2D"]
+
+[node name="Background" type="ColorRect" parent="."]
+offset_left = -2000.0
+offset_top = -2000.0
+offset_right = 2000.0
+offset_bottom = 200.0
+color = Color(0.15, 0.18, 0.22, 1)
+
+[node name="Ground" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground"]
+shape = SubResource("shape_ground")
+
+[node name="GroundRect" type="ColorRect" parent="Ground"]
+offset_left = -2000.0
+offset_top = -20.0
+offset_right = 2000.0
+offset_bottom = 2000.0
+color = Color(0.4, 0.3, 0.2, 1)
+
+[node name="Hero" parent="." instance=ExtResource("1_hero")]
+position = Vector2(0, 0)
+script = ExtResource("2_ctrl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hero"]
+position = Vector2(0, -70)
+shape = SubResource("shape_body")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(0, -50)
+zoom = Vector2(0.7, 0.7)
+
+[node name="HintLabel" type="Label" parent="."]
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 500.0
+offset_bottom = 180.0
+text = "主角动画测试场景
+A/D 或 ←/→ 移动
+Shift 跑步
+S 或 ↓ 下蹲
+Space 跳跃
+H 受击测试
+观察斗篷和尾巴的物理跟随"
+metadata/_edit_use_anchors_ = true

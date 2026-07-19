@@ -1,0 +1,2472 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>横版动作游戏 · 完整开发执行手册</title>
+<style>
+:root {
+  --bg: #0f1115;
+  --surface: #181b22;
+  --surface-2: #1f232c;
+  --border: #2a2f3a;
+  --text: #e6e8ec;
+  --text-muted: #9aa0ac;
+  --brand: #7c5cff;
+  --brand-dim: #5a44b8;
+  --accent: #38bdf8;
+  --warn: #fbbf24;
+  --danger: #f87171;
+  --ok: #4ade80;
+  --code-bg: #14161c;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, "Segoe UI", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif;
+  line-height: 1.75;
+  font-size: 15px;
+}
+.wrap { max-width: 980px; margin: 0 auto; padding: 40px 28px 120px; }
+header.hero {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 32px 28px;
+  background: linear-gradient(135deg, #1a1d26 0%, #15181f 100%);
+  margin-bottom: 36px;
+}
+header.hero h1 { font-size: 28px; margin: 0 0 10px; letter-spacing: 0.5px; }
+header.hero .sub { color: var(--text-muted); font-size: 14px; }
+header.hero .meta { margin-top: 18px; display: flex; gap: 10px; flex-wrap: wrap; }
+.tag { background: var(--surface-2); border: 1px solid var(--border); border-radius: 6px; padding: 3px 10px; font-size: 12px; color: var(--text-muted); }
+.tag.brand { color: var(--brand); border-color: var(--brand-dim); }
+h2 {
+  font-size: 22px; margin: 48px 0 16px; padding-bottom: 10px;
+  border-bottom: 2px solid var(--border); display: flex; align-items: center; gap: 10px;
+}
+h2 .n { color: var(--brand); font-size: 16px; font-weight: 700; }
+h3 { font-size: 17px; margin: 28px 0 12px; color: var(--accent); }
+h4 { font-size: 15px; margin: 20px 0 8px; color: var(--text); }
+p { margin: 10px 0; color: #d1d4dc; }
+ul, ol { padding-left: 22px; }
+li { margin: 5px 0; color: #d1d4dc; }
+table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 13.5px; }
+th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }
+th { background: var(--surface-2); color: var(--text); font-weight: 600; }
+tr:nth-child(even) td { background: rgba(255,255,255,0.015); }
+code {
+  background: var(--code-bg); border: 1px solid var(--border); border-radius: 4px;
+  padding: 1px 6px; font-family: "JetBrains Mono", Consolas, monospace; font-size: 13px; color: var(--accent);
+}
+pre {
+  background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px;
+  padding: 14px 16px; overflow-x: auto; margin: 12px 0;
+}
+pre code { background: none; border: none; padding: 0; color: #c9d1d9; font-size: 13px; }
+.callout {
+  border-left: 3px solid var(--brand); background: var(--surface);
+  border-radius: 0 8px 8px 0; padding: 12px 16px; margin: 14px 0;
+}
+.callout.warn { border-left-color: var(--warn); }
+.callout.danger { border-left-color: var(--danger); }
+.callout.ok { border-left-color: var(--ok); }
+.callout .t { font-weight: 600; font-size: 13px; margin-bottom: 4px; }
+.callout.warn .t { color: var(--warn); }
+.callout.danger .t { color: var(--danger); }
+.callout.ok .t { color: var(--ok); }
+.prompt-box {
+  background: #11141b; border: 1px solid var(--brand-dim); border-radius: 10px;
+  padding: 16px 18px; margin: 16px 0; position: relative;
+}
+.prompt-box::before {
+  content: "自用提示词"; position: absolute; top: -10px; left: 14px;
+  background: var(--brand); color: #fff; font-size: 11px; font-weight: 600;
+  padding: 2px 10px; border-radius: 4px;
+}
+.prompt-box pre { margin: 0; background: none; border: none; }
+.prompt-box pre code { color: #d8b4fe; font-size: 13px; }
+.toc {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+  padding: 18px 22px; margin-bottom: 40px;
+}
+.toc h3 { margin: 0 0 12px; color: var(--text); font-size: 15px; }
+.toc ol { margin: 0; columns: 2; column-gap: 30px; }
+.toc li { font-size: 13.5px; }
+.toc a { color: var(--accent); text-decoration: none; }
+.toc a:hover { text-decoration: underline; }
+.phase {
+  display: inline-block; background: var(--brand-dim); color: #ddd6fe;
+  font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 4px; margin-left: 8px;
+}
+.step-num {
+  display: inline-flex; width: 22px; height: 22px; align-items: center; justify-content: center;
+  background: var(--brand); color: #fff; border-radius: 50%; font-size: 12px; font-weight: 700; margin-right: 6px;
+}
+.kbd {
+  background: var(--surface-2); border: 1px solid var(--border); border-bottom-width: 2px;
+  border-radius: 4px; padding: 1px 7px; font-size: 12px; font-family: monospace; color: var(--text);
+}
+.footer-note { margin-top: 60px; padding-top: 20px; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 12px; }
+@media (max-width: 640px) { .toc ol { columns: 1; } .wrap { padding: 24px 16px 80px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <h1>横版动作游戏 · 完整开发执行手册</h1>
+  <div class="sub">Godot 4.7 · 从美术规范到 AI 行为的逐系统执行路线</div>
+  <div class="meta">
+    <span class="tag brand">Godot 4.7.stable</span>
+    <span class="tag">GDScript</span>
+    <span class="tag">2D 横版动作</span>
+    <span class="tag">2026-07-14</span>
+  </div>
+</header>
+
+<div class="toc">
+  <h3>目录</h3>
+  <ol>
+    <li><a href="#m0">零、如何使用本手册</a></li>
+    <li><a href="#m1">一、工作方法论与问题检索</a></li>
+    <li><a href="#m2">二、美术资源规范与精灵图标准</a></li>
+    <li><a href="#m3">三、瓦片图设计、制作与拆分</a></li>
+    <li><a href="#m4">四、场景与瓦片系统搭建</a></li>
+    <li><a href="#m5">五、角色系统统一</a></li>
+    <li><a href="#m6">六、相机跟踪系统</a></li>
+    <li><a href="#m7">七、完整 UI 系统</a></li>
+    <li><a href="#m8">八、AI 跟随系统</a></li>
+    <li><a href="#m9">九、AI 技能释放</a></li>
+    <li><a href="#m10">十、AI 避让与走位</a></li>
+    <li><a href="#m11">十一、怪物设计与 AI</a></li>
+    <li><a href="#m12">十二、战斗反馈系统</a></li>
+    <li><a href="#m13">十三、动画系统</a></li>
+    <li><a href="#m14">十四、光影、粒子与特效</a></li>
+    <li><a href="#m15">十五、交互系统</a></li>
+    <li><a href="#m16">十六、词系统与词场（核心机制）</a></li>
+    <li><a href="#m17">十七、数值与公式系统</a></li>
+    <li><a href="#m18">十八、数据配置管线与动作总线</a></li>
+    <li><a href="#m19">十九、整体风格设计</a></li>
+    <li><a href="#m20">二十、地图与关卡设计</a></li>
+    <li><a href="#m21">二十一、对话系统</a></li>
+    <li><a href="#m22">二十二、道具与物品系统</a></li>
+    <li><a href="#m23">二十三、掉落物与概率表</a></li>
+    <li><a href="#m24">二十四、任务系统</a></li>
+    <li><a href="#m25">二十五、角色管理与好感度</a></li>
+    <li><a href="#m26">二十六、动画关键帧设计（标准瓦图）</a></li>
+    <li><a href="#m27">二十七、音效系统</a></li>
+    <li><a href="#m28">二十八、存档系统</a></li>
+    <li><a href="#m29">二十九、游戏流程管理</a></li>
+    <li><a href="#m30">三十、性能优化</a></li>
+    <li><a href="#m31">三十一、打包与导出</a></li>
+    <li><a href="#m32">三十二、阶段提示词总表</a></li>
+    <li><a href="#m33">三十三、工具与参考资源</a></li>
+  </ol>
+</div>
+
+<!-- 内容占位：逐段填充 -->
+
+<h2 id="m0"><span class="n">00</span> 如何使用本手册</h2>
+
+<p>这份手册解决一个核心矛盾：你之前在地面、碰撞、相机对齐上反复踩坑，根因是<strong>没有先定规范再动手</strong>。手册把整个项目拆成 17 个系统，每个系统给出三样东西——<strong>统一规范</strong>（数值与命名约定）、<strong>执行步骤</strong>（在编辑器哪里点、代码怎么写）、<strong>自用提示词</strong>（直接复制给我执行）。</p>
+
+<div class="callout">
+  <div class="t">阅读顺序建议</div>
+  <p>第一遍通读第二、三、五章建立全局规范（美术标准、瓦片、角色），这是后续所有系统的基础。之后按章顺序逐个实现，每完成一章在末尾标注完成日期。遇到问题时回到第一章的方法论，按检索流程找答案，而不是盲目试错。</p>
+</div>
+
+<p>手册里反复出现三个约定，先记住：</p>
+<ul>
+  <li><strong>原点在脚底</strong>：所有角色节点的 <code>position.y</code> 等于地面线，碰撞体和色块向上延伸。这是解决"沉地"问题的根本约定。</li>
+  <li><strong>常量集中管理</strong>：所有数值写在 <code>GameConstants.gd</code>，不在场景或脚本里散落硬编码。</li>
+  <li><strong>先规范后实现</strong>：动手前先在本章对应小节确认尺寸、命名、层级，避免返工。</li>
+</ul>
+
+<h2 id="m1"><span class="n">01</span> 工作方法论与问题检索</h2>
+
+<p>之前地面错位、碰撞卡死、相机偏移等问题，本质都是<strong>在没有查证的情况下凭感觉调参数</strong>。这一章定义一套标准的问题解决流程，以后遇到任何报错或异常，先走流程再动手。</p>
+
+<h3>1.1 问题分级与处理优先级</h3>
+
+<table>
+  <tr><th>级别</th><th>特征</th><th>处理方式</th><th>示例</th></tr>
+  <tr><td>P0 阻断</td><td>场景无法加载、脚本编译错误、崩溃</td><td>立即停下其他工作，查官方文档修复</td><td>"does not specify its parent node"</td></tr>
+  <tr><td>P1 功能</td><td>机制不工作但不崩溃</td><td>加诊断打印，定位根因后再改</td><td>角色沉地、碰撞不触发</td></tr>
+  <tr><td>P2 表现</td><td>能工作但视觉/手感不对</td><td>记录到待办，批量优化</td><td>动画跳帧、相机抖动</td></tr>
+</table>
+
+<h3>1.2 标准检索流程</h3>
+
+<p>遇到不熟悉的 API 或机制时，按以下顺序查证，越靠前越权威：</p>
+
+<ol>
+  <li><strong>官方文档</strong>：打开 <code>docs.godotengine.org</code>，搜节点名或类名。官方文档有完整的属性表、信号表、示例代码。优先看"Property Descriptions"和"Method Descriptions"，比搜教程准确。</li>
+  <li><strong>编辑器内置帮助</strong>：在脚本编辑器里把光标停在类名上按 <span class="kbd">F4</span>，弹出该类的完整 API 文档，离线可用，版本完全匹配。</li>
+  <li><strong>官方演示项目</strong>：Godot 仓库的 <code>demos/</code> 目录有每个系统的最小可运行示例，clone 下来直接跑，比看文字直观。</li>
+  <li><strong>社区教程</strong>：官方文档查不到再搜教程。YouTube 的 StayAtHomeDev、GDQuest、Brackeys 的 Godot 系列质量较高。中文可看 B 站"独立游戏开发"相关 UP 主。</li>
+  <li><strong>GitHub Issues</strong>：怀疑是引擎 bug 时，在 <code>github.com/godotengine/godot/issues</code> 搜报错信息，看是否已知问题及 workaround。</li>
+</ol>
+
+<h3>1.3 版本敏感点（Godot 4.7 必读）</h3>
+
+<div class="callout warn">
+  <div class="t">4.x 重大变化，照 3.x 教程会踩坑</div>
+  <ul>
+    <li><strong>TileMap 已废弃</strong>：4.3 起改用独立的 <code>TileMapLayer</code> 节点，一个图层一个节点，不再在 TileMap 内部加 layer。[$TRAE_REF](https://www.nextmodel.cn/knowledges/godot-news/13422/)</li>
+    <li><strong>CharacterBody2D 替代 KinematicBody2D</strong>：<code>move_and_slide()</code> 不再接受参数，速度直接存在 <code>velocity</code> 属性里。</li>
+    <li><strong>NavigationServer2D</strong>：用 <code>NavigationAgent2D</code> 节点做寻路，需配合 <code>NavigationRegion2D</code> 烘焙导航网格。</li>
+    <li><strong>物理插值</strong>：4.4+ 引入 <code>PhysicsServer2D.body_set_state_sync_callback</code>，可消除高速移动的抖动。</li>
+    <li><strong>Window/CanvasLayer</strong>：UI 层级用 <code>CanvasLayer</code>，<code>Control</code> 节点的 <code>layout_mode</code> 必须正确设置才能用锚点。</li>
+  </ul>
+</div>
+
+<h3>1.4 诊断调试标准动作</h3>
+
+<p>遇到"不工作"的问题，不要直接改代码，先做诊断确认根因。这是之前排查"沉地"时验证有效的方法：</p>
+
+<ol>
+  <li><strong>加打印</strong>：在 <code>_physics_process</code> 的 <code>move_and_slide()</code> 后打印 <code>global_position</code>、<code>is_on_floor()</code>、<code>velocity</code>，连续 5 帧看趋势。</li>
+  <li><strong>查碰撞层</strong>：打印双方的 <code>collision_layer</code> 和 <code>collision_mask</code>，确认 A.mask ∩ B.layer ≠ 0。</li>
+  <li><strong>看碰撞框</strong>：运行时开 <span class="kbd">Debug</span> → <span class="kbd">Visible Collision Shapes</span>，肉眼确认碰撞体位置。</li>
+  <li><strong>Remote 场景树</strong>：运行时切到 Scene 面板的 Remote 标签，看运行中节点的实际属性值，区别于编辑器里的静态值。</li>
+  <li><strong>二分定位</strong>：注释掉一半逻辑看问题是否消失，逐步缩小范围。</li>
+</ol>
+
+<div class="callout ok">
+  <div class="t">核心原则</div>
+  <p>改之前先理解，理解之前先测量。之前"沉地"问题反复修不好，就是因为每次都是凭感觉调 Y 坐标，没有先用打印确认角色第一帧到底停在哪里。以后任何异常，第一步都是加打印看实际数值。</p>
+</div>
+
+<div class="prompt-box">
+<pre><code>当我在开发中遇到问题时，请按以下流程处理：
+1. 不要直接改代码，先加诊断打印（position/velocity/is_on_floor/碰撞层）
+2. 运行 headless 模式跑 5 帧看输出
+3. 根据输出判断根因（碰撞层不匹配/位置算错/吸附失效/视觉错觉）
+4. 只改根因对应的代码，不连带改其他地方
+5. 改完重新验证，确认问题消失且没引入新问题
+参考：Godot 4.7 用 TileMapLayer 替代 TileMap，CharacterBody2D 的 velocity 是属性</code></pre>
+</div>
+
+<h2 id="m2"><span class="n">02</span> 美术资源规范与精灵图标准</h2>
+
+<p>美术规范是整个项目的地基。之前建筑素材底部对不齐地面，就是因为没有统一的尺寸约定。这一章定义所有视觉资源的标准，制作素材时必须遵守，否则后期返工量极大。</p>
+
+<h3>2.1 像素基准与分辨率</h3>
+
+<table>
+  <tr><th>项目</th><th>标准值</th><th>说明</th></tr>
+  <tr><td>基础像素单位</td><td>32×32 px</td><td>一个瓦片格的大小，所有碰撞与移动以此为最小单位</td></tr>
+  <tr><td>角色参考尺寸</td><td>24×32 px（碰撞）/ 32×48 px（绘制）</td><td>碰撞体比绘制框小一圈，视觉更宽容</td></tr>
+  <tr><td>设计分辨率</td><td>1280×720</td><td>基础视口，zoom=1.0 时显示的世界范围</td></tr>
+  <tr><td>地面线屏幕比例</td><td>0.85</td><td>地面在屏幕 85% 处，下方 15% 给 UI</td></tr>
+  <tr><td>角色精灵</td><td>多帧序列图</td><td>每个动作独立文件，便于迭代单帧</td></tr>
+</table>
+
+<div class="callout warn">
+  <div class="t">像素艺术必须关掉滤波</div>
+  <p>像素风素材导入后，在 Import 面板把 <code>Filter</code> 取消勾选，否则缩放时模糊。批量设置：项目设置 → 选素材 → 关 Filter → 点 Reimport。或全局设置 <code>project.godot</code> 里 <code>rendering/textures/canvas_textures/default_texture_filter = 0</code>（Nearest）。</p>
+</div>
+
+<h3>2.2 精灵图命名规范</h3>
+
+<p>统一命名让脚本能自动加载，避免硬编码路径：</p>
+
+<pre><code>art/
+├── chars/
+│   ├── player_idle_01.png      # 角色_动作_帧号
+│   ├── player_idle_02.png
+│   ├── player_run_01.png ... player_run_08.png
+│   ├── player_attack_01.png ... player_attack_06.png
+│   └── player_jump_01.png ... player_jump_03.png
+├── tiles/
+│   ├── tile_ground.png         # 单瓦片，32×32
+│   ├── tileset_outdoor.png     # 瓦片集，256×256 含 8×8 格
+│   └── ...
+├── props/
+│   ├── prop_shrine.png         # 道具_名称
+│   └── ...
+├── effects/
+│   ├── fx_slash_01.png         # 特效_类型_帧号
+│   └── ...
+└── ui/
+    └── ui_hpbar_fill.png</code></pre>
+
+<h3>2.3 帧动画规格</h3>
+
+<table>
+  <tr><th>动作</th><th>帧数</th><th>FPS</th><th>循环</th><th>分辨率</th></tr>
+  <tr><td>idle 待机</td><td>4-6</td><td>8</td><td>是</td><td>32×48</td></tr>
+  <tr><td>run 奔跑</td><td>6-8</td><td>12</td><td>是</td><td>32×48</td></tr>
+  <tr><td>jump 跳跃</td><td>3（起跳/空中/落地）</td><td>10</td><td>否</td><td>32×48</td></tr>
+  <tr><td>attack 攻击</td><td>5-6</td><td>15</td><td>否</td><td>48×48（含武器范围）</td></tr>
+  <tr><td>hit 受击</td><td>2</td><td>8</td><td>否</td><td>32×48</td></tr>
+  <tr><td>death 死亡</td><td>6-8</td><td>10</td><td>否</td><td>32×48</td></tr>
+</table>
+
+<h3>2.4 精灵图集制作工具</h3>
+
+<ul>
+  <li><strong>Aseprite</strong>（付费，行业标杆）：像素绘制 + 帧动画 + 导出 spritesheet，<code>$19.99</code> 一次买断。导出时选"Horizontal Strip"或"Grid"，帧间距设 0。</li>
+  <li><strong>LibreSprite</strong>（免费开源）：Aseprite 的开源分支，功能够用。</li>
+  <li><strong>Pixelorama</strong>（免费，Godot 插件）：直接在 Godot 里画像素，导出即用。</li>
+  <li><strong>Krita</strong>（免费）：非像素专用但支持，适合手绘风格素材。</li>
+</ul>
+
+<p>导出 spritesheet 后，在 Godot 里用 <code>SpriteFrames</code> 资源拆分（见第八章动画系统）。若用单张大图，设 <code>AnimatedSprite2D</code> 的 <code>Hframes</code>/<code>Vframes</code> 自动切分。</p>
+
+<h3>2.5 色彩与风格统一</h3>
+
+<p>定义调色板避免色彩混乱。建议用限色调色板（16-32 色），像素风尤其重要：</p>
+
+<ul>
+  <li>主色调：暖灰背景 + 柔和强调色（项目当前用紫 <code>#7c5cff</code> 为品牌色）</li>
+  <li>角色区分色：Player 绿 <code>#4dcc6e</code>、Companion 粉 <code>#e699c0</code>、Monster 红 <code>#b33333</code>、NPC 米黄 <code>#ccb280</code></li>
+  <li>明度层次：背景低明度，角色中明度，特效高明度，保证角色在背景中可读</li>
+</ul>
+
+<div class="prompt-box">
+<pre><code>请帮我制作 [角色/怪物/道具] 的精灵图规范：
+1. 用 Aseprite 规格，分辨率 [32x48]，像素风，限 [16] 色调色板
+2. 动作：idle(6帧) run(8帧) attack(6帧) hit(2帧) death(8帧)
+3. 帧率：idle=8fps run=12fps attack=15fps
+4. 导出为水平条带 spritesheet，文件名 char_[name]_[action].png
+5. 角色脚底对齐每帧底部边缘（确保换帧不抖动）
+6. 给出调色板和每帧动作描述
+参考：Godot 4.7 精灵图导入要关 Filter 保持像素锐利</code></pre>
+</div>
+
+<h2 id="m3"><span class="n">03</span> 瓦片图设计、制作与拆分</h2>
+
+<p>瓦片（Tile）是构成关卡地面的基本单元。项目当前用大张背景图当地面，缺少碰撞精度和可复用性。改为瓦片系统后，可以拼出任意关卡、自动生成碰撞、支持地形过渡。</p>
+
+<h3>3.1 瓦片设计原则</h3>
+
+<ul>
+  <li><strong>32×32 基准</strong>：所有瓦片 32×32，与角色碰撞体（24 宽）兼容，角色不会卡在格子里。</li>
+  <li><strong>无缝拼接</strong>：瓦片边缘必须能无缝衔接，绘制时注意左右上下边缘像素连续。</li>
+  <li><strong>变体丰富</strong>：同一种地形准备 3-5 个变体（如草地 4 种、泥土 4 种），自动随机避免重复感。</li>
+  <li><strong>过渡瓦片</strong>：两种地形交界处用过渡瓦片（草地→泥土的渐变边），用 Godot 的 Terrain（地形画笔）自动选择。</li>
+</ul>
+
+<h3>3.2 瓦片集制作流程</h3>
+
+<ol>
+  <li><span class="step-num">1</span>在 Aseprite 新建 <code>256×256</code> 画布，8×8 格，每格 32×32。</li>
+  <li><span class="step-num">2</span>绘制基础地形：纯色草地、纯色泥土各占一格。</li>
+  <li><span class="step-num">3</span>绘制过渡瓦片：草→泥的 8 个方向（上下左右四边 + 四角），用 47-tile 或 16-tile 自动地形规则。</li>
+  <li><span class="step-num">4</span>绘制装饰瓦片：花朵、石头、裂缝等，作为单独瓦片手动放置。</li>
+  <li><span class="step-num">5</span>导出 PNG，命名 <code>tileset_outdoor.png</code>，放入 <code>art/tiles/</code>。</li>
+</ol>
+
+<h3>3.3 在 Godot 中拆分为 TileSet</h3>
+
+<ol>
+  <li><span class="step-num">1</span>文件系统选中 <code>tileset_outdoor.png</code> → 检视面板 → <code>Texture</code>。</li>
+  <li><span class="step-num">2</span>在场景里添加 <code>TileMapLayer</code> 节点（注意：4.7 用 TileMapLayer 不是 TileMap）。</li>
+  <li><span class="step-num">3</span>选中 TileMapLayer → 检视面板 <code>Tile Set</code> → 新建 TileSet 资源 → 拖入瓦片图。</li>
+  <li><span class="step-num">4</span>TileSet 编辑器底部面板打开 → <code>Add Tiles</code> 模式 → 框选所有瓦片 → 自动切分。</li>
+  <li><span class="step-num">5</span>设置 <code>Tile Size = 32×32</code>，确认每格对齐。</li>
+  <li><span class="step-num">6</span>切换到 <code>Select</code> 模式 → 选中每个瓦片 → 右侧加 <code>Collision</code> 多边形（地面瓦片画满格矩形，斜坡画三角形）。</li>
+  <li><span class="step-num">7</span>配置 <code>Terrain Sets</code>：定义草地和泥土两种地形，Godot 自动选择过渡瓦片。</li>
+</ol>
+
+<div class="callout">
+  <div class="t">碰撞层归属</div>
+  <p>瓦片碰撞默认加到 layer 1（地面）。如果要做单向平台（只从上方挡，可跳上），用 <code>One-way Collision</code> 勾选，角色从下方跳上去时穿过。</p>
+</div>
+
+<h3>3.4 瓦片图层规划</h3>
+
+<table>
+  <tr><th>图层</th><th>TileMapLayer 节点名</th><th>用途</th><th>z_index</th></tr>
+  <tr><td>背景远</td><td>LayerBackground</td><td>天空、远山，不参与碰撞</td><td>-10</td></tr>
+  <tr><td>地面</td><td>LayerGround</td><td>可踩的地面，有碰撞</td><td>0</td></tr>
+  <tr><td>装饰前</td><td>LayerDecorFront</td><td>草丛、花，角色身后</td><td>-1</td></tr>
+  <tr><td>前景</td><td>LayerForeground</td><td>树干、柱子，挡住角色</td><td>5</td></tr>
+</table>
+
+<h3>3.5 工具链</h3>
+
+<ul>
+  <li><strong>Aseprite</strong>：画瓦片集，用它的 tile 模式确保无缝。</li>
+  <li><strong>TileMapLayer</strong>（Godot 内置）：4.7 标准瓦片节点。</li>
+  <li><strong>TileSet 编辑器</strong>：Godot 底部面板，配置碰撞、地形、动画瓦片。</li>
+  <li><strong>LDtk / Tiled</strong>（可选）：外部关卡编辑器，画大场景后导出，适合复杂关卡。Godot 有 LDtk 导入插件。</li>
+</ul>
+
+<div class="prompt-box">
+<pre><code>请帮我搭建瓦片系统：
+1. 创建 TileMapLayer 节点替代当前 Ground 的大图背景
+2. 制作 32x32 瓦片集，包含草地/泥土/过渡瓦片各4变体
+3. 配置 TileSet：地面瓦片加满格碰撞(layer=1)，斜坡加三角形碰撞
+4. 设置 Terrain Sets 让草地泥土自动过渡
+5. 按四层规划（背景/地面/装饰前/前景）建4个 TileMapLayer 节点
+6. 用瓦片重新铺设 Village 场景地面，确保地面线仍在 y=520
+参考：Godot 4.7 用 TileMapLayer 节点，不是 TileMap</code></pre>
+</div>
+
+<h2 id="m4"><span class="n">04</span> 场景与瓦片系统搭建</h2>
+
+<p>场景结构决定后续所有系统的组织方式。项目当前用 <code>OutdoorGroup</code>/<code>IndoorGroup</code> 两组切换室内外，这套结构保留，但地面改用瓦片，并统一节点层级规范。</p>
+
+<h3>4.1 场景节点树标准结构</h3>
+
+<pre><code>Village (Node2D, 挂 VillageScene.gd)
+├── LayerBackground (TileMapLayer, z=-10)      # 远景天空
+├── OutdoorGroup (Node2D)
+│   ├── LayerGroundOutdoor (TileMapLayer, z=0) # 室外地面+碰撞
+│   ├── LayerDecorOutdoor (TileMapLayer, z=-1) # 室外装饰
+│   ├── Props (Node2D)                          # 建筑/树木 Sprite2D
+│   └── Monster (CharacterBody2D)
+├── IndoorGroup (Node2D)
+│   ├── LayerGroundIndoor (TileMapLayer, z=0)
+│   ├── LayerDecorIndoor (TileMapLayer, z=-1)
+│   ├── Props (Node2D)                          # 床/门/家具
+│   └── Grandma (Area2D, 挂 NPC.gd)
+├── LayerForeground (TileMapLayer, z=5)         # 前景遮挡
+├── Bounds (Node2D)                             # 边界墙
+│   ├── Ground (StaticBody2D)
+│   ├── LeftWall (StaticBody2D)
+│   └── RightWall (StaticBody2D)
+├── Player (CharacterBody2D)
+├── Camera2D
+├── Triggers (Node2D)
+│   ├── DoorTriggerIndoor (Area2D)
+│   └── DoorTriggerOutdoor (Area2D)
+├── GlobalUI (CanvasLayer, layer=10)           # 全局UI
+└── UI (CanvasLayer, layer=5, 挂 WordUI.gd)     # 战斗UI</code></pre>
+
+<h3>4.2 关键约定</h3>
+
+<table>
+  <tr><th>约定</th><th>值</th><th>原因</th></tr>
+  <tr><td>地面线 Y</td><td>520</td><td>所有角色脚底对齐此线</td></tr>
+  <tr><td>瓦片对齐</td><td>地面瓦片顶部 = 520</td><td>32px 瓦片，520/32=16.25，需调整瓦片锚点或地面线到 512(16格)或544</td></tr>
+  <tr><td>边界墙</td><td>左 x=0，右 x=2560</td><td>限制角色活动范围</td></tr>
+  <tr><td>z_index</td><td>背景-10 / 地面0 / 角色10 / UI100</td><td>保证渲染顺序正确</td></tr>
+</table>
+
+<div class="callout warn">
+  <div class="t">瓦片与地面线对齐问题</div>
+  <p>32px 瓦片从 y=0 开始铺，520 不是 32 的整数倍（520÷32=16.25）。两个选择：①把地面线改成 512（16×32）并同步改 GameConstants；②瓦片图层整体偏移 8px 让顶部对齐 520。建议选①，保持数值干净。</p>
+</div>
+
+<h3>4.3 室内外切换保留机制</h3>
+
+<p>当前 DoorTrigger 通过切换 OutdoorGroup/IndoorGroup 的 <code>modulate.a</code> 实现淡入淡出。改为瓦片后，这两组里各自的 TileMapLayer 一起随组淡入淡出，逻辑不变。注意 DoorTrigger 的触发位置要对齐门瓦片的位置。</p>
+
+<div class="prompt-box">
+<pre><code>请按标准结构重构 Village 场景：
+1. 保持 OutdoorGroup/IndoorGroup 双组结构
+2. 每组内加 TileMapLayer 节点替代大图背景
+3. 地面线从 520 调整为 512（32的整数倍），同步改 GameConstants.GROUND_Y
+4. 所有角色 position.y 改为 512
+5. 边界墙 LeftWall/RightWall 位置对齐场景宽度
+6. z_index 按规范设置（背景-10/地面0/角色10/UI100）
+7. 验证运行无报错，角色站在瓦片地面上不沉地</code></pre>
+</div>
+
+<h2 id="m5"><span class="n">05</span> 角色系统统一</h2>
+
+<p>角色系统是项目踩坑最多的地方。这一章把所有角色（Player/Companion/Monster/NPC）的配置统一为一套标准，确保任何角色都遵守相同规则。</p>
+
+<h3>5.1 原点在脚底的核心约定</h3>
+
+<div class="callout danger">
+  <div class="t">最重要的约定，违反就会沉地</div>
+  <p>所有角色节点的 <code>position.y</code> = 地面线（如 520）。节点原点定义在脚底，碰撞体和色块向上延伸。这样无论物理引擎怎么算，脚底永远贴地。</p>
+</div>
+
+<table>
+  <tr><th>元素</th><th>配置</th><th>说明</th></tr>
+  <tr><td>节点 position.y</td><td>= GROUND_Y</td><td>脚底位置</td></tr>
+  <tr><td>Body 色块 offset</td><td>left=-12, top=-32, right=12, bottom=0</td><td>向上延伸32px</td></tr>
+  <tr><td>CollisionShape2D position</td><td>(0, -16)</td><td>碰撞体中心在原点上方16px</td></tr>
+  <tr><td>CollisionShape2D size</td><td>24×32</td><td>与色块同高</td></tr>
+  <tr><td>floor_snap_length</td><td>8.0</td><td>落地吸附，消除间隙</td></tr>
+</table>
+
+<h3>5.2 角色基类设计</h3>
+
+<p>当前 Player/Companion/Monster 各写各的，重复代码多且容易不一致。建议抽出一个 <code>CharacterBase.gd</code> 基类：</p>
+
+<pre><code>class_name CharacterBase
+extends CharacterBody2D
+## 所有可战斗角色的基类
+
+@export var max_hp: int = 100
+@export var move_speed: float = 180.0
+@export var char_name: String = ""
+
+var current_hp: int
+var facing: int = 1  # 1=右 -1=左
+var is_dead: bool = false
+
+func _ready() -> void:
+    current_hp = max_hp
+    floor_snap_length = GameConstants.CHAR_FLOOR_SNAP
+    _setup_collision()
+    _setup_visual()
+
+func _setup_collision() -> void:
+    collision_layer = GameConstants.LAYER_CHARACTER_FULL
+    collision_mask = GameConstants.LAYER_CHARACTER_FULL
+
+func _setup_visual() -> void:
+    # 子类重写：创建色块/动画
+    pass
+
+func take_damage(amount: int, from_pos: Vector2) -> void:
+    if is_dead: return
+    current_hp = max(0, current_hp - amount)
+    var knockback = (global_position - from_pos).normalized() * 150
+    velocity = knockback
+    _on_hit()
+    if current_hp <= 0:
+        die()
+
+func die() -> void:
+    is_dead = true
+    # 子类重写：播死亡动画
+
+func _on_hit() -> void:
+    # 子类重写：受击反馈
+    pass</code></pre>
+
+<h3>5.3 各角色职责</h3>
+
+<table>
+  <tr><th>角色</th><th>基类</th><th>特有职责</th></tr>
+  <tr><td>Player</td><td>CharacterBase</td><td>读取输入、控制相机、操控切换</td></tr>
+  <tr><td>Companion</td><td>CharacterBase</td><td>AI跟随、可被切换操控、AI技能</td></tr>
+  <tr><td>Monster</td><td>CharacterBase</td><td>敌人AI、巡逻、追击、攻击</td></tr>
+  <tr><td>NPC</td><td>Area2D</td><td>非战斗，只触发对话（不继承基类）</td></tr>
+</table>
+
+<h3>5.4 碰撞层分配（已在 GameConstants 定义）</h3>
+
+<pre><code>LAYER_GROUND = 1           # 地面/墙壁
+LAYER_CHARACTER = 8        # 角色互相碰撞
+LAYER_CHARACTER_FULL = 9   # 1+8，既被检测又互撞
+LAYER_ATTACK_HITBOX = 16   # 攻击判定
+LAYER_ATTACK_TARGET = 4    # 可被攻击
+LAYER_TRIGGER = 64         # 门/NPC触发</code></pre>
+
+<p>角色 layer=9, mask=9（检测地面+角色）。攻击区 layer=16, mask=4（检测可被攻击目标）。怪物 layer=1（被角色检测），mask=9。</p>
+
+<h3>5.5 角色间防卡死</h3>
+
+<p>两个角色碰撞体重叠时物理引擎可能锁死。在 <code>move_and_slide()</code> 后调用分离函数，距离小于 28px 时互相推开。已在 Player/Companion 实现 <code>_separate_from_companions()</code>。</p>
+
+<div class="prompt-box">
+<pre><code>请帮我创建 CharacterBase.gd 角色基类：
+1. 继承 CharacterBody2D，原点在脚底(position.y=地面线)
+2. 统一配置：碰撞体24x32 position(0,-16)，floor_snap_length=8
+3. 碰撞层 layer=9 mask=9
+4. 提供 take_damage/die/_on_hit 虚方法供子类重写
+5. 内置受击击退逻辑
+6. 然后 Player/Companion/Monster 改为继承 CharacterBase，删除重复代码
+7. 验证运行无报错，角色行为与之前一致
+参考：GameConstants.gd 已定义所有常量</code></pre>
+</div>
+
+<h2 id="m6"><span class="n">06</span> 相机跟踪系统</h2>
+
+<p>相机系统之前因为 offset 公式多除 zoom 导致室内外地面线不齐。现在公式已修正，这一章定义完整的相机规范。</p>
+
+<h3>6.1 相机配置标准</h3>
+
+<table>
+  <tr><th>属性</th><th>值</th><th>说明</th></tr>
+  <tr><td>position.y</td><td>= GROUND_Y（固定）</td><td>不跟随玩家跳跃</td></tr>
+  <tr><td>position.x</td><td>lerp 跟随玩家</td><td>平滑跟随，速度系数8</td></tr>
+  <tr><td>zoom</td><td>室内1.4 / 室外1.0</td><td>DoorTrigger 切换时 lerp 过渡</td></tr>
+  <tr><td>offset.y</td><td>screen_h × (0.5 - 0.85)</td><td>地面线推到屏幕85%处</td></tr>
+  <tr><td>limit_left/right</td><td>0 / 2560</td><td>限制在场景内</td></tr>
+  <tr><td>limit_smoothed</td><td>true</td><td>边界过渡平滑</td></tr>
+</table>
+
+<h3>6.2 offset 公式推导</h3>
+
+<p>Camera2D 的屏幕坐标与世界坐标关系：<code>screen_y = H/2 + (world_y - cam_y) × zoom - offset.y</code>。地面线 <code>world_y = cam_y = GROUND_Y</code>，要落在 <code>H × 0.85</code>：</p>
+
+<pre><code>H × 0.85 = H/2 - offset.y
+offset.y = H × (0.5 - 0.85) = H × (-0.35)</code></pre>
+
+<p>关键：offset 是屏幕像素，<strong>与 zoom 无关</strong>。之前错误地除以 zoom 导致室内外不一致。</p>
+
+<h3>6.3 相机震动（受击/暴击反馈）</h3>
+
+<pre><code>func screen_shake(intensity: float, duration: float) -> void:
+    var tween = create_tween()
+    for i in range(int(duration * 20)):
+        var offset = Vector2(randf_range(-1,1), randf_range(-1,1)) * intensity
+        tween.tween_property(_camera, "offset", offset, 0.05)
+        intensity *= 0.9  # 衰减
+    tween.tween_property(_camera, "offset", Vector2.ZERO, 0.1)</code></pre>
+
+<h3>6.4 进阶：相机前瞻</h3>
+
+<p>角色移动时相机略微提前显示前方，增强方向感。在 x 跟踪里加速度方向偏移：</p>
+
+<pre><code>var look_ahead = velocity.x * 0.15  # 前瞻量
+_camera.global_position.x = lerp(_camera.global_position.x, 
+    global_position.x + look_ahead, 8.0 * delta)</code></pre>
+
+<div class="prompt-box">
+<pre><code>请优化相机系统：
+1. 确认 offset.y = screen_h × (0.5-0.85) 不除以zoom
+2. 添加相机前瞻：移动时朝速度方向偏移15%
+3. 添加 screen_shake(intensity, duration) 函数供受击调用
+4. 暴击震动 intensity=8，普通受击 intensity=4
+5. 验证室内外地面线都在屏幕85%，切换无跳动
+参考：Player.gd 的 _update_camera_zoom 方法</code></pre>
+</div>
+
+<h2 id="m7"><span class="n">07</span> 完整 UI 系统</h2>
+
+<p>当前 UI 用 WordUI.gd 代码生成，调整不直观。这一章定义 UI 系统规范，逐步迁移到场景节点。</p>
+
+<h3>7.1 UI 层级规划</h3>
+
+<table>
+  <tr><th>CanvasLayer</th><th>layer值</th><th>内容</th></tr>
+  <tr><td>BattleUI</td><td>5</td><td>血条、耐力条、技能槽、操控提示</td></tr>
+  <tr><td>DialogueUI</td><td>8</td><td>对话框、选项</td></tr>
+  <tr><td>GlobalUI</td><td>10</td><td>全局弹窗、暂停菜单、背包</td></tr>
+  <tr><td>ToastUI</td><td>15</td><td>浮层提示（获得物品、任务更新）</td></tr>
+</table>
+
+<h3>7.2 战斗 UI 布局</h3>
+
+<pre><code>BattleUI (CanvasLayer)
+├── BottomBar (Control, 锚点底部居中)
+│   ├── HPBar (ProgressBar, 左)
+│   ├── StaminaBar (ProgressBar, HP右侧)
+│   └── SkillSlots (HBoxContainer, 右)
+│       ├── Skill1 (TextureRect + Label键位)
+│       ├── Skill2
+│       └── Skill3
+├── CompanionInfo (Control, 锚点左下偏上)
+│   ├── CompanionHPBar
+│   └── CompanionName
+├── BossHPBar (Control, 锚点顶部居中, 默认隐藏)
+└── ComboCounter (Control, 锚点右上, 默认隐藏)</code></pre>
+
+<h3>7.3 UI 迁移步骤（从代码生成到场景节点）</h3>
+
+<ol>
+  <li><span class="step-num">1</span>在编辑器创建 <code>BattleUI.tscn</code>，根节点 CanvasLayer。</li>
+  <li><span class="step-num">2</span>手动添加 ProgressBar/Label 节点，按布局树组织。</li>
+  <li><span class="step-num">3</span>每个节点设 <code>unique_name_in_owner = true</code>（节点名旁的%图标），脚本用 <code>%HPBar</code> 引用。</li>
+  <li><span class="step-num">4</span>锚点用顶部工具栏预设，不用手算 offset。</li>
+  <li><span class="step-num">5</span>脚本里删除代码生成部分，改为 <code>@onready var hp_bar = %HPBar</code>。</li>
+  <li><span class="step-num">6</span>主题样式用 Theme 资源统一管理，避免每个控件单独设。</li>
+</ol>
+
+<h3>7.4 血条平滑过渡</h3>
+
+<pre><code>func update_hp(new_hp: int) -> void:
+    var tween = create_tween()
+    # 红色后景延迟减少（伤害残影）
+    tween.tween_property(_hp_after, "value", new_hp, 0.6).set_delay(0.2)
+    # 前景立即减少
+    _hp_bar.value = new_hp</code></pre>
+
+<h3>7.5 主题资源</h3>
+
+<p>创建 <code>theme.tres</code>（Theme 资源），统一设置：字体、字号、ProgressBar 样式、Button 样式。所有 UI 节点挂在 CanvasLayer 下，Theme 资源拖到 CanvasLayer 的 theme 属性，子节点自动继承。</p>
+
+<div class="prompt-box">
+<pre><code>请把 WordUI.gd 的代码生成 UI 迁移到场景节点：
+1. 创建 BattleUI.tscn，CanvasLayer 为根
+2. 按7.2布局添加血条/耐力条/技能槽节点
+3. 关键节点设 unique_name_in_owner
+4. 用锚点预设布局，不用手算offset
+5. 创建 theme.tres 统一字体和样式
+6. WordUI.gd 改为用 @onready 引用场景节点
+7. 实现血条平滑过渡（红色残影延迟减少）
+8. 验证 UI 正常显示，战斗中血量实时更新
+参考：Godot 4.7 Control 节点用锚点预设布局</code></pre>
+</div>
+
+<h2 id="m8"><span class="n">08</span> AI 跟随系统</h2>
+
+<p>Companion 需要跟随玩家移动，既不能掉队也不能贴脸卡死。这一章定义跟随 AI 的状态机和参数。</p>
+
+<h3>8.1 跟随状态机</h3>
+
+<pre><code>Companion AI 状态：
+├── IDLE        # 玩家在跟随半径内，原地待机
+├── FOLLOW      # 玩家超出跟随半径，追上去
+├── COMBAT      # 附近有敌人，进入战斗（见第九章）
+└── RETURN      # 离玩家太远，传送回来</code></pre>
+
+<h3>8.2 跟随参数</h3>
+
+<table>
+  <tr><th>参数</th><th>值</th><th>说明</th></tr>
+  <tr><td>follow_radius</td><td>120</td><td>玩家在此距离内，Companion 待机</td></tr>
+  <tr><td>catchup_radius</td><td>250</td><td>超过此距离全速追赶</td></tr>
+  <tr><td>teleport_radius</td><td>800</td><td>超过此距离直接传送回玩家身边</td></tr>
+  <tr><td>follow_speed</td><td>220</td><td>跟随移动速度（略快于玩家180）</td></tr>
+  <tr><td>follow_offset_x</td><td>-50</td><td>站在玩家身后50px</td></tr>
+  <tr><td>stop_distance</td><td>60</td><td>到达目标点60px内停止</td></tr>
+</table>
+
+<h3>8.3 跟随核心逻辑</h3>
+
+<pre><code>func _ai_follow(delta: float) -> void:
+    var player = GameManager.player_node
+    if not player: return
+    var dist = global_position.distance_to(player.global_position)
+    
+    # 太远传送回来
+    if dist > 800:
+        global_position = player.global_position + Vector2(-50, 0)
+        return
+    
+    # 在跟随半径内，待机
+    if dist < 120:
+        velocity.x = 0
+        _play_anim("idle")
+        return
+    
+    # 追赶
+    var target_x = player.global_position.x - 50 * facing
+    var dir = sign(target_x - global_position.x)
+    var speed = follow_speed
+    if dist > 250:  # 太远全速
+        speed = follow_speed * 1.3
+    velocity.x = dir * speed
+    if dir != 0: facing = dir
+    _play_anim("run")</code></pre>
+
+<h3>8.4 避免跟丢的技巧</h3>
+
+<ul>
+  <li><strong>路径预测</strong>：跟随目标不是玩家当前位置，而是玩家速度方向上的预测点，减少滞后。</li>
+  <li><strong>掉队加速</strong>：距离越远速度越快，dist>catchup_radius 时速度×1.3。</li>
+  <li><strong>传送兜底</strong>：dist>800 直接传送，防止卡在墙后。</li>
+  <li><strong>跳跃跟随</strong>：玩家跳跃时，Companion 也跳。检测 <code>player.is_on_floor() == false</code> 且 Companion 在地面时给跳跃速度。</li>
+</ul>
+
+<h3>8.5 复杂地形寻路（NavigationAgent2D）</h3>
+
+<p>如果场景有高低差或障碍，纯直线跟随会卡墙。用 <code>NavigationAgent2D</code> 做路径规划：</p>
+
+<ol>
+  <li>场景加 <code>NavigationRegion2D</code> 节点，用导航多边形画出可走区域。</li>
+  <li>烘焙：<code>NavigationServer2D</code> 自动生成导航网格。</li>
+  <li>Companion 加 <code>NavigationAgent2D</code> 子节点。</li>
+  <li>每帧设 <code>agent.target_position = player.global_position</code>。</li>
+  <li>读取 <code>agent.get_next_path_position()</code> 获取下一路径点，朝它移动。</li>
+</ol>
+
+<div class="callout">
+  <div class="t">简单横版不需要导航</div>
+  <p>当前项目是纯横版（只有左右移动+跳跃），没有复杂地形，直线跟随 + 传送兜底足够。等加了高低差平台再引入 NavigationAgent2D。</p>
+</div>
+
+<div class="prompt-box">
+<pre><code>请完善 Companion 的 AI 跟随系统：
+1. 实现四状态机：IDLE/FOLLOW/COMBAT/RETURN
+2. 参数：follow_radius=120 catchup_radius=250 teleport_radius=800
+3. 跟随目标点=玩家身后50px，而非玩家正位置
+4. 距离越远速度越快(catchup时x1.3)
+5. 超过800px传送回来
+6. 玩家跳跃时Companion也跳
+7. 被切换为操控时停止AI，交还时恢复
+8. 验证：玩家移动Companion跟随，停下Companion待机，不卡墙不掉队
+参考：Companion.gd 已有基础跟随逻辑</code></pre>
+</div>
+
+<h2 id="m9"><span class="n">09</span> AI 技能释放</h2>
+
+<p>Companion 在战斗中需要自动释放技能。这一章定义 AI 技能决策逻辑。</p>
+
+<h3>9.1 技能决策优先级</h3>
+
+<table>
+  <tr><th>优先级</th><th>条件</th><th>动作</th></tr>
+  <tr><td>1</td><td>自身 HP < 30%</td><td>释放治疗技能（有冷却）</td></tr>
+  <tr><td>2</td><td>敌人在攻击范围内 & 技能就绪</td><td>释放攻击技能</td></tr>
+  <tr><td>3</td><td>敌人在视野内但超出攻击范围</td><td>移动靠近</td></tr>
+  <tr><td>4</td><td>无敌人</td><td>回到跟随玩家</td></tr>
+</table>
+
+<h3>9.2 技能数据结构</h3>
+
+<pre><code># 技能资源定义
+class_name SkillData extends Resource
+@export var skill_name: String
+@export var cooldown: float = 2.0       # 冷却时间
+@export var range: float = 80.0          # 施放距离
+@export var damage: int = 20             # 伤害
+@export var stamina_cost: int = 15       # 耐力消耗
+@export var cast_time: float = 0.3       # 前摇
+@export var recovery_time: float = 0.4   # 后摇
+@export var animation: String = "attack" # 播放动画
+@export var effect_scene: PackedScene    # 特效预制体
+
+# Companion 持有的技能列表
+var skills: Array[SkillData] = []
+var cooldown_timers: Dictionary = {}  # 技能名 → 剩余冷却</code></pre>
+
+<h3>9.3 技能释放流程</h3>
+
+<pre><code>func _ai_try_cast_skill() -> bool:
+    var target = _find_nearest_enemy()
+    if target == null: return false
+    
+    for skill in skills:
+        if not _is_skill_ready(skill): continue
+        if not _has_enough_stamina(skill): continue
+        
+        var dist = global_position.distance_to(target.global_position)
+        if dist > skill.range: continue  # 太远不放
+        
+        # 满足条件，释放
+        _cast_skill(skill, target)
+        return true
+    return false
+
+func _cast_skill(skill: SkillData, target: Node2D) -> void:
+    # 朝向目标
+    facing = sign(target.global_position.x - global_position.x)
+    # 扣耐力
+    current_stamina -= skill.stamina_cost
+    # 进冷却
+    cooldown_timers[skill.skill_name] = skill.cooldown
+    # 播前摇动画
+    _play_anim(skill.animation)
+    await get_tree().create_timer(skill.cast_time).timeout
+    # 生成特效 + 造成伤害
+    _spawn_effect(skill, target)
+    # 后摇
+    await get_tree().create_timer(skill.recovery_time).timeout</code></pre>
+
+<h3>9.4 AI 不会"无脑放技能"的约束</h3>
+
+<ul>
+  <li><strong>冷却时间</strong>：每个技能独立冷却，防止刷屏。</li>
+  <li><strong>耐力消耗</strong>：耐力不足不放，避免空放。</li>
+  <li><strong>前摇/后摇</strong>：释放期间无法移动，有破绽。</li>
+  <li><strong>朝向要求</strong>：敌人在背后时不放，先转身。</li>
+  <li><strong>随机延迟</strong>：决策后加 0.1-0.3s 随机延迟，避免机械感。</li>
+</ul>
+
+<div class="prompt-box">
+<pre><code>请为 Companion 实现 AI 技能释放系统：
+1. 创建 SkillData.gd 资源类，含冷却/范围/伤害/耐力/前后摇字段
+2. Companion 持有技能列表，每个技能独立冷却计时
+3. 决策优先级：自保治疗 > 攻击技能 > 靠近 > 跟随
+4. 释放流程：朝向→扣耐力→进冷却→前摇→特效伤害→后摇
+5. 前后摇期间锁定移动
+6. 决策后加0.1-0.3s随机延迟避免机械感
+7. 验证：靠近怪物自动攻击，耐力不足不放，有冷却间隔
+参考：CharacterManager 里已定义角色技能数据</code></pre>
+</div>
+
+<h2 id="m10"><span class="n">10</span> AI 避让与走位</h2>
+
+<p>好的战斗 AI 不是站桩输出，会躲避攻击、保持距离、绕侧。这一章定义避让行为。</p>
+
+<h3>10.1 避让触发条件</h3>
+
+<table>
+  <tr><th>触发</th><th>动作</th><th>冷却</th></tr>
+  <tr><td>敌人开始攻击动画（前摇）</td><td>向敌人侧后方闪避</td><td>1.5s</td></tr>
+  <tr><td>敌人释放远程技能</td><td>横向移动躲弹道</td><td>1.0s</td></tr>
+  <tr><td>自身 HP < 40%</td><td>后撤拉开距离</td><td>持续</td></tr>
+  <tr><td>玩家正在攻击同一敌人</td><td>绕到敌人另一侧避免抢位</td><td>0.5s</td></tr>
+</table>
+
+<h3>10.2 避让实现</h3>
+
+<pre><code>func _ai_dodge(enemy: Node2D, delta: float) -> void:
+    if _dodge_cooldown > 0:
+        _dodge_cooldown -= delta
+        return
+    
+    # 检测敌人是否在攻击
+    if enemy.has_method("is_attacking") and enemy.is_attacking():
+        # 闪避方向：敌人侧后方
+        var to_enemy = enemy.global_position - global_position
+        var dodge_dir = -sign(to_enemy.x)  # 反向
+        # 有时往玩家方向靠
+        var player = GameManager.player_node
+        if player and randf() < 0.5:
+            dodge_dir = sign(player.global_position.x - global_position.x)
+        velocity.x = dodge_dir * move_speed * 1.5  # 闪避加速
+        _dodge_cooldown = 1.5
+        _play_anim("run")
+
+func _ai_keep_distance(enemy: Node2D, ideal_dist: float, delta: float) -> void:
+    var dist = global_position.distance_to(enemy.global_position)
+    if dist < ideal_dist - 20:
+        # 太近后撤
+        velocity.x = -sign(enemy.global_position.x - global_position.x) * move_speed
+    elif dist > ideal_dist + 20:
+        # 太远靠近
+        velocity.x = sign(enemy.global_position.x - global_position.x) * move_speed</code></pre>
+
+<h3>10.3 走位策略</h3>
+
+<ul>
+  <li><strong>理想距离</strong>：近战型保持 60-100px，远程型保持 150-200px。</li>
+  <li><strong>侧向移动</strong>：不完全直线靠近，走斜线让敌人难以瞄准。</li>
+  <li><strong>不与玩家抢位</strong>：检测玩家位置，选择玩家对侧的攻击位。</li>
+  <li><strong>预判敌人朝向</strong>：敌人转向时提前移动到其背后。</li>
+</ul>
+
+<h3>10.4 行为权重融合</h3>
+
+<p>多个行为同时触发时（如既要跟随玩家又要躲敌人），用权重融合而非硬切换：</p>
+
+<pre><code>var desired_velocity = Vector2.ZERO
+desired_velocity += _follow_player_weight() * 1.0
+desired_velocity += _dodge_enemy_weight() * 2.0   # 避让权重高
+desired_velocity += _attack_position_weight() * 1.5
+velocity = desired_velocity.normalized() * move_speed</code></pre>
+
+<div class="prompt-box">
+<pre><code>请为 Companion 实现 AI 避让与走位：
+1. 检测敌人攻击前摇，触发侧后方闪避(冷却1.5s)
+2. HP<40%时持续后撤拉开距离
+3. 保持理想攻击距离(近战60-100px)
+4. 走斜线靠近而非直线
+5. 与玩家不抢位：选择玩家对侧攻击
+6. 用行为权重融合多个目标(避让2.0/攻击位1.5/跟随1.0)
+7. 验证：敌人攻击时Companion闪避，不站桩，不与玩家挤一起
+参考：Companion.gd 的 _physics_process</code></pre>
+</div>
+
+<h2 id="m11"><span class="n">11</span> 怪物设计与 AI</h2>
+
+<p>怪物是玩家的主要对手，需要多样的行为模式让战斗有趣。这一章定义怪物类型、AI 行为树和数据驱动设计。</p>
+
+<h3>11.1 怪物类型规划</h3>
+
+<table>
+  <tr><th>类型</th><th>行为</th><th>HP</th><th>速度</th><th>攻击方式</th></tr>
+  <tr><td>巡逻兵</td><td>固定路径巡逻，看到玩家追击</td><td>60</td><td>100</td><td>近战挥砍</td></tr>
+  <tr><td>冲刺兵</td><td>蓄力后高速冲刺</td><td>40</td><td>60/冲刺400</td><td>冲撞</td></tr>
+  <tr><td>弓箭手</td><td>保持距离远程射击</td><td>30</td><td>80</td><td>射箭</td></tr>
+  <tr><td>法师</td><td>蓄力释放范围法术</td><td>35</td><td>60</td><td>火球/冰圈</td></tr>
+  <tr><td>精英/Boss</td><td>多阶段，混合技能</td><td>300+</td><td>120</td><td>多技能轮换</td></tr>
+</table>
+
+<h3>11.2 怪物状态机</h3>
+
+<pre><code>Monster AI 状态：
+├── SPAWN      # 生成动画，无敌
+├── IDLE       # 待机，检测玩家
+├── PATROL     # 巡逻（巡逻兵）
+├── CHASE      # 追击玩家
+├── ATTACK     # 攻击（前摇→判定→后摇）
+├── STUNNED    # 被击晕
+├── HURT       # 受击硬直
+└── DEAD       # 死亡动画→销毁</code></pre>
+
+<h3>11.3 感知系统</h3>
+
+<pre><code># 视野检测
+func _can_see_player() -> bool:
+    var player = GameManager.player_node
+    if not player: return false
+    var dist = global_position.distance_to(player.global_position)
+    if dist > sight_range: return false  # 超出视野距离
+    # 朝向检查：只看面朝方向
+    var to_player = player.global_position - global_position
+    if sign(to_player.x) != facing and not has_360_vision:
+        return false
+    # 射线检测：墙挡住看不见
+    var space = get_world_2d().direct_space_state
+    var query = PhysicsRayQueryParameters2D.create(
+        global_position, player.global_position, collision_mask)
+    var result = space.intersect_ray(query)
+    return result and result.collider == player</code></pre>
+
+<h3>11.4 数据驱动的怪物定义</h3>
+
+<p>用资源（Resource）定义怪物属性，便于批量配置和平衡调整：</p>
+
+<pre><code># monster_data.gd
+class_name MonsterData extends Resource
+@export var monster_name: String
+@export var max_hp: int = 60
+@export var move_speed: float = 100
+@export var sight_range: float = 400
+@export var attack_range: float = 60
+@export var attack_damage: int = 15
+@export var attack_cooldown: float = 1.5
+@export var attack_windup: float = 0.3   # 前摇
+@export var attack_recovery: float = 0.5 # 后摇
+@export var exp_reward: int = 20
+@export var sprite_frames: SpriteFrames
+@export var ai_type: String = "patrol"   # patrol/rush/archer/mage</code></pre>
+
+<p>每种怪物建一个 <code>.tres</code> 资源文件，场景里 Monster 节点引用对应资源，代码读取属性。改平衡只需改资源文件，不动代码。</p>
+
+<h3>11.5 攻击判定时机</h3>
+
+<div class="callout warn">
+  <div class="t">攻击伤害在动画特定帧触发，不是一按就造成</div>
+  <p>攻击流程：前摇动画（0.3s，无伤害）→ 判定帧（开启 AttackArea，0.1s 造成伤害）→ 后摇动画（0.5s，无伤害）。用 AnimationPlayer 的 Function Call Track 在判定帧调用 <code>_enable_hitbox()</code>，结束调用 <code>_disable_hitbox()</code>。这样伤害与视觉同步，玩家能看到攻击挥出的瞬间。</p>
+</div>
+
+<div class="prompt-box">
+<pre><code>请搭建怪物系统：
+1. 创建 MonsterData.gd 资源类，含HP/速度/视野/攻击/前后摇/奖励字段
+2. 实现5种怪物类型配置资源(.tres)：巡逻兵/冲刺兵/弓箭手/法师/精英
+3. Enemy.gd 实现状态机：SPAWN/IDLE/PATROL/CHASE/ATTACK/STUNNED/HURT/DEAD
+4. 感知系统：视野距离+朝向+射线检测墙挡
+5. 攻击用AnimationPlayer函数调用轨道在判定帧开关hitbox
+6. 怪物原点在脚底，碰撞24x32，遵守角色统一规范
+7. 验证：玩家靠近怪物追击，攻击有前摇后摇，死亡播放动画后销毁
+参考：怪物继承 CharacterBase.gd</code></pre>
+</div>
+
+<h2 id="m12"><span class="n">12</span> 战斗反馈系统</h2>
+
+<p>战斗手感取决于反馈的丰富度。攻击命中、受击、暴击、击杀都需要多层级反馈。这一章定义反馈规范。</p>
+
+<h3>12.1 反馈层级</h3>
+
+<table>
+  <tr><th>层级</th><th>反馈</th><th>触发</th></tr>
+  <tr><td>角色层</td><td>受击闪白、击退、硬直</td><td>被攻击命中</td></tr>
+  <tr><td>特效层</td><td>命中粒子、伤害数字、斩击特效</td><td>攻击命中目标</td></tr>
+  <tr><td>画面层</td><td>屏幕震动、顿帧、闪屏</td><td>暴击/重击</td></tr>
+  <tr><td>音效层</td><td>挥砍声、命中声、受击声</td><td>对应动作</td></tr>
+  <tr><td>UI层</td><td>血条残影、连击数弹出</td><td>血量变化/连击</td></tr>
+</table>
+
+<h3>12.2 命中反馈实现</h3>
+
+<pre><code>func _on_hit_landed(target: Node2D, damage: int, is_crit: bool) -> void:
+    # 特效层：命中粒子
+    var hit_fx = HIT_FX_SCENE.instantiate()
+    hit_fx.global_position = target.global_position
+    get_tree().current_scene.add_child(hit_fx)
+    # 特效层：伤害数字
+    _spawn_damage_number(target.global_position, damage, is_crit)
+    # 画面层：暴击才震动顿帧
+    if is_crit:
+        GameManager.player_node.screen_shake(8, 0.2)
+        Engine.time_scale = 0.3  # 顿帧
+        await get_tree().create_timer(0.05, true, false, true).timeout
+        Engine.time_scale = 1.0
+    else:
+        GameManager.player_node.screen_shake(4, 0.1)
+    # 音效层
+    AudioManager.play_sfx("hit" if not is_crit else "crit")</code></pre>
+
+<h3>12.3 伤害数字</h3>
+
+<pre><code>func _spawn_damage_number(pos: Vector2, dmg: int, crit: bool) -> void:
+    var label = Label.new()
+    label.text = str(dmg)
+    label.position = pos + Vector2(randf_range(-10,10), -40)
+    label.add_theme_font_size_override("font_size", 18 if crit else 14)
+    label.add_theme_color_override("font_color", 
+        Color(1,0.8,0.2) if crit else Color(1,1,1))
+    label.add_theme_color_override("font_outline_color", Color(0,0,0))
+    label.add_theme_constant_override("outline_size", 4)
+    label.z_index = 100
+    get_tree().current_scene.add_child(label)
+    # 上浮+淡出
+    var tween = create_tween()
+    tween.tween_property(label, "position:y", pos.y - 80, 0.6)
+    tween.parallel().tween_property(label, "modulate:a", 0.0, 0.6)
+    tween.tween_callback(label.queue_free)</code></pre>
+
+<h3>12.4 受击闪白</h3>
+
+<pre><code>func _on_hit() -> void:
+    # 闪白
+    var sprite = get_node_or_null("AnimatedSprite2D")
+    if sprite:
+        sprite.modulate = Color(5, 5, 5)  # 过曝白
+        var tw = create_tween()
+        tw.tween_property(sprite, "modulate", Color.WHITE, 0.15)
+    # 硬直
+    _hurt_stun = 0.2  # 0.2s无法行动</code></pre>
+
+<h3>12.5 顿帧（Hit Stop）</h3>
+
+<p>攻击命中的瞬间短暂减速全局时间，增加打击感。暴击顿 0.05s，普通命中 0.02s。用 <code>Engine.time_scale</code> 实现，注意要恢复。</p>
+
+<div class="prompt-box">
+<pre><code>请实现完整战斗反馈系统：
+1. 攻击命中时：生成命中粒子特效+伤害数字
+2. 伤害数字上浮淡出，暴击用金色加大字号
+3. 受击角色闪白0.15s+硬直0.2s
+4. 暴击触发屏幕震动(intensity=8)+全局顿帧0.05s
+5. 普通命中轻微震动(intensity=4)
+6. 击杀触发慢动作0.3s+粒子爆发
+7. 血条残影：前景立即减，红色后景0.6s延迟减
+8. 连击计数：2s内连续命中累加，右上角弹出
+9. 验证：攻击有明显打击感，暴击反馈强烈
+参考：CharacterBase.take_damage 已有击退逻辑</code></pre>
+</div>
+
+<h2 id="m13"><span class="n">13</span> 动画系统</h2>
+
+<p>当前角色用色块占位，后期替换为精灵动画。这一章定义动画系统的搭建方式。</p>
+
+<h3>13.1 AnimatedSprite2D vs AnimationPlayer</h3>
+
+<table>
+  <tr><th></th><th>AnimatedSprite2D</th><th>AnimationPlayer</th></tr>
+  <tr><td>适用</td><td>纯帧动画（精灵序列）</td><td>复杂动画（多属性+事件）</td></tr>
+  <tr><td>制作</td><td>SpriteFrames 资源</td><td>Animation 资源 + 时间轴</td></tr>
+  <tr><td>事件</td><td>仅 animation_finished</td><td>函数调用轨道（任意帧触发）</td></tr>
+  <tr><td>推荐</td><td>简单角色</td><td>需要攻击判定的角色</td></tr>
+</table>
+
+<p>建议角色用 <code>AnimationPlayer</code>，因为它能在攻击动画的判定帧调用函数开关 hitbox，与战斗系统配合更精确。</p>
+
+<h3>13.2 SpriteFrames 资源制作</h3>
+
+<ol>
+  <li>文件系统右键 → New Resource → <code>SpriteFrames</code>。</li>
+  <li>双击打开底部 SpriteFrames 编辑器。</li>
+  <li>点 <code>Add Animation</code> 创建 idle/run/attack/jump/hit/death 动画。</li>
+  <li>从文件系统拖帧图到动画时间轴。</li>
+  <li>设 FPS 和 Loop（idle/run 循环，其他不循环）。</li>
+  <li>保存为 <code>player_frames.tres</code>。</li>
+</ol>
+
+<h3>13.3 AnimationPlayer 攻击动画与事件</h3>
+
+<ol>
+  <li>角色场景加 <code>AnimationPlayer</code> 子节点。</li>
+  <li>新建动画 <code>attack</code>，时长 = 前摇+判定+后摇。</li>
+  <li>添加轨迹：Sprite 的 <code>frame</code> 属性，关键帧设各帧。</li>
+  <li>添加 Function Call 轨道：在前摇结束帧调用 <code>_enable_hitbox()</code>，判定结束帧调用 <code>_disable_hitbox()</code>。</li>
+  <li>代码：<code>$AnimationPlayer.play("attack")</code>，监听 <code>animation_finished</code> 回 idle。</li>
+</ol>
+
+<h3>13.4 动画状态机</h3>
+
+<p>用代码控制动画切换，根据角色状态播对应动画：</p>
+
+<pre><code>func _update_anim() -> void:
+    if is_dead:
+        _play("death")
+    elif _hurt_stun > 0:
+        _play("hit")
+    elif not is_on_floor():
+        _play("jump" if velocity.y < 0 else "fall")
+    elif abs(velocity.x) > 10:
+        _play("run")
+    else:
+        _play("idle")
+
+func _play(anim: String) -> void:
+    if _anim.current_animation != anim:
+        _anim.play(anim)</code></pre>
+
+<h3>13.5 翻转朝向</h3>
+
+<pre><code># 精灵随朝向翻转
+sprite.flip_h = (facing == -1)
+# 攻击区位置随朝向
+attack_shape.position.x = ATTACK_OFFSET * facing</code></pre>
+
+<div class="prompt-box">
+<pre><code>请把色块占位替换为动画系统：
+1. 创建 SpriteFrames 资源，含 idle/run/jump/attack/hit/death 六动画
+2. 角色场景加 AnimatedSprite2D + AnimationPlayer
+3. attack动画用Function Call轨道在判定帧开关hitbox
+4. _update_anim 根据状态播对应动画(死>受击>空中>移动>待机)
+5. 精灵随facing翻转，攻击区随facing偏移
+6. 脚底对齐：所有帧底部在同一Y，避免换帧抖动
+7. 验证：移动有跑动画，攻击有判定帧，受击闪白，死亡播动画
+参考：第二章帧动画规格表</code></pre>
+</div>
+
+<h2 id="m14"><span class="n">14</span> 光影、粒子与特效</h2>
+
+<p>视觉表现层。光影营造氛围，粒子增加冲击感，特效让技能华丽。</p>
+
+<h3>14.1 2D 光照系统</h3>
+
+<p>Godot 4 的 2D 光照用 <code>PointLight2D</code> + <code>CanvasModulate</code>：</p>
+
+<ol>
+  <li>场景加 <code>CanvasModulate</code> 节点，设 <code>color</code> 为暗色（如 <code>Color(0.3, 0.3, 0.4)</code>）作为环境光。</li>
+  <li>光源处加 <code>PointLight2D</code>，设 <code>texture</code>（径向渐变图）、<code>color</code>、<code>energy</code>。</li>
+  <li>需要被光照影响的精灵，材质用 <code>CanvasItemMaterial</code> 设 <code>light_mode = Light Only</code> 或 <code>Normal Map</code>。</li>
+  <li>室内用暖黄光（火炉），室外用冷蓝光（月光）。</li>
+</ol>
+
+<h3>14.2 粒子系统（GPUParticles2D）</h3>
+
+<table>
+  <tr><th>场景</th><th>参数要点</th></tr>
+  <tr><td>命中火花</td><td>8-15粒子，径向喷射，0.3s寿命，橙黄色，重力小</td></tr>
+  <tr><td>奔跑扬尘</td><td>2-3粒子/帧，向后下方，0.5s，灰白色，重力正常</td></tr>
+  <tr><td>跳跃落尘</td><td>落地瞬间8粒子，水平散开，0.4s，土色</td></tr>
+  <tr><td>暴击爆发</td><td>20粒子，全向喷射，0.5s，金色，无重力</td></tr>
+  <tr><td>死亡碎裂</td><td>15粒子，向上喷射后落下，1s，角色色，重力大</td></tr>
+</table>
+
+<h3>14.3 特效预制体</h3>
+
+<p>每个特效做成独立场景（<code>.tscn</code>），用代码实例化：</p>
+
+<pre><code># fx_slash.tscn 结构
+Node2D
+├── AnimatedSprite2D (斩击动画，自动播放)
+├── GPUParticles2D (火花粒子)
+└── Timer (0.4s后自动销毁)
+
+# 代码调用
+var fx = preload("res://effects/fx_slash.tscn").instantiate()
+fx.global_position = hit_pos
+fx.rotation = attack_angle
+get_tree().current_scene.add_child(fx)</code></pre>
+
+<h3>14.4 屏幕特效</h3>
+
+<ul>
+  <li><strong>闪屏</strong>：全屏 ColorRect，命中时 modulate.a 快速 0→0.5→0。</li>
+  <li><strong>暗角</strong>：边缘渐变图，战斗时加强，平时淡。</li>
+  <li><strong>径向模糊</strong>：暴击瞬间用 Shader 做，Godot 4 的 CanvasItem shader。</li>
+  <li><strong>色差</strong>：受击时 RGB 通道偏移，用 Shader 实现。</li>
+</ul>
+
+<h3>14.5 着色器（Shader）</h3>
+
+<p>常用特效着色器，新建 <code>shader_material</code> 挂到精灵上：</p>
+
+<pre><code>// 受击闪白 shader
+shader_type canvas_item;
+uniform float flash_amount : hint_range(0, 1) = 0;
+void fragment() {
+    vec4 col = texture(TEXTURE, UV);
+    col.rgb = mix(col.rgb, vec3(1.0), flash_amount);
+    COLOR = col;
+}
+// 代码：material.set_shader_parameter("flash_amount", 1.0) 闪白</code></pre>
+
+<div class="prompt-box">
+<pre><code>请实现视觉表现层：
+1. 室内加CanvasModulate暗环境+PointLight2D火炉暖光
+2. 制作5种粒子预制体：命中火花/奔跑扬尘/跳跃落尘/暴击爆发/死亡碎裂
+3. 斩击特效预制体：动画+粒子+自动销毁
+4. 受击闪白用Shader(flash_amount参数)，替代modulate方案
+5. 暴击闪屏：全屏ColorRect快速0→0.5→0
+6. 战斗时暗角加强，平时淡
+7. 验证：攻击有粒子火花，暴击有闪屏+爆发，室内有光照氛围
+参考：Godot 4.7 用GPUParticles2D，CPUParticles2D已不推荐</code></pre>
+</div>
+
+<h2 id="m15"><span class="n">15</span> 交互系统</h2>
+
+<p>玩家与世界的交互：对话、拾取、机关、传送。当前已有 DoorTrigger 和 NPC 对话，这一章定义统一交互框架。</p>
+
+<h3>15.1 交互框架</h3>
+
+<pre><code># Interactable.gd - 挂到所有可交互对象
+class_name Interactable extends Area2D
+@export var prompt_text: String = "[E] 交互"
+@export var interact_range: float = 60.0
+
+signal interacted(player: Node2D)
+
+func _on_body_entered(body: Node2D) -> void:
+    if body.is_in_group("player"):
+        InteractionManager.register(self)
+
+func _on_body_exited(body: Node2D) -> void:
+    if body.is_in_group("player"):
+        InteractionManager.unregister(self)
+
+func interact(player: Node2D) -> void:
+    interacted.emit(player)
+    # 子类重写具体逻辑</code></pre>
+
+<h3>15.2 InteractionManager</h3>
+
+<p>单例管理当前可交互对象，显示提示，处理按键：</p>
+
+<pre><code># InteractionManager.gd (Autoload)
+var _current: Interactable = null
+
+func register(obj: Interactable) -> void:
+    _current = obj
+    _show_prompt(obj.prompt_text)
+
+func unregister(obj: Interactable) -> void:
+    if _current == obj:
+        _current = null
+        _hide_prompt()
+
+func _input(event: InputEvent) -> void:
+    if event.is_action_pressed("interact") and _current:
+        _current.interact(GameManager.player_node)</code></pre>
+
+<h3>15.3 交互类型</h3>
+
+<table>
+  <tr><th>类型</th><th>实现</th><th>提示</th></tr>
+  <tr><td>对话</td><td>继承 Interactable，interact 触发 DialogueManager</td><td>[E] 对话</td></tr>
+  <tr><td>拾取</td><td>interact 调 InventoryManager.add_item，然后销毁</td><td>[E] 拾取</td></tr>
+  <tr><td>门/传送</td><td>当前 DoorTrigger 改为继承 Interactable</td><td>[W] 外出</td></tr>
+  <tr><td>机关</td><td>interact 切换状态（开/关），触发事件</td><td>[E] 启动</td></tr>
+  <tr><td>存档点</td><td>interact 调 SaveManager.save</td><td>[E] 保存</td></tr>
+</table>
+
+<h3>15.4 提示 UI</h3>
+
+<p>交互提示固定显示在对象头顶或屏幕底部，随距离淡入淡出：</p>
+
+<pre><code>func _show_prompt(text: String) -> void:
+    _prompt_label.text = text
+    _prompt_label.visible = true
+    var tw = create_tween()
+    tw.tween_property(_prompt_label, "modulate:a", 1.0, 0.15)
+    
+func _hide_prompt() -> void:
+    var tw = create_tween()
+    tw.tween_property(_prompt_label, "modulate:a", 0.0, 0.15)
+    tw.tween_callback(func(): _prompt_label.visible = false)</code></pre>
+
+<div class="prompt-box">
+<pre><code>请统一交互系统：
+1. 创建 Interactable.gd 基类，Area2D+信号+提示文本
+2. 创建 InteractionManager autoload 单例管理注册/按键
+3. DoorTrigger 和 NPC 改为继承 Interactable
+4. 新增拾取物：道具掉落继承Interactable，按E拾取入背包
+5. 新增机关：可开关的阀门/桥梁
+6. 新增存档点：交互保存游戏
+7. 提示UI淡入淡出，显示在对象头顶
+8. 验证：靠近对象显示提示，按E触发对应交互，离开提示消失
+参考：DoorTrigger.gd 和 NPC.gd 已有交互雏形</code></pre>
+</div>
+
+<h2 id="m16"><span class="n">十六</span> 词系统与词场（核心机制）</h2>
+
+<p>这个项目的玩法本体不是升级打装备，而是<strong>玩家自己组合词条派生属性</strong>。前面所有系统都是为它服务的容器。这一章把已经在 <code>WordSystem.gd</code>、<code>WordField.gd</code>、<code>data/words.json</code> 里落地的实现讲透，后续扩展词条必须遵守这里的格式。</p>
+
+<h3>16.1 词的构成</h3>
+
+<p>每个词是一个 JSON 对象，由六个字段定义。以 <code>swift</code>（疾风）为例：</p>
+
+<pre><code>{
+  "id": "swift",              // 唯一标识，脚本按 id 查找
+  "name": "疾风",             // 显示名
+  "description": "+20%移动速度", // 一句话说明，玩家即时理解
+  "direction": "speed",       // 所属方向，决定对立关系
+  "rarity": "normal",         // 稀有度：normal/magic/rare
+  "tags": ["movement", "buff"], // 标签，用于检索和未来组合规则
+  "stats": [                  // 数值修饰，交给 WordField 计算
+    { "stat_id": "movement_speed", "type": "increased", "value": 20 }
+  ]
+}</code></pre>
+
+<h3>16.2 八方向四对立</h3>
+
+<p>词分八个方向，两两对立。对立不是装饰——它是取舍的来源。强化"增速"就天然偏离"控制"，玩家每选一个词都在做方向性承诺。</p>
+
+<table>
+  <tr><th>方向 id</th><th>显示名</th><th>对立方向</th><th>语义</th></tr>
+  <tr><td>speed</td><td>增速</td><td>control</td><td>更快 vs 更能限制敌人</td></tr>
+  <tr><td>attack</td><td>攻击</td><td>defense</td><td>更狠 vs 更抗打</td></tr>
+  <tr><td>crit</td><td>暴击</td><td>recovery</td><td>爆发 vs 续航</td></tr>
+  <tr><td>gather</td><td>采集</td><td>scout</td><td>更多掉落 vs 看穿 Boss</td></tr>
+</table>
+
+<h3>16.3 词场：八个槽位与重算</h3>
+
+<p><code>WordField</code> 是 autoload，持有最多 <code>MAX_WORDS = 8</code> 个词。每次 <code>add_word</code> / <code>remove_word</code> 都触发 <code>_recalculate()</code>，把词场里所有词的 stats 按 POE 四维度合并，算出最终属性，再 emit <code>stats_recalculated</code>。Player 在 <code>_ready</code> 里连接了这个信号，属性一变角色立刻生效。</p>
+
+<div class="callout">
+  <div class="t">为什么是 8 个槽</div>
+  <p>8 个槽 × 4 组对立，意味着玩家最多同时持有 8 个词但不可能全占满一个方向而不牺牲对立方向。这个容量逼玩家做选择，而不是无脑堆叠。改 <code>MAX_WORDS</code> 直接改难度曲线。</p>
+</div>
+
+<h3>16.4 添加新词的完整流程</h3>
+
+<ol>
+  <li><span class="step-num">1</span>在 <code>data/words.json</code> 的 <code>words</code> 数组追加一个对象，字段照 16.1 格式。</li>
+  <li><span class="step-num">2</span><code>stat_id</code> 必须是 <code>WordField.BASE_STATS</code> 里已有的键，否则该修饰被忽略（不报错但不生效）。</li>
+  <li><span class="step-num">3</span><code>type</code> 必须是 <code>flat</code>/<code>increased</code>/<code>more</code>/<code>less</code> 四者之一，含义见第十七章。</li>
+  <li><span class="step-num">4</span><code>direction</code> 必须在 <code>directions</code> 里定义过，否则对立关系查询失败。</li>
+  <li><span class="step-num">5</span>重启项目（autoload 的 <code>_ready</code> 只跑一次），或在运行时调 <code>WordSystem._load_data()</code> 热重载。</li>
+</ol>
+
+<h3>16.5 标签与组合（扩展位）</h3>
+
+<p>当前标签只用于 <code>get_words_by_tag</code> 检索。预留它是为了未来的组合规则：例如同时持有 <code>berserk</code> 和 <code>lifesteal</code> 标签触发额外效果。组合规则不要写进 WordField 的重算里，应单开一个 <code>WordSynergy.gd</code> 订阅 <code>words_changed</code>，在重算后叠加组合奖励——保持四维度公式的纯净。</p>
+
+<div class="prompt-box">
+<pre><code>请帮我扩充词库，遵守现有格式：
+1. 在 data/words.json 追加 N 个词，覆盖当前缺失的方向组合
+2. 每个词：id/name/description/direction/rarity/tags/stats 六字段齐全
+3. stat_id 只用 WordField.BASE_STATS 已有键
+4. type 只用 flat/increased/more/less
+5. 同方向按 normal/magic/rare 三档递增数值，rare 必须含 more 乘数
+6. risk 标签的词要有 less 代价（如狂战扣血）
+7. description 一句话让玩家秒懂，不写公式
+8. 验证：WordSystem.get_word(id) 能取到，WordField.add_word 后属性变化符合预期
+参考：现有 swift/berserker/undying 等词的写法</code></pre>
+</div>
+
+<h2 id="m17"><span class="n">十七</span> 数值与公式系统</h2>
+
+<p>所有词效果最终都汇入一个公式。这个公式不是拍脑袋的，是 POE 验证过的四维度模型，它保证"加法"和"乘法"不会互相吃掉，每类修饰都有独立的位置。理解它才能平衡数值。</p>
+
+<h3>17.1 四维度公式</h3>
+
+<p>对每个属性，最终值按四步算：</p>
+
+<pre><code>最终值 = (基础值 + Σ flat) × (1 + Σ increased% / 100) × ∏(1 + more% / 100) × ∏(1 - less% / 100)</code></pre>
+
+<table>
+  <tr><th>类型</th><th>运算</th><th>语义</th><th>典型来源</th></tr>
+  <tr><td>flat</td><td>加法</td><td>固定数值</td><td>利刃 +10 攻击</td></tr>
+  <tr><td>increased</td><td>加法百分比</td><td>线性增长，可堆叠稀释</td><td>疾风 +20% 移速</td></tr>
+  <tr><td>more</td><td>乘法百分比</td><td>乘性增长，稀缺且强力</td><td>处刑 +20% 攻击(more)</td></tr>
+  <tr><td>less</td><td>乘法惩罚</td><td>代价，与 more 对称</td><td>狂战 -10% 生命</td></tr>
+</table>
+
+<div class="callout warn">
+  <div class="t">为什么 flat 和 increased 分开</div>
+  <p>如果都混在一起，堆 flat 会让 increased 的百分比收益越来越大，导致数值爆炸。分开后 flat 只进第一层加法，increased 只进第二层乘法，两条线独立增长，曲线可控。more 单独乘，保证稀有词的价值不被稀释。</p>
+</div>
+
+<h3>17.2 基础属性表</h3>
+
+<p><code>WordField.BASE_STATS</code> 定义了十个基础属性，词只能修饰这些。要加新属性，先在这里加基础值，否则词的修饰无处落脚。</p>
+
+<table>
+  <tr><th>stat_id</th><th>基础值</th><th>用途</th></tr>
+  <tr><td>max_hp</td><td>100</td><td>生命上限</td></tr>
+  <tr><td>movement_speed</td><td>200</td><td>水平移速 px/s</td></tr>
+  <tr><td>attack_damage</td><td>20</td><td>每次攻击基础伤害</td></tr>
+  <tr><td>attack_speed</td><td>1.0</td><td>攻击频率乘数</td></tr>
+  <tr><td>crit_chance</td><td>5</td><td>暴击率 %</td></tr>
+  <tr><td>crit_damage</td><td>150</td><td>暴击伤害 %</td></tr>
+  <tr><td>damage_reduction</td><td>0</td><td>伤害减免 %</td></tr>
+  <tr><td>hp_regen</td><td>0</td><td>每秒回血</td></tr>
+  <tr><td>drop_rate</td><td>100</td><td>掉落率乘数 %</td></tr>
+  <tr><td>enemy_speed</td><td>100</td><td>敌人移速乘数 %（词可降低）</td></tr>
+  <tr><td>boss_info</td><td>0</td><td>显示 Boss 词场信息（探查方向）</td></tr>
+</table>
+
+<h3>17.3 伤害结算公式</h3>
+
+<p>攻击命中时（见 <code>Player._deal_damage_to_enemy</code>）：</p>
+
+<pre><code>damage = attack_damage
+if randf() < crit_chance / 100:
+    damage *= crit_damage / 100   # 暴击
+# 受击方再应用 damage_reduction
+actual = damage * (1 - damage_reduction / 100)</code></pre>
+
+<p>attack_speed 影响的是攻击冷却：<code>ATTACK_COOLDOWN_TIME / attack_speed</code>。所以攻速越高冷却越短，DPS = attack_damage × attack_speed × (1 + crit_chance/100 × (crit_damage/100 - 1))。</p>
+
+<h3>17.4 平衡原则</h3>
+
+<ul>
+  <li><strong>对立制衡</strong>：每个方向的 rare 词应有显著 more 乘数，但带 less 代价。狂战 +15 攻击 +15% 攻速，代价 -10% 生命——爆发和脆弱绑定。</li>
+  <li><strong>more 稀缺</strong>：normal 词只用 flat/increased，magic 可上 more，rare 才给大 more。这样稀有度有真实差距。</li>
+  <li><strong>敌人属性也是词</strong>：<code>enemy_speed</code>、<code>boss_info</code> 让玩家能通过词影响战场规则，而不只是堆自己的数值——这是超越"刷装备"循环的关键。</li>
+  <li><strong>非线性难度</strong>：怪物 HP 不随词场线性增长，而是按区域固定。玩家的成长来自词组合的质变，不是数值碾压。</li>
+</ul>
+
+<div class="prompt-box">
+<pre><code>请帮我做数值平衡审查：
+1. 列出所有词的 stats，按方向和稀有度排序
+2. 检查 rare 词是否都有 more 乘数，normal 是否只有 flat/increased
+3. 检查 risk 标签词是否都有 less 代价
+4. 模拟满词场(8词)的极端build：纯攻击/纯防御/纯暴击，算出最终属性
+5. 检查是否有属性溢出(如暴击率>100%、减伤>80%)
+6. 给出调整建议：哪个词数值过高/过低
+7. 验证：调整后 WordField.get_stats() 返回值在合理区间
+参考：POE 四维度公式，BASE_STATS 十个属性</code></pre>
+</div>
+
+<h2 id="m18"><span class="n">十八</span> 数据配置管线与动作总线</h2>
+
+<p>这个项目把"内容"和"逻辑"分开：内容是 <code>data/</code> 下的五个 JSON，逻辑是 autoload 脚本。两者之间靠一条事件总线连起来——<code>DialogueManager.action_triggered</code>。理解这条总线，才知道加一个新任务或新道具时该改哪里、不用碰哪里的代码。</p>
+
+<h3>18.1 五张数据表</h3>
+
+<table>
+  <tr><th>文件</th><th>加载者</th><th>内容</th></tr>
+  <tr><td>words.json</td><td>WordSystem</td><td>方向定义 + 全部词条</td></tr>
+  <tr><td>items.json</td><td>InventoryManager</td><td>物品定义（武器/防具/消耗/技能词/材料/关键物）</td></tr>
+  <tr><td>quests.json</td><td>QuestManager</td><td>任务定义（目标/奖励/后继任务）</td></tr>
+  <tr><td>characters.json</td><td>CharacterManager</td><td>角色定义（基础属性/好感度等级）</td></tr>
+  <tr><td>dialogues.json</td><td>DialogueManager</td><td>对话节点流（含动作触发）</td></tr>
+</table>
+
+<h3>18.2 动作总线</h3>
+
+<p><code>DialogueManager</code> 有一个信号 <code>action_triggered(action: String)</code>。对话节点可以带 <code>actions</code> 数组，播放到该节点时逐个 emit。四个 autoload 在自己的 <code>_ready</code> 里连接了这个信号，按前缀分发：</p>
+
+<table>
+  <tr><th>动作格式</th><th>订阅者</th><th>效果</th></tr>
+  <tr><td><code>start_quest:quest_id</code></td><td>QuestManager</td><td>接受任务</td></tr>
+  <tr><td><code>give_item:item_id[:n]</code></td><td>InventoryManager</td><td>获得物品（可堆叠按数量）</td></tr>
+  <tr><td><code>give_skill:skill_item_id</code></td><td>InventoryManager</td><td>技能词物品，自动加入词场</td></tr>
+  <tr><td><code>recruit_alan</code></td><td>CharacterManager</td><td>招募角色</td></tr>
+  <tr><td><code>affinity_up:char_id:n</code></td><td>CharacterManager</td><td>增加好感度经验</td></tr>
+  <tr><td>特定动作（如 give_item:shard）</td><td>GameProgress</td><td>设置剧情进度标志</td></tr>
+</table>
+
+<div class="callout ok">
+  <div class="t">任务奖励也是动作</div>
+  <p>任务完成时，<code>QuestManager._complete_quest</code> 把 <code>rewards</code> 数组里的每个奖励字符串当作 action 直接 emit 到总线上。所以任务奖励 <code>recruit_alan</code> 和对话里写 <code>recruit_alan</code> 走的是同一条路。新增奖励类型时，只要新增一个订阅者前缀，任务和对话都能用，不用改任务系统。</p>
+</div>
+
+<h3>18.3 加一个新任务的全流程</h3>
+
+<ol>
+  <li><span class="step-num">1</span>在 <code>quests.json</code> 加任务对象：id/title/description/type/objectives/rewards/next_quest。</li>
+  <li><span class="step-num">2</span>objectives 每项有 id/text/target/current，current 初始 0。</li>
+  <li><span class="step-num">3</span>在前置任务的 <code>next_quest</code> 或某对话节点的 <code>actions</code> 里写 <code>start_quest:新任务id</code>，让总线接受它。</li>
+  <li><span class="step-num">4</span>在能推进目标的代码处调 <code>QuestManager.progress_objective(quest_id, objective_id, amount)</code>。例如击杀怪物调 kill 类目标。</li>
+  <li><span class="step-num">5</span>rewards 用动作格式写（如 <code>affinity_up:alan:30</code>），完成时自动触发。</li>
+  <li><span class="step-num">6</span>不改任何管理器代码——总线已经能分发这些动作。</li>
+</ol>
+
+<h3>18.4 数据格式校验</h3>
+
+<p>JSON 解析失败时管理器只 <code>push_error</code> 并返回空，不会崩溃，但游戏会静默缺失内容。加数据后必须验证：</p>
+
+<pre><code># headless 跑一帧，看 autoload 的 print 输出
+godot --path g:\godot4.7\mirror --quit-after 60</code></pre>
+
+<p>每个管理器 <code>_ready</code> 末尾有 <code>print("已加载XXX: ", keys)</code>。若某表为空或缺失，日志会暴露。这是最便宜的格式校验。</p>
+
+<div class="prompt-box">
+<pre><code>请帮我扩展数据管线：
+1. 在对应 JSON 加 [N个新词/物品/任务/对话]
+2. 严格遵守现有字段格式，不增删必需字段
+3. 新动作类型若需要，新增订阅者前缀处理(在对应管理器_on_action_triggered)
+4. 用 headless --quit-after 60 验证五张表全部加载成功
+5. 检查日志 print 输出的 keys 是否包含新增项
+6. 验证：对话触发动作后，对应系统状态正确变化
+参考：动作总线 action_triggered，五张表各自加载者</code></pre>
+</div>
+
+<h2 id="m19"><span class="n">十九</span> 整体风格设计</h2>
+
+<p>风格不是单张图好不好看，而是一套贯穿色彩、比例、光影、UI 的统一语言。项目当前素材混杂——有用 AI 生成的写实建筑图，有像素风角色，有纯色块占位——统一它们是风格设计的核心任务。</p>
+
+<h3>19.1 目标风格定位</h3>
+
+<p>从现有素材和 memory 里的设计意图反推，目标风格是<strong>柔和奇幻</strong>（素材文件名已含此关键词）：低饱和度暖色调，手绘质感，线条圆润，氛围宁静带一丝神秘。不是硬核暗黑，也不是高饱和二次元。</p>
+
+<table>
+  <tr><th>维度</th><th>定位</th><th>反面（要避免）</th></tr>
+  <tr><td>饱和度</td><td>中低，柔和</td><td>高饱和霓虹、纯原色</td></tr>
+  <tr><td>线条</td><td>圆润、手绘感</td><td>锐利几何、像素硬边（除非统一像素风）</td></tr>
+  <tr><td>光影</td><td>柔光、漫射</td><td>强对比硬阴影</td></tr>
+  <tr><td>氛围</td><td>宁静、神秘、带温度</td><td>血腥、机械、冰冷</td></tr>
+</table>
+
+<h3>19.2 调色板（统一所有素材）</h3>
+
+<p>定义一组限定调色板，所有新素材必须从中取色。这比事后调色更有效。</p>
+
+<pre><code>背景层：#3a4257（暮蓝）/ #5a6478（雾灰）/ #d4c4a8（暖土）
+角色层：#4dcc6e（玩家绿）/ #e699c0（阿兰粉）/ #b33333（怪物红）/ #ccb280（NPC米黄）
+强调色：#7c5cff（品牌紫，UI和特效）/ #fbbf24（金色，暴击/奖励）
+光照：室内 #ffb866（火炉暖橙）/ 室外 #6b8cd4（月光冷蓝）</code></pre>
+
+<h3>19.3 风格统一的执行策略</h3>
+
+<p>现有素材风格不一，逐张重画成本太高。采用<strong>统一后处理</strong>策略：所有 Sprite2D 挂同一个 CanvasItem shader，做色调映射和柔化，把异源素材拉到同一观感。具体 shader 见第十四章。</p>
+
+<ol>
+  <li><span class="step-num">1</span>所有背景 Sprite 用 <code>CanvasModulate</code> 统一压低饱和度。</li>
+  <li><span class="step-num">2</span>所有角色 Sprite 挂色调统一 shader（去饱和 + 偏暖）。</li>
+  <li><span class="step-num">3</span>UI 用 Theme 资源统一字体和配色（见第七章）。</li>
+  <li><span class="step-num">4</span>特效粒子颜色只从强调色取，避免色彩失控。</li>
+</ol>
+
+<h3>19.4 美术外包/AI生成的验收标准</h3>
+
+<p>用 AI 生成或外包美术时，给生成的提示词必须含风格锚点，验收时逐项核对：</p>
+
+<ul>
+  <li>分辨率符合第二章规格（角色 32×48 绘制框，瓦片 32×32）。</li>
+  <li>脚底对齐每帧底部边缘（换帧不抖）。</li>
+  <li>配色在调色板范围内，无突兀高饱和。</li>
+  <li>背景透明（PNG 带 alpha），无白边锯齿。</li>
+  <li>风格关键词：soft fantasy / muted palette / hand-drawn / warm lighting。</li>
+</ul>
+
+<div class="prompt-box">
+<pre><code>请帮我统一视觉风格：
+1. 编写一个 CanvasItem shader：去饱和15% + 偏暖色温 + 轻微柔光
+2. 所有角色Sprite2D挂此shader材质
+3. 配置CanvasModulate统一背景饱和度
+4. 创建Theme资源统一UI字体(思源黑体)和配色(品牌紫+暖灰)
+5. 整理现有art/素材，标记哪些保留哪些需重画
+6. 生成3版风格参考图供我选(柔和奇幻/低饱和水彩/暖光手绘)
+7. 验证：场景整体观感统一，无突兀色彩
+参考：调色板见19.2，shader见第十四章</code></pre>
+</div>
+
+<h2 id="m20"><span class="n">二十</span> 地图与关卡设计</h2>
+
+<p>地图是空间的容器，关卡是空间里发生的事。当前只有一张 Village 场景（室内+室外切换），还没有真正意义上的"关卡"。这一章定义如何从单场景扩展到多区域多关卡。</p>
+
+<h3>20.1 世界结构规划</h3>
+
+<p>采用<strong>中心枢纽 + 辐射区域</strong>结构。村舍是枢纽，玩家从枢纽出发探索辐射区域，每个区域是一次关卡体验，完成后回枢纽升级词场再出发。这契合"非线性难度"和"超越线性闯关"的设计意图。</p>
+
+<table>
+  <tr><th>区域</th><th>类型</th><th>核心体验</th><th>词场关联</th></tr>
+  <tr><td>村舍/村庄</td><td>枢纽</td><td>对话、配置词场、存档</td><td>无战斗，纯配置</td></tr>
+  <tr><td>村外草地</td><td>教学关</td><td>学移动/跳跃/拾取</td><td>掉落词碎片</td></tr>
+  <tr><td>废墟</td><td>战斗关</td><td>巡逻兵为主</td><td>掉落normal词</td></tr>
+  <tr><td>镜渊入口</td><td>精英关</td><td>冲刺兵+弓箭手</td><td>掉落magic词</td></tr>
+  <tr><td>镜渊深处</td><td>Boss关</td><td>Boss战，Boss自带词场</td><td>掉落rare词，scout词显信息</td></tr>
+</table>
+
+<h3>20.2 场景文件组织</h3>
+
+<p>每个区域一个独立 <code>.tscn</code>，用场景切换衔接，不塞进一个大场景。当前 Village.tscn 的室内外切换是"同场景内分组显隐"，适合小范围；跨区域必须用 <code>change_scene</code>。</p>
+
+<pre><code>scenes/
+├── Village.tscn          # 枢纽(现有)
+├── Meadow.tscn           # 草地教学关
+├── Ruins.tscn            # 废墟战斗关
+├── MirrorGate.tscn       # 镜渊入口
+└── MirrorDeep.tscn       # Boss战</code></pre>
+
+<h3>20.3 关卡设计要素</h3>
+
+<ul>
+  <li><strong>动线</strong>：横版关卡要有明确的左右流向，避免玩家迷路。用建筑和地形做视觉引导，尽头放目标（宝箱/Boss/出口）。</li>
+  <li><strong>节奏</strong>：战斗段与喘息段交替。连续三场战斗后必有拾取或存档点。</li>
+  <li><strong>词场检验点</strong>：每关开头给玩家一个"这关适合什么方向"的暗示（如废墟怪多血厚→攻击/暴击方向），但不强制，让玩家自己判断。</li>
+  <li><strong>奖励锚点</strong>：稀有词放在关卡支路尽头，主线只给 normal 词。让探索有回报。</li>
+</ul>
+
+<h3>20.4 区域间衔接</h3>
+
+<p>区域边界放 DoorTrigger（继承第十五章 Interactable），触发 <code>get_tree().change_scene_to_file()</code>。切换时保留 autoload 状态（词场、背包、进度都是 autoload，自动跨场景保留），只重置场景内节点。这是把单场景扩展到多场景而不丢进度的关键。</p>
+
+<div class="prompt-box">
+<pre><code>请帮我搭建多区域结构：
+1. 创建 Meadow.tscn/Ruins.tscn 两个新场景，复用Village的节点规范
+2. 区域边界放DoorTrigger，change_scene_to_file切换
+3. 验证autoload状态(词场/背包/进度)跨场景保留
+4. 草地关放3个拾取点(词碎片)，废墟关放2组巡逻兵+1个宝箱
+5. 每关尽头放回村DoorTrigger形成闭环
+6. 地面线/碰撞层/相机沿用GameConstants规范
+7. 验证：从村庄→草地→废墟→村庄全程无报错，进度不丢
+参考：Village.tscn节点结构，DoorTrigger.gd，第十五章交互</code></pre>
+</div>
+
+<h2 id="m21"><span class="n">二十一</span> 对话系统</h2>
+
+<p>对话系统已在 <code>DialogueManager.gd</code> 落地，是节点流式结构，支持分支和动作触发。它是整个数据管线的入口——任务接受、物品给予、角色招募都从对话节点里的 actions 发起。这一章定义如何写对话数据。</p>
+
+<h3>21.1 对话节点结构</h3>
+
+<p>每段对话在 <code>dialogues.json</code> 里是一个对象，<code>nodes</code> 是节点数组，按索引跳转。节点分两类：</p>
+
+<pre><code>"intro": {
+  "nodes": [
+    { "speaker": "阿嬷", "text": "孩子，你醒了。", "next": 1 },
+    { "speaker": "阿嬷", "text": "拿着这块镜片。", "actions": ["give_item:shard"], "next": 2 },
+    { "speaker": "阿嬷", "text": "去外面看看吧。", "actions": ["start_quest:first_explore"], "next": -1 }
+  ]
+}</code></pre>
+
+<table>
+  <tr><th>字段</th><th>必填</th><th>说明</th></tr>
+  <tr><td>speaker</td><td>是</td><td>说话者名字</td></tr>
+  <tr><td>text</td><td>是</td><td>对话文本</td></tr>
+  <tr><td>next</td><td>是</td><td>下一节点索引，-1 表示结束</td></tr>
+  <tr><td>actions</td><td>否</td><td>动作数组，emit 到总线（见第十八章）</td></tr>
+  <tr><td>type</td><td>否</td><td>"choice" 表示选项节点</td></tr>
+  <tr><td>options</td><td>仅choice</td><td>选项数组，每项含 text 和 next</td></tr>
+</table>
+
+<h3>21.2 分支对话</h3>
+
+<pre><code>{
+  "speaker": "阿兰", "type": "choice",
+  "options": [
+    { "text": "一起走吧", "next": 5 },
+    { "text": "你留下", "next": 8 }
+  ]
+}</code></pre>
+
+<p>选项节点不响应空格推进，必须玩家选。每个选项的 <code>next</code> 跳到不同节点，实现分支。分支最终应收束回主线，避免对话树膨胀失控。</p>
+
+<h3>21.3 回忆存档机制</h3>
+
+<p><code>DialogueManager</code> 记录 <code>_seen_nodes</code>——哪些节点读过。这是"跳过对话的代价"机制的基础：已读对话可快进，但跳过会错过 actions 之外的隐藏信息。设计上，关键剧情节点不带 actions 只带信息，让"跳过"有真实代价，强化玩家主动阅读的欲望。</p>
+
+<h3>21.4 对话期间的游戏暂停</h3>
+
+<div class="callout warn">
+  <div class="t">对话开始时 get_tree().paused = true</div>
+  <p>DialogueManager 在 start_dialogue 时暂停场景树，end_dialogue 时恢复。这意味着对话期间 _physics_process 不跑，角色不动、怪物不动。但 autoload 的 _process 仍跑（autoload 不受 pause 影响，除非显式设 process_mode）。UI 节点必须设 <code>process_mode = PROCESS_MODE_WHEN_PAUSED</code> 才能在暂停时响应点击。</p>
+</div>
+
+<div class="prompt-box">
+<pre><code>请帮我扩充对话内容：
+1. 在 dialogues.json 加 [某段对话]，节点流含分支
+2. 关键节点带actions触发任务/给物/招募(动作格式见第十八章)
+3. 隐藏信息节点不带actions，作为跳过代价
+4. 分支最终收束回主线，next=-1结束
+5. 用 headless 验证 DialogueManager 已加载新对话
+6. 验证：运行时触发对话，分支可选，actions正确执行
+参考：DialogueManager.gd 节点流，action_triggered 总线</code></pre>
+</div>
+
+<h2 id="m22"><span class="n">二十二</span> 道具与物品系统</h2>
+
+<p>物品系统已在 <code>InventoryManager.gd</code> 和 <code>data/items.json</code> 落地。物品分六类，技能词类物品直接转交词场。这一章定义物品数据格式和装备/消耗逻辑。</p>
+
+<h3>22.1 物品分类</h3>
+
+<table>
+  <tr><th>type</th><th>用途</th><th>可堆叠</th><th>示例</th></tr>
+  <tr><td>weapon</td><td>装备，加攻击</td><td>否</td><td>铁剑 attack_damage+10</td></tr>
+  <tr><td>armor</td><td>装备，加减伤</td><td>否</td><td>布甲 damage_reduction+5</td></tr>
+  <tr><td>consumable</td><td>消耗，触发效果</td><td>是</td><td>治疗药水 heal=30</td></tr>
+  <tr><td>skill_word</td><td>技能词，加入词场</td><td>否</td><td>疾风·初级 → word_id:swift</td></tr>
+  <tr><td>material</td><td>材料，待用</td><td>是</td><td>岩木</td></tr>
+  <tr><td>key_item</td><td>关键物，剧情</td><td>否</td><td>残破镜片</td></tr>
+</table>
+
+<h3>22.2 物品数据格式</h3>
+
+<pre><code>"sword": {
+  "id": "sword",
+  "name": "铁剑",
+  "type": "weapon",
+  "slot": "weapon",            // 装备槽，weapon/armor
+  "description": "勇者留下的铁剑。基础攻击+10。",
+  "stats": {"attack_damage": 10},  // 装备属性加成
+  "stackable": false,
+  "max_stack": 1
+}</code></pre>
+
+<p>消耗品用 <code>effect</code> 字段而非 <code>stats</code>：<code>"effect": {"heal": 30}</code>。技能词用 <code>word_id</code> 指向 words.json 的词。三套字段互斥，按 type 决定用哪个。</p>
+
+<h3>22.3 装备与属性计算</h3>
+
+<p><code>equip_item</code> 把物品放入对应 slot，<code>get_equipment_stats</code> 汇总所有已装备物品的 stats。<code>CharacterManager.get_final_stats</code> 把基础属性 + 装备 stats + 词场 stats 三者叠加。注意当前实现里装备 stats 是简单加法（不走四维度），词场 stats 才走 POE 公式——装备是"固定底子"，词是"乘性成长"，层级分明。</p>
+
+<h3>22.4 物品获取的唯一入口</h3>
+
+<div class="callout ok">
+  <div class="t">give_item 动作是唯一正规入口</div>
+  <p>对话或任务奖励都通过 <code>give_item:xxx</code> 动作进背包。技能词走 <code>give_skill:xxx</code>，InventoryManager 检测到 type=skill_word 时直接调 <code>WordField.add_word</code> 而不入背包格子。这条路径保证物品来源可追溯，不会凭空出现。</p>
+</div>
+
+<div class="prompt-box">
+<pre><code>请帮我扩充物品系统：
+1. 在 items.json 加 [N个新物品]，覆盖六种type
+2. 装备类要有slot和stats，消耗类要有effect，技能词类要有word_id
+3. 新增消耗品种类(如速度药剂effect:{speed_buff:20,duration:10})
+4. InventoryManager.use_consumable 扩展支持新效果类型
+5. 用 headless 验证物品加载，打印 keys 含新增项
+6. 验证：give_item动作→入背包，give_skill→入词场，use_consumable→生效
+参考：InventoryManager.gd，items.json 现有六类物品</code></pre>
+</div>
+
+<h2 id="m23"><span class="n">二十三</span> 掉落物与概率表</h2>
+
+<p>掉落是词场成长的原材料入口。当前 <code>Collectible.gd</code> 已实现词碎片和药剂两种拾取物，但没有正式的掉落表。这一章定义怪物掉落配置和概率模型。</p>
+
+<h3>23.1 掉落物的两种类型</h3>
+
+<p>拾取物分两类，已落地：词碎片（<code>WORD_SHARD</code>，收集后可合成技能词入词场）和药剂（<code>FLASK</code>，补充回血次数）。掉落表控制的是"怪死后掉什么、掉几个"。</p>
+
+<h3>23.2 掉落表设计</h3>
+
+<p>掉落表放在怪物数据里（见第十一章 MonsterData），用权重数组而非固定概率。权重模型比百分比更易扩展：</p>
+
+<pre><code>"drops": [
+  { "type": "word_shard", "weight": 60, "amount": 1 },
+  { "type": "flask",      "weight": 15, "amount": 1 },
+  { "type": "word:swift", "weight": 5,  "amount": 1 },  // 直接掉词
+  { "type": "nothing",    "weight": 20 }
+]</code></pre>
+
+<p>每次掉落按权重随机选一项。词碎片是保底，nothing 是空掉落防止"必掉"稀释稀有度。词场满 8 个后，掉词自动转为词碎片，避免无效掉落。</p>
+
+<h3>23.3 稀有度分层</h3>
+
+<table>
+  <tr><th>怪物类型</th><th>掉落池</th><th>词稀有度上限</th></tr>
+  <tr><td>杂兵（巡逻兵）</td><td>碎片为主，偶有药剂</td><td>normal</td></tr>
+  <tr><td>精英（冲刺兵）</td><td>碎片+药剂+magic词</td><td>magic</td></tr>
+  <tr><td>Boss</td><td>rare词必掉+碎片</td><td>rare</td></tr>
+</table>
+
+<h3>23.4 词场影响掉落</h3>
+
+<p><code>drop_rate</code> 属性（采集方向）是掉落乘数。Player 的 <code>drop_rate</code> 为 200% 时，每项掉落的 amount 翻倍或额外掷一次。这让"采集方向"的词有真实价值——它是玩家主动选择的成长方向，而非被动数值。这也呼应"每个属性都要有独特消耗/用途"的设计原则。</p>
+
+<h3>23.5 Boss 掉落与 scout 方向</h3>
+
+<div class="callout">
+  <div class="t">scout 词让 Boss 战有信息差</div>
+  <p>Boss 自带词场（见第十一章），scout 方向的词让 <code>boss_info</code> 属性提升，UI 显示 Boss 当前词场配置。没堆 scout 的玩家面对 Boss 是"盲打"，堆了 scout 的玩家能针对性配词。这让"探查"方向成为可选的高阶策略，而非必点数值。</p>
+</div>
+
+<div class="prompt-box">
+<pre><code>请帮我实现掉落表系统：
+1. 在 MonsterData 资源加 drops 字段(权重数组)，三类怪物配置不同池
+2. Enemy.gd 死亡时按权重随机掉落，生成 Collectible 节点
+3. 掉落受 Player.drop_rate 影响(乘以额外掷骰次数)
+4. 词场满8词时，掉词自动转碎片
+5. Boss 必掉 rare 词 + 大量碎片
+6. 验证：击杀各类怪，统计100次掉落分布符合权重比
+参考：Collectible.gd，drop_rate 属性，第十一章怪物数据</code></pre>
+</div>
+
+<h2 id="m24"><span class="n">二十四</span> 任务系统</h2>
+
+<p>任务系统已在 <code>QuestManager.gd</code> 和 <code>data/quests.json</code> 落地。任务驱动剧情推进，目标可追踪，完成自动触发奖励并接续下一任务。这一章定义任务数据格式和目标追踪机制。</p>
+
+<h3>24.1 任务数据结构</h3>
+
+<pre><code>"first_explore": {
+  "id": "first_explore",
+  "title": "初次探索",
+  "description": "去村外草地看看。",
+  "type": "main",                    // main/companionship
+  "objectives": [
+    { "id": "reach_meadow", "text": "到达草地", "target": 1, "current": 0 },
+    { "id": "kill_slime", "text": "击败史莱姆", "target": 3, "current": 0 }
+  ],
+  "rewards": ["give_item:potion:2", "affinity_up:grandma:10"],
+  "next_quest": "investigate_ruins"
+}</code></pre>
+
+<h3>24.2 目标类型与追踪</h3>
+
+<p>目标按 id 命名约定区分类型，<code>progress_objective</code> 在对应事件处被调用：</p>
+
+<table>
+  <tr><th>目标 id 前缀</th><th>触发调用点</th><th>示例</th></tr>
+  <tr><td>reach_</td><td>DoorTrigger 进入新区域</td><td>reach_meadow</td></tr>
+  <tr><td>kill_</td><td>Enemy 死亡</td><td>kill_slime</td></tr>
+  <tr><td>collect_</td><td>拾取物收集</td><td>collect_shard:5</td></tr>
+  <tr><td>talk_</td><td>对话节点</td><td>talk_grandma</td></tr>
+</table>
+
+<p>target 是目标值，current 累加到达 target 即该目标完成。所有目标完成则任务完成。</p>
+
+<h3>24.3 完成与接续</h3>
+
+<p><code>_complete_quest</code> 做三件事：emit rewards 数组里的每个动作到总线（见第十八章）、自动接受 <code>next_quest</code>、emit <code>quest_completed</code> 信号供 UI 刷新。这个"完成即接续"的链式结构让主线剧情无需手动管理，写好 next_quest 链即可。</p>
+
+<h3>24.4 同伴任务</h3>
+
+<p>type=companionship 的任务关联角色好感度。完成提升好感，好感等级解锁角色背景对话和额外词槽。这类任务不是主线必需，但提供成长深度——契合"高强度欲望机制"，让玩家主动投入而非被强制。</p>
+
+<div class="prompt-box">
+<pre><code>请帮我扩展任务链：
+1. 在 quests.json 加 [N个新任务]，组成 next_quest 链
+2. 目标用 reach_/kill_/collect_/talk_ 前缀
+3. 奖励用动作格式(give_item/affinity_up/recruit等)
+4. 在对应触发点(DoorTrigger/Enemy死亡/拾取/对话)调 progress_objective
+5. 至少1个companionship任务关联好感度
+6. headless 验证加载，运行时验证链式接续
+参考：QuestManager.gd，action_triggered 总线，第十八章</code></pre>
+</div>
+
+<h2 id="m25"><span class="n">二十五</span> 角色管理与好感度</h2>
+
+<p>角色系统已在 <code>CharacterManager.gd</code> 和 <code>data/characters.json</code> 落地。支持多角色招募、切换操控、好感度升级。这是"超越单一主角"架构的基础。</p>
+
+<h3>25.1 角色数据结构</h3>
+
+<pre><code>"alan": {
+  "id": "alan",
+  "name": "阿兰",
+  "base_stats": { "max_hp": 120, "movement_speed": 220, "attack_damage": 18 },
+  "default_equipment": { "weapon": "dagger", "armor": "leather" },
+  "affinity_levels": [0, 100, 300, 600, 1000],  // 升级所需经验
+  "recruit_action": "recruit_alan"
+}</code></pre>
+
+<h3>25.2 招募与切换</h3>
+
+<p>角色通过 <code>recruit_xxx</code> 动作招募（见第十八章总线）。招募后加入 <code>_companions</code> 字典。当前操控角色记在 <code>_active_id</code>，默认 "player"。切换操控时：旧角色转跟随 AI，新角色接收玩家输入。Player.gd 的 <code>is_controlled</code> 标志和 <code>_process_follow_ai</code> 方法支持这个切换。</p>
+
+<h3>25.3 最终属性三层叠加</h3>
+
+<p><code>get_final_stats(id)</code> 返回 基础属性 + 装备 stats + 词场 stats。注意词场是全局共享的——所有角色共用一个词场，这让"换角色"是战术切换而非数值重练。装备是角色私有的，基础属性是角色固有的，词场是玩家全局策略。三层职责清晰。</p>
+
+<h3>25.4 好感度与解锁</h3>
+
+<p><code>affinity_up:char:n</code> 动作增加好感经验。达到 <code>affinity_levels</code> 阈值升级。升级可解锁：额外词槽（突破 MAX_WORDS）、角色背景对话、特殊技能词。好感度不是数值堆叠，是内容解锁钥匙——强化玩家与角色的情感投入。</p>
+
+<div class="callout warn">
+  <div class="t">切换操控时 Player 节点不变</div>
+  <p>当前架构里只有一个 Player 节点承载玩家输入。切换操控角色时，不是切换节点，而是改 Player 的 stats 来源和外观（颜色/动画）。Companion 节点常驻做跟随。这简化了输入和相机绑定，但意味着"多角色"是数据切换而非节点切换。若未来要真正的多节点角色，需重构 Player 为可复用基类。</p>
+</div>
+
+<div class="prompt-box">
+<pre><code>请帮我完善角色系统：
+1. 在 characters.json 补全各角色(基础属性/装备/好感等级/招募动作)
+2. 实现切换操控UI(角色面板C键)，切换时刷新Player的stats和外观
+3. 好感度升级解锁词槽(突破MAX_WORDS限制，按角色独立计算)
+4. 切换角色时相机和输入无缝接管
+5. 验证：招募→切换→好感升级→解锁，全程无引用空节点报错
+参考：CharacterManager.gd，Player.gd is_controlled/follow_ai</code></pre>
+</div>
+
+<h2 id="m26"><span class="n">二十六</span> 动画关键帧设计（标准瓦图）</h2>
+
+<p>角色动画当前用 <code>CharacterAnimator.gd</code> 的程序化动画（Tween 驱动 ColorRect 变形），是占位方案。最终要换成精灵帧动画。这一章定义标准精灵图的帧规范，保证换图时代码不改、播放不抖。</p>
+
+<h3>26.1 角色精灵图布局</h3>
+
+<p>每角色一张精灵图（Sprite Sheet），横向排列同一动作的帧，纵向排列不同动作。绘制框统一 32×48（宽×高），脚底对齐每帧底部。</p>
+
+<pre><code>      帧0  帧1  帧2  帧3  帧4  帧5
+idle  [  ][  ][  ][  ]
+run   [  ][  ][  ][  ][  ][  ]
+jump  [  ][  ][  ]
+attack[  ][  ][  ][  ]
+hurt  [  ]
+skill [  ][  ][  ][  ][  ]
+die   [  ][  ][  ][  ]</code></pre>
+
+<p>每帧 32px 宽，所以 idle 起始 x=0，run 起始 x=4×32=128，依此类推。hframes=总列数，vframes=动作数。在 AnimatedSprite2D 里用 SpriteFrames 资源定义每个动画的帧范围和帧率。</p>
+
+<h3>26.2 帧规范</h3>
+
+<table>
+  <tr><th>动作</th><th>帧数</th><th>帧率(fps)</th><th>循环</th><th>关键帧要点</th></tr>
+  <tr><td>idle</td><td>4</td><td>6</td><td>是</td><td>呼吸起伏，脚不动</td></tr>
+  <tr><td>run</td><td>6</td><td>12</td><td>是</td><td>腿部交替，身体上下波动</td></tr>
+  <tr><td>jump</td><td>3</td><td>10</td><td>否</td><td>蓄力/腾空/下落，不循环</td></tr>
+  <tr><td>attack</td><td>4</td><td>15</td><td>否</td><td>第2帧为命中帧(配hitbox)</td></tr>
+  <tr><td>hurt</td><td>1</td><td>-</td><td>否</td><td>后仰，持续0.3s</td></tr>
+  <tr><td>skill</td><td>5</td><td>12</td><td>否</td><td>第3帧释放特效</td></tr>
+  <tr><td>die</td><td>4</td><td>8</td><td>否</td><td>倒地后停最后一帧</td></tr>
+</table>
+
+<h3>26.3 脚底对齐——最关键的规范</h3>
+
+<div class="callout warn">
+  <div class="t">每帧脚底必须对齐底部边缘</div>
+  <p>角色原点在脚底（见第五章）。精灵图的每帧，角色脚底必须画在帧的底边（y=48）。如果 idle 帧脚在 y=46、run 帧 脚在 y=44，换帧时角色会上下抖动。这是精灵图验收的硬指标，违反直接打回。</p>
+</div>
+
+<h3>26.4 从程序化动画迁移到精灵动画</h3>
+
+<p>CharacterAnimator 已预留接口：<code>play_idle/run/jump/attack/hurt/skill/die</code> 和 <code>set_facing</code>。迁移时把内部 Tween 逻辑换成 AnimatedSprite2D 调用，对外接口不变，Player.gd 完全不用改。这是当初用程序化动画的好处——接口稳定，实现可替换。</p>
+
+<ol>
+  <li><span class="step-num">1</span>导入精灵图为 SpriteFrames 资源，按 26.1 切分。</li>
+  <li><span class="step-num">2</span>CharacterAnimator 内部加 AnimatedSprite2D 子节点，引用 SpriteFrames。</li>
+  <li><span class="step-num">3</span>各 play_xxx 方法改为 <code>anim.play("xxx")</code>，facing 用 <code>flip_h</code>。</li>
+  <li><span class="step-num">4</span>attack 命中帧用 AnimationPlayer 的 Function Call 轨道在第2帧调 <code>_enable_hitbox</code>（见第十三章）。</li>
+  <li><span class="step-num">5</span>删除原 Tween 代码，保留接口签名。</li>
+</ol>
+
+<h3>26.5 怪物精灵图</h3>
+
+<p>怪物精灵图规范同角色，但绘制框可不同尺寸（史莱姆 32×24，Boss 96×96）。关键仍是脚底对齐。Boss 的 attack 动画帧数更多（8帧），命中帧在第4帧。所有怪物共用 Enemy.gd，动画名必须统一（idle/run/attack/hurt/die），否则 Enemy.gd 调用会失败。</p>
+
+<div class="prompt-box">
+<pre><code>请帮我迁移角色动画到精灵帧：
+1. 按规范生成/导入角色精灵图(32x48框，脚底对齐，7动作)
+2. 创建SpriteFrames资源，切分各动画帧范围
+3. CharacterAnimator内部改用AnimatedSprite2D，保留play_xxx接口
+4. attack命中帧用Function Call轨道调_enable_hitbox
+5. facing用flip_h
+6. 删除原Tween代码，验证Player.gd无需改动
+7. 验证：各动作播放流畅，换帧不抖，命中帧与hitbox同步
+参考：CharacterAnimator.gd接口，第五章原点规范，第十三章动画系统</code></pre>
+</div>
+
+<h2 id="m27"><span class="n">二十七</span> 音效系统</h2>
+
+<p>当前项目还没有音效系统，第十二章战斗反馈里引用的 <code>AudioManager.play_sfx()</code> 尚未实现。这一章定义音效架构，它是反馈层的最后一块拼图——没有声音的暴击是没有重量的。</p>
+
+<h3>27.1 AudioManager 架构</h3>
+
+<p>新建 <code>AudioManager.gd</code> 注册为 autoload。内部持两个 AudioStreamPlayer：一个给 BGM（循环），一个 Bus 给 SFX（多实例）。SFX 用 <code>AudioStreamPlayer</code> 池而非单实例，避免连续命中时音效被截断。</p>
+
+<pre><code>extends Node
+var _bgm: AudioStreamPlayer
+var _sfx_pool: Array[AudioStreamPlayer] = []
+const SFX_POOL_SIZE = 8
+
+func play_bgm(stream): ...
+func play_sfx(stream, pitch=1.0, volume=0.0): ...
+func stop_bgm(): ...</code></pre>
+
+<h3>27.2 音频资源规范</h3>
+
+<table>
+  <tr><th>类型</th><th>格式</th><th>参数</th><th>用途</th></tr>
+  <tr><td>BGM</td><td>.ogg</td><td>循环，码率128k</td><td>区域背景音乐</td></tr>
+  <tr><td>SFX</td><td>.wav</td><td>短促，&lt;1s，单声道</td><td>命中/拾取/UI</td></tr>
+</table>
+
+<p>BGM 用 ogg 因其压缩率高且支持循环点；SFX 用 wav 因其无解码延迟，命中反馈需要即时。导入时 wav 设 loop=false，ogg 设 loop=true。</p>
+
+<h3>27.3 音效事件清单</h3>
+
+<table>
+  <tr><th>事件</th><th>触发点</th><th>音效类型</th></tr>
+  <tr><td>攻击挥击</td><td>_start_attack</td><td>whoosh 短促</td></tr>
+  <tr><td>命中</td><td>_deal_damage_to_enemy</td><td>金属撞击，暴击加重</td></tr>
+  <tr><td>受击</td><td>take_damage</td><td>闷响</td></tr>
+  <tr><td>跳跃</td><td>jump 触发</td><td>轻盈弹跳</td></tr>
+  <tr><td>冲刺</td><td>_start_dash</td><td>风声</td></tr>
+  <tr><td>拾取</td><td>Collectible</td><td>清脆叮</td></tr>
+  <tr><td>死亡</td><td>_handle_death</td><td>低沉坠落</td></tr>
+  <tr><td>UI 点击</td><td>菜单交互</td><td>轻点</td></tr>
+</table>
+
+<h3>27.4 音效生成工具</h3>
+
+<p>没有外包音效时，用 <strong>sfxr/jsfxr</strong> 程序化生成 8-bit 风格音效，免费且可调参数。生成的 wav 直接放 <code>sfx/</code> 目录。这与"柔和奇幻"风格的复古感契合，且零成本可迭代。</p>
+
+<h3>27.5 音量控制与混音总线</h3>
+
+<p>在项目 Audio Bus 里建三条总线：Master、BGM、SFX。设置菜单的音量滑块控制 BGM/SFX 总线音量，存档时保存。这样调音不影响代码，玩家可独立控制两类音量。</p>
+
+<div class="prompt-box">
+<pre><code>请帮我搭建音效系统：
+1. 创建 AudioManager.gd autoload，含BGM+SFX池(8实例)
+2. 注册到project.godot autoload列表
+3. 建Audio Bus：Master/BGM/SFX三条总线
+4. 用sfxr生成8个基础音效(wav)，放sfx/目录
+5. 在Player/Enemy/Collectible的触发点接play_sfx调用
+6. 设置菜单加BGM/SFX音量滑块，存档保存
+7. 验证：各事件有声音，连续命中不截断，音量可调
+参考：第十二章战斗反馈，第七章UI设置菜单</code></pre>
+</div>
+
+<h2 id="m28"><span class="n">二十八</span> 存档系统</h2>
+
+<p>当前没有存档系统，<code>GameProgress</code> 只在内存里维护剧情标志，退出即丢失。第十五章交互引用了 <code>SaveManager.save</code>。这一章定义存档架构，它是"努力-奖励"循环能跨会话延续的保障。</p>
+
+<h3>28.1 存什么</h3>
+
+<p>只存 autoload 的状态，不存场景内节点。场景节点在场景切换时自然销毁重建，存它们是反模式。需要持久化的状态：</p>
+
+<table>
+  <tr><th>autoload</th><th>存档字段</th><th>说明</th></tr>
+  <tr><td>WordField</td><td>word_ids 数组</td><td>当前词场的词 id 列表</td></tr>
+  <tr><td>InventoryManager</td><td>items 字典 + equipment</td><td>背包物品 + 已装备</td></tr>
+  <tr><td>CharacterManager</td><td>recruited + affinity + active_id</td><td>已招募角色 + 好感度 + 当前操控</td></tr>
+  <tr><td>QuestManager</td><td>active_quest + completed</td><td>当前任务进度 + 已完成任务</td></tr>
+  <tr><td>GameProgress</td><td>flags 字典</td><td>剧情标志（woke_up 等）</td></tr>
+  <tr><td>Player</td><td>current_hp + 位置</td><td>当前血量和场景坐标</td></tr>
+</table>
+
+<h3>28.2 存档文件格式</h3>
+
+<p>用 JSON 存 <code>user://save_slot1.json</code>。user:// 是 Godot 跨平台的用户目录，自动映射到系统可写位置。结构：</p>
+
+<pre><code>{
+  "version": 1,
+  "timestamp": 1784010206,
+  "word_field": ["swift", "berserker"],
+  "inventory": { "items": {...}, "equipment": {...} },
+  "characters": { "recruited": [...], "affinity": {...}, "active": "player" },
+  "quests": { "active": {...}, "completed": [...] },
+  "progress": { "flags": {...} },
+  "player": { "hp": 80, "scene": "Village", "pos": [183, 520] }
+}</code></pre>
+
+<h3>28.3 SaveManager 接口</h3>
+
+<pre><code>func save_game(slot: int) -> bool      # 收集各autoload状态写文件
+func load_game(slot: int) -> bool      # 读文件还原各autoload状态
+func has_save(slot: int) -> bool       # 是否存在
+func delete_save(slot: int) -> void    # 删除
+func _collect_state() -> Dictionary    # 向各autoload要状态
+func _restore_state(d: Dictionary)     # 还原后通知autoload刷新</code></pre>
+
+<p>各 autoload 提供 <code>get_save_data()</code> 和 <code>load_save_data(d)</code> 方法，SaveManager 只做协调，不直接访问内部变量。这样存档逻辑与业务逻辑解耦。</p>
+
+<h3>28.4 存档时机</h3>
+
+<div class="callout warn">
+  <div class="t">在安全点自动存档，不在战斗中存</div>
+  <p>存档在回到村舍（枢纽）时触发，战斗中不存。这避免存档记录战斗中间态导致读档后状态错乱。死亡复活回村舍时也存一次，保留"失败也是进度"的设计——玩家不会因死亡丢失词场配置。</p>
+</div>
+
+<div class="prompt-box">
+<pre><code>请帮我实现存档系统：
+1. 创建 SaveManager.gd autoload，含save/load/has/delete四接口
+2. 各autoload加get_save_data/load_save_data方法(只暴露需要持久化的字段)
+3. JSON存到user://save_slot1.json，含version字段供未来迁移
+4. 回村舍时自动存档，死亡复活后存档
+5. 主菜单加"继续游戏"读档入口
+6. 验证：存档→退出→读档，词场/背包/任务/进度/血量全部恢复
+参考：GameProgress.gd flags，各autoload状态</code></pre>
+</div>
+
+<h2 id="m29"><span class="n">二十九</span> 游戏流程管理</h2>
+
+<p><code>GameManager.gd</code> 已定义状态机（PREPARE/BATTLE/VICTORY/DEFEAT），但主菜单、暂停、死亡复活的全流程还未串起来。这一章把零散的状态连成完整生命周期。</p>
+
+<h3>29.1 状态机</h3>
+
+<table>
+  <tr><th>状态</th><th>进入条件</th><th>行为</th><th>退出</th></tr>
+  <tr><td>PREPARE</td><td>默认/读档</td><td>村庄自由活动，配置词场</td><td>start_battle 键</td></tr>
+  <tr><td>BATTLE</td><td>start_battle</td><td>启用攻击和技能输入</td><td>敌人全灭/玩家死</td></tr>
+  <tr><td>VICTORY</td><td>敌人全灭</td><td>掉落结算，显示奖励</td><td>回村</td></tr>
+  <tr><td>DEFEAT</td><td>玩家死</td><td>复活流程</td><td>复活完成</td></tr>
+</table>
+
+<p>Player.gd 的攻击和技能只在 <code>BATTLE</code> 状态响应输入。这避免了村庄里乱砍 NPC 的尴尬，也让战斗有明确的"开始"仪式感。</p>
+
+<h3>29.2 场景生命周期</h3>
+
+<pre><code>启动 → 主菜单(MenuHub)
+  ├─ 新游戏 → Village.tscn (PREPARE)
+  └─ 继续 → 读档 → Village.tscn 或存档场景
+
+游戏内：
+  Village(PREPARE) →[start_battle]→ 战斗(BATTLE) →[胜]→ Village(VICTORY结算)
+                                              →[败]→ 复活(DEFEAT→复活对话→PREPARE)
+
+区域切换：Village ↔ Meadow/Ruins (change_scene，autoload保留)</code></pre>
+
+<h3>29.3 暂停系统</h3>
+
+<p>按 ESC 弹暂停菜单（继承 MenuHub）。暂停用 <code>get_tree().paused = true</code>，菜单节点设 <code>process_mode = PROCESS_MODE_WHEN_PAUSED</code>。暂停期间所有 _physics_process 停止，但 UI 可交互。注意：对话期间已经 paused，暂停菜单不应在对话中弹出——用 <code>DialogueManager.is_active()</code> 判断屏蔽。</p>
+
+<h3>29.4 死亡与复活</h3>
+
+<p>Player 的 <code>_handle_death</code> 已实现复活逻辑：第一次死亡触发复活剧情对话，后续死亡静默回村。复活点固定在村舍床位置。HP 恢复满，短暂无敌。这个"死亡不惩罚词场配置"的设计，让玩家敢于尝试 build，契合"努力-奖励"而非"死亡惩罚"的哲学。</p>
+
+<h3>29.5 MenuHub 菜单中枢</h3>
+
+<p><code>MenuHub</code> 是 autoload，管理主菜单/暂停菜单/设置菜单的显隐。所有菜单是它的子 CanvasLayer，通过信号通信。这样菜单逻辑独立于场景，切换场景不丢失菜单状态。</p>
+
+<div class="prompt-box">
+<pre><code>请帮我串起完整游戏流程：
+1. MenuHub实现主菜单(新游戏/继续/设置/退出)，新游戏→Village
+2. 暂停菜单(ESC)，process_mode=WHEN_PAUSED，对话时屏蔽
+3. 设置菜单含音量滑块(存档)和键位显示
+4. GameManager状态机接UI：BATTLE时显示战斗HUD，VICTORY显示结算
+5. 死亡复活流程：第一次触发revive对话，后续静默
+6. 验证：新游戏→战斗→胜利/死亡→回村，全程状态正确
+参考：GameManager.gd State，Player.gd _handle_death</code></pre>
+</div>
+
+<h2 id="m30"><span class="n">三十</span> 性能优化</h2>
+
+<p>2D 横版游戏性能瓶颈通常不在 CPU 而在 draw call 和粒子。当前项目用 ColorRect 占位，draw call 还不是问题，但换成精灵图和粒子特效后必须关注。这一章定义优化策略和 profiling 方法。</p>
+
+<h3>30.1 性能基线</h3>
+
+<p>目标：1280×720 分辨率下稳定 60fps。用 Godot 内置 Monitor 量化：</p>
+
+<pre><code># 调试菜单 → 调试 → 监视器
+关注：FPS / 渲染-2D绘制调用 / 物理对象数 / 节点数</code></pre>
+
+<p>基线测量：当前 Village 场景（全 ColorRect）FPS 应稳定 60，draw call &lt; 50。换精灵图后 draw call 会上升，目标控制在 200 以内。</p>
+
+<h3>30.2 精灵合批</h3>
+
+<p>多个 Sprite2D 用同一纹理时可合批。规范：同类型怪物共用一张精灵图，用 region 切分而非多张独立图。背景层用大图少分块。避免每个瓦片一个 Sprite2D——用 TileMapLayer（第四章）代替，它内部合批。</p>
+
+<h3>30.3 粒子优化</h3>
+
+<table>
+  <tr><th>原则</th><th>做法</th></tr>
+  <tr><td>控制数量</td><td>单场景 GPUParticles2D  emitting 数 &lt; 200</td></tr>
+  <tr><td>复用而非新建</td><td>特效用对象池，命中特效预生成重复利用</td></tr>
+  <tr><td>简化材质</td><td>粒子用纯色纹理，不用复杂 shader</td></tr>
+  <tr><td>视锥剔除</td><td>屏幕外特效及时 free</td></tr>
+</table>
+
+<h3>30.4 对象池</h3>
+
+<p>伤害数字、命中特效这类高频创建销毁的对象，用对象池。预生成 N 个节点隐藏，需要时激活并重定位，用完隐藏。避免 <code>queue_free</code> 的内存抖动。</p>
+
+<pre><code># DamageNumberPool.gd
+var _pool: Array[Label] = []
+func spawn(pos, text) -> Label:
+    for n in _pool:
+        if not n.visible: 
+            n.position = pos; n.text = text; n.visible = true
+            return n
+    # 池满则扩容或复用最旧的</code></pre>
+
+<h3>30.5 物理优化</h3>
+
+<p>碰撞层按用途分（第十六章 GameConstants 已定义）。怪物感知用 Area2D 而非物理查询，减少 physics_process 负担。敌人不在屏幕外时降低 AI 频率（每 0.3s 决策一次而非每帧）。</p>
+
+<div class="prompt-box">
+<pre><code>请帮我做性能优化：
+1. 用监视器测当前Village场景基线(FPS/draw call/节点数)
+2. 换精灵图后对比draw call，超200则合批(同纹理合并)
+3. 伤害数字改用对象池(预生成20个Label复用)
+4. 命中特效对象池，屏幕外自动free
+5. 屏幕外敌人AI降频(0.3s决策)
+6. 验证：战斗满屏特效时FPS稳定60，draw call<200
+参考：第十四章粒子，第十二章伤害数字</code></pre>
+</div>
+
+<h2 id="m31"><span class="n">三十一</span> 打包与导出</h2>
+
+<p>开发到可玩状态后要导出可执行文件。Godot 4.7 的导出流程需先装导出模板，再配置预设。这一章定义导出配置和发布前检查。</p>
+
+<h3>31.1 安装导出模板</h3>
+
+<p>菜单 → 编辑器 → 管理导出模板 → 下载并安装（选 4.7 版本）。模板是 Godot 引擎的可发布版本，没有它无法导出。这是导出唯一的前置依赖。</p>
+
+<h3>31.2 导出预设配置</h3>
+
+<p>项目 → 导出 → 添加预设。PC 首选 Windows Desktop：</p>
+
+<table>
+  <tr><th>选项</th><th>值</th><th>原因</th></tr>
+  <tr><td>导出类型</td><td>Debug 或 Release</td><td>Release 体积小无调试符号</td></tr>
+  <tr><td>资源导出</td><td>导出所有资源</td><td>2D 无需特殊纹理压缩</td></tr>
+  <tr><td>图标</td><td>icon.ico</td><td>任务栏图标</td></tr>
+  <tr><td>自定义文件</td><td>勾选</td><td>含 Godot 运行时，单文件可跑</td></tr>
+</table>
+
+<h3>31.3 发布前清单</h3>
+
+<ul>
+  <li>项目设置 → 应用 → 名称/版本/图标 已填。</li>
+  <li>输入映射全部生效（PC 按键）。</li>
+  <li>所有 <code>res://</code> 引用路径正确，无绝对路径。</li>
+  <li>autoload 列表完整（10 个）。</li>
+  <li>data/ 五张 JSON 全部可解析（headless 验证）。</li>
+  <li>无 print 调试残留（或控制在 DEBUG 宏内）。</li>
+  <li>存档读写正常（user:// 路径）。</li>
+</ul>
+
+<h3>31.4 命令行导出</h3>
+
+<p>CI/CD 或批量导出用命令行，避免开编辑器：</p>
+
+<pre><code>godot --path g:\godot4.7\mirror --export-release "Windows Desktop" g:\godot4.7\build\game.exe</code></pre>
+
+<p>预设名 "Windows Desktop" 必须与导出预设里的名字一致。导出前先 <code>--quit-after 60</code> 跑一遍 headless 确保无运行时错误。</p>
+
+<h3>31.5 多平台考量</h3>
+
+<p>当前 PC 优先。未来移植移动端（memory 提及移动适配）：输入映射替换为触屏，代码逻辑不变（GameConstants 已预留）。移动端导出注意：纹理 &lt; 2048、内存峰值控制、触屏 UI 尺寸放大。</p>
+
+<div class="prompt-box">
+<pre><code>请帮我配置导出：
+1. 安装4.7导出模板(若未装)
+2. 创建Windows Desktop导出预设，配置选项见31.2
+3. 跑发布前清单(31.3)，逐项核对修复
+4. headless --quit-after 60 确认无运行时错误
+5. 命令行导出Release到build/game.exe
+6. 验证：双击exe能启动，主菜单/读档/战斗全程不崩
+参考：project.godot 配置，autoload列表</code></pre>
+</div>
+
+<h2 id="m32"><span class="n">三十二</span> 阶段提示词总表</h2>
+
+<p>把前面各章的自用提示词汇总，方便快速取用。每个提示词可直接复制给我执行，我按规范实现。</p>
+
+<h3>32.1 基础设施阶段</h3>
+
+<div class="prompt-box">
+<pre><code>【阶段1·规范建立】
+请确认并完善项目基础设施：
+1. 检查 GameConstants.gd 常量是否完整(地面线/角色配置/碰撞层/重力)
+2. 检查所有脚本是否引用常量而非硬编码
+3. 检查所有角色是否原点在脚底(position.y=地面线)
+4. 检查 floor_snap_length=8 是否统一设置
+5. 运行两个场景验证无报错
+6. 列出不符合规范的地方并修复</code></pre>
+</div>
+
+<h3>32.2 美术与场景阶段</h3>
+
+<div class="prompt-box">
+<pre><code>【阶段2·美术与瓦片】
+1. 制定精灵图规范(32x48, 关Filter, 命名规范)
+2. 制作32x32瓦片集(草地/泥土/过渡瓦片)
+3. 创建TileMapLayer节点替代大图背景
+4. 配置TileSet碰撞和Terrain自动过渡
+5. 地面线调整为32整数倍(512或544)
+6. 重新铺设Village场景地面
+7. 建筑素材底部统一对齐地面线</code></pre>
+</div>
+
+<h3>32.3 角色与战斗阶段</h3>
+
+<div class="prompt-box">
+<pre><code>【阶段3·角色与战斗】
+1. 创建CharacterBase.gd基类统一角色配置
+2. Player/Companion/Monster继承基类
+3. 实现AnimatedSprite2D+AnimationPlayer动画系统
+4. 攻击用Function Call轨道在判定帧开关hitbox
+5. 实现战斗反馈(命中粒子/伤害数字/闪白/顿帧/震动)
+6. 血条平滑过渡+连击计数
+7. 验证战斗手感</code></pre>
+</div>
+
+<h3>32.4 AI 阶段</h3>
+
+<div class="prompt-box">
+<pre><code>【阶段4·AI系统】
+1. Companion跟随AI(四状态机+传送兜底)
+2. Companion技能AI(决策优先级+冷却+前后摇)
+3. Companion避让走位(检测攻击前摇闪避+保持距离)
+4. Monster状态机(巡逻/追击/攻击/受击/死亡)
+5. 5种怪物类型数据驱动(MonsterData资源)
+6. 感知系统(视野+朝向+射线)
+7. 验证AI行为自然不机械</code></pre>
+</div>
+
+<h3>32.5 表现与交互阶段</h3>
+
+<div class="prompt-box">
+<pre><code>【阶段5·表现与交互】
+1. 2D光照(CanvasModulate+PointLight2D)
+2. 5种粒子预制体(命中/扬尘/落尘/爆发/碎裂)
+3. 斩击特效预制体+Shader闪白
+4. 暴击闪屏+暗角+径向模糊
+5. UI迁移到场景节点(锚点布局+Theme)
+6. 统一交互框架(Interactable+InteractionManager)
+7. 拾取/机关/存档点交互
+8. 验证视觉表现和交互完整</code></pre>
+</div>
+
+<h3>32.6 词系统与内容管线阶段（核心）</h3>
+
+<div class="prompt-box">
+<pre><code>【阶段6·词系统与数据】
+1. 扩充 data/words.json：8方向×3稀有度全覆盖，rare带more+less
+2. 扩充 items.json：六类物品齐全，消耗品含effect，技能词含word_id
+3. 扩充 quests.json：main链+companionship任务，目标用约定前缀
+4. 扩充 dialogues.json：含分支和actions，隐藏信息节点做跳过代价
+5. 扩充 characters.json：各角色基础属性/装备/好感等级
+6. 各触发点接 progress_objective（kill/reach/collect/talk）
+7. headless 验证五张表全部加载，print keys 含新增项
+8. 验证：对话触发动作→对应系统状态正确变化，任务链式接续
+参考：第十六-十八章词系统/数值/数据管线，第二十一-二十五章</code></pre>
+</div>
+
+<h3>32.7 收尾与发布阶段</h3>
+
+<div class="prompt-box">
+<pre><code>【阶段7·收尾发布】
+1. AudioManager音效系统(sfx池+BGM+三总线+音量滑块)
+2. SaveManager存档系统(各autoload get/load_save_data，回村自动存)
+3. MenuHub主菜单/暂停/设置完整流程
+4. 数值平衡审查(满词场极端build无溢出，rare都有more+less)
+5. 风格统一(shader后处理+Theme+调色板)
+6. 性能优化(对象池+合批+屏幕外AI降频，draw call<200)
+7. 发布前清单逐项核对(autoload/路径/JSON解析/无print残留)
+8. 导出Release exe，双击验证全程不崩
+参考：第二十七-三十一章</code></pre>
+</div>
+
+<h2 id="m33"><span class="n">三十三</span> 工具与参考资源</h2>
+
+<h3>33.1 核心工具</h3>
+
+<table>
+  <tr><th>工具</th><th>用途</th><th>获取</th></tr>
+  <tr><td>Godot 4.7</td><td>引擎</td><td>Steam / godotengine.org</td></tr>
+  <tr><td>Aseprite</td><td>像素美术+帧动画</td><td>$19.99 买断 / Steam</td></tr>
+  <tr><td>LDtk</td><td>关卡编辑器（可选）</td><td>免费开源</td></tr>
+  <tr><td>Kenney.nl</td><td>免费游戏素材</td><td>kenney.nl</td></tr>
+  <tr><td>OpenGameArt</td><td>免费素材库</td><td>opengameart.org</td></tr>
+  <tr><td>sfxr / jsfxr</td><td>音效生成</td><td>sfxr.me</td></tr>
+  <tr><td>Audacity</td><td>音频编辑</td><td>免费开源</td></tr>
+</table>
+
+<h3>33.2 学习资源</h3>
+
+<ul>
+  <li><strong>官方文档</strong>：docs.godotengine.org（最权威，按版本查）</li>
+  <li><strong>官方 API</strong>：脚本编辑器内 <span class="kbd">F4</span> 离线查类</li>
+  <li><strong>GDQuest</strong>：YouTube，Godot 教程质量高</li>
+  <li><strong>StayAtHomeDev</strong>：YouTube，2D 动作游戏系列</li>
+  <li><strong>Godot 官方示例</strong>：github.com/godotengine/godot-demo-projects</li>
+  <li><strong>中文社区</strong>：Godot 中文社区、B 站相关 UP 主</li>
+</ul>
+
+<h3>33.3 项目内关键文件速查</h3>
+
+<table>
+  <tr><th>文件</th><th>作用</th></tr>
+  <tr><td><code>GameConstants.gd</code></td><td>所有数值常量，改这里全局生效</td></tr>
+  <tr><td><code>scripts/Player.gd</code></td><td>玩家逻辑+相机控制</td></tr>
+  <tr><td><code>scripts/Companion.gd</code></td><td>同伴 AI</td></tr>
+  <tr><td><code>scripts/Enemy.gd</code></td><td>怪物 AI</td></tr>
+  <tr><td><code>scripts/NPC.gd</code></td><td>NPC 对话</td></tr>
+  <tr><td><code>scripts/DoorTrigger.gd</code></td><td>室内外切换</td></tr>
+  <tr><td><code>scripts/WordSystem.gd</code></td><td>词数据加载与检索</td></tr>
+  <tr><td><code>scripts/WordField.gd</code></td><td>词场 POE 四维度重算</td></tr>
+  <tr><td><code>scripts/DialogueManager.gd</code></td><td>对话节点流+动作总线</td></tr>
+  <tr><td><code>scripts/QuestManager.gd</code></td><td>任务追踪+链式接续</td></tr>
+  <tr><td><code>scripts/InventoryManager.gd</code></td><td>背包+装备+消耗</td></tr>
+  <tr><td><code>scripts/CharacterManager.gd</code></td><td>招募/切换/好感度</td></tr>
+  <tr><td><code>data/words.json</code></td><td>词条数据</td></tr>
+  <tr><td><code>data/items.json</code></td><td>物品数据</td></tr>
+  <tr><td><code>data/quests.json</code></td><td>任务数据</td></tr>
+  <tr><td><code>data/characters.json</code></td><td>角色数据</td></tr>
+  <tr><td><code>data/dialogues.json</code></td><td>对话数据</td></tr>
+  <tr><td><code>developer-protocol.md</code></td><td>导演模式协议（自驱动基础）</td></tr>
+  <tr><td><code>error-prevention.md</code></td><td>四阶段自纠错协议</td></tr>
+  <tr><td><code>scenes/Village.tscn</code></td><td>主场景（枢纽）</td></tr>
+  <tr><td><code>scenes/Main.tscn</code></td><td>测试场景</td></tr>
+  <tr><td><code>Godot基础操作手册.md</code></td><td>编辑器操作速查</td></tr>
+</table>
+
+<h3>33.4 防坑清单</h3>
+
+<div class="callout danger">
+  <div class="t">这些坑已踩过，不要再踩</div>
+  <ul>
+    <li>角色原点必须在脚底，不能在中心——否则物理下落(有重力)与静止(Area2D无重力)视觉错位</li>
+    <li>floor_snap_length 必须设——否则刚好接触地面时 is_on_floor 返回 false</li>
+    <li>相机 offset 不除以 zoom——offset 是屏幕像素，与 zoom 无关</li>
+    <li>CollisionShape2D 不要设 position 偏移——要移就移父节点</li>
+    <li>场景文件节点必须有 parent="."——否则报 does not specify parent</li>
+    <li>4.7 用 TileMapLayer 不是 TileMap——照旧教程会出错</li>
+    <li>改之前先加打印诊断——不要凭感觉调参数</li>
+    <li>碰撞层位掩码：layer=9 = layer1+layer8——不是 layer9</li>
+    <li>词的 stat_id 必须是 WordField.BASE_STATS 已有键——否则修饰静默失效不报错</li>
+    <li>skill_word 物品走 give_skill 动作——InventoryManager 直接转交词场，不入背包格子</li>
+    <li>任务奖励是动作字符串——emit 到总线，不要写专门的奖励发放代码</li>
+    <li>对话期间 get_tree().paused=true——UI 节点必须设 PROCESS_MODE_WHEN_PAUSED 才能响应</li>
+    <li>DialogueUI 默认 MOUSE_FILTER_IGNORE——用 STOP 会吞掉所有鼠标事件导致"卡死"</li>
+    <li>queue_free 是延迟的——先 remove_child 再 free，避免"previously freed"</li>
+    <li>@onready 绑定的节点可能被替换——替换后要更新引用，否则访问已释放对象</li>
+    <li>存档只存 autoload 状态——存场景内节点是反模式，切换场景会销毁</li>
+    <li>改 project.godot 后要在编辑器"重新加载项目"——编辑器会缓存配置</li>
+    <li>编译错误只在编辑器内存里——用户须手动复制报错给我，无法直接读取</li>
+    <li>精灵图每帧脚底必须对齐底边——否则换帧角色上下抖动</li>
+  </ul>
+</div>
+
+<div class="footer-note">
+  本手册随项目推进持续更新。每完成一个系统，在对应章节末尾标注完成日期与踩坑记录。
+</div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,37 @@
+# === Godot 编辑器缓存 (不纳入版本控制) ===
+.godot/
+*.import
+
+# === 系统文件 ===
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# === 编辑器临时文件 ===
+*~
+*.tmp
+*.bak
+*.swp
+
+# === Godot 导出产物 ===
+*.exe
+*.pck
+*.zip
+export_presets.cfg
+
+# === IDE/编辑器 ===
+.vscode/
+.idea/
+*.code-workspace
+
+# === TRAE 工作目录 (AI工具临时文件) ===
+.trae/
+.trae-html-share-packages/
+
+# === 损坏的文件系统条目 (无法删除但git会报错) ===
+mirror/write_test.txt
+
+# === Blender自动备份文件 (超过GitHub 100MB限制) ===
+*.blend1
+*.blend2
+*.blend3

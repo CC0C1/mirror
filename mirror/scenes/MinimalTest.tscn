@@ -1,0 +1,14 @@
+﻿[gd_scene load_steps=3 format=3 uid="uid://b8minimaltest777"]
+
+[ext_resource type="PackedScene" uid="uid://b02n45rvvsfqb" path="res://scenes/主角.tscn" id="1_hero"]
+[ext_resource type="Script" path="res://MinimalTest.gd" id="2_min"]
+
+[node name="MinimalTest" type="Node2D"]
+
+[node name="Hero" parent="." instance=ExtResource("1_hero")]
+position = Vector2(0, 0)
+script = ExtResource("2_min")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(0, -100)
+zoom = Vector2(0.7, 0.7)

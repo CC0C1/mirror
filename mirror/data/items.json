@@ -1,0 +1,77 @@
+{
+  "items": {
+    "shard": {
+      "id": "shard",
+      "name": "残破的镜片",
+      "type": "key_item",
+      "description": "三年前你手中攥着的残破镜片，似乎与'镜渊'有关。",
+      "stackable": false,
+      "max_stack": 1,
+      "icon": " Shard"
+    },
+    "sword": {
+      "id": "sword",
+      "name": "铁剑",
+      "type": "weapon",
+      "slot": "weapon",
+      "description": "勇者留下的铁剑。基础攻击+10。",
+      "stats": {"attack_damage": 10},
+      "stackable": false,
+      "max_stack": 1
+    },
+    "armor_cloth": {
+      "id": "armor_cloth",
+      "name": "布甲",
+      "type": "armor",
+      "slot": "armor",
+      "description": "勇者留下的布甲。基础防御+5。",
+      "stats": {"damage_reduction": 5},
+      "stackable": false,
+      "max_stack": 1
+    },
+    "potion_heal": {
+      "id": "potion_heal",
+      "name": "治疗药水",
+      "type": "consumable",
+      "description": "恢复30点生命值。",
+      "effect": {"heal": 30},
+      "stackable": true,
+      "max_stack": 99
+    },
+    "skill_gale": {
+      "id": "skill_gale",
+      "name": "疾风·初级",
+      "type": "skill_word",
+      "word_id": "swift",
+      "description": "技能词：移动速度+20%（增速方向）。",
+      "stackable": false,
+      "max_stack": 1
+    },
+    "skill_tough": {
+      "id": "skill_tough",
+      "name": "坚韧·初级",
+      "type": "skill_word",
+      "word_id": "iron_wall",
+      "description": "技能词：伤害减免+15%（防御方向）。",
+      "stackable": false,
+      "max_stack": 1
+    },
+    "skill_smash": {
+      "id": "skill_smash",
+      "name": "猛击·初级",
+      "type": "skill_word",
+      "word_id": "sharp_blade",
+      "description": "技能词：攻击+10（攻击方向）。",
+      "stackable": false,
+      "max_stack": 1
+    },
+    "wood_rock": {
+      "id": "wood_rock",
+      "name": "岩木",
+      "type": "material",
+      "description": "基础建材，用于小屋升级。",
+      "stackable": true,
+      "max_stack": 999
+    }
+  }
+}

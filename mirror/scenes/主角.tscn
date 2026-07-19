@@ -1,0 +1,417 @@
+[gd_scene format=3 uid="uid://b02n45rvvsfqb"]
+
+[ext_resource type="Texture2D" uid="uid://daiqas847u2po" path="res://角色/主角/资源 21@4x.png" id="1_x1hai"]
+[ext_resource type="Texture2D" uid="uid://b1ygb7k53lgss" path="res://角色/主角/前披风@4x.png" id="2_jd47x"]
+[ext_resource type="Texture2D" uid="uid://dd38nwljjvyoi" path="res://角色/主角/身体@4x.png" id="2_rlu1k"]
+[ext_resource type="Texture2D" uid="uid://ongauc2co0ma" path="res://角色/主角/后披风@4x.png" id="3_rlu1k"]
+[ext_resource type="Texture2D" uid="uid://br11bva5niqhi" path="res://角色/主角/左大腿@4x.png" id="4_awya0"]
+[ext_resource type="Texture2D" uid="uid://nucok17qtg8i" path="res://角色/主角/尾巴@4x.png" id="4_tail"]
+[ext_resource type="Texture2D" uid="uid://ddd6gwrscnxo4" path="res://角色/主角/左脚@4x.png" id="5_70m0a"]
+[ext_resource type="Texture2D" uid="uid://cm5c0w8uo3ewm" path="res://角色/主角/右大腿@4x.png" id="6_qg4lw"]
+[ext_resource type="Texture2D" uid="uid://b4fydguricn3j" path="res://角色/主角/右脚@4x.png" id="7_l0b75"]
+[ext_resource type="Texture2D" uid="uid://d2frfj342fi6e" path="res://角色/主角/左臂@4x.png" id="9_i6ctk"]
+[ext_resource type="Texture2D" uid="uid://dxs6gjjlll5cd" path="res://角色/主角/左手@4x.png" id="10_el0cj"]
+[ext_resource type="Texture2D" uid="uid://ds3f4s7p564k0" path="res://角色/主角/右臂@4x.png" id="11_3i87u"]
+[ext_resource type="Texture2D" uid="uid://dpdq5cfwtnqdc" path="res://角色/主角/右手@4x.png" id="12_dcf84"]
+[ext_resource type="Texture2D" uid="uid://j0krh77k5lv6" path="res://角色/主角/头@4x.png" id="13_qg4lw"]
+[ext_resource type="Texture2D" uid="uid://datsux77qikl0" path="res://角色/主角/左耳@4x.png" id="14_l0b75"]
+[ext_resource type="Texture2D" uid="uid://d3vtj1d4ism4p" path="res://角色/主角/右耳@4x.png" id="15_el0cj"]
+[ext_resource type="Texture2D" uid="uid://drsky502ovhg8" path="res://角色/主角/左眼@4x.png" id="16_3i87u"]
+[ext_resource type="Texture2D" uid="uid://c7hwp73igsing" path="res://角色/主角/右眼@4x.png" id="17_dcf84"]
+
+[sub_resource type="Animation" id="Animation_i6ctk"]
+resource_name = "idle"
+length = 1.2
+loop_mode = 1
+step = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("容器/Skeleton2D/躯干:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.6, 1.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, -222), Vector2(0, -212.65), Vector2(0, -222)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("容器/Skeleton2D/左手目标:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.6, 1.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(-115, -65), Vector2(-100.94, -55.435), Vector2(-115, -65)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("容器/Skeleton2D/右手目标:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.6, 1.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(147, -80), Vector2(132.31, -74.33), Vector2(147, -80)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("容器/Skeleton2D/左耳:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.6, 1.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(-51, -543), Vector2(-58.005, -543), Vector2(-51, -543)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("容器/Skeleton2D/右耳:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.6, 1.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(93, -539), Vector2(101.925, -539), Vector2(93, -539)]
+}
+
+[sub_resource type="Animation" id="Animation_el0cj"]
+resource_name = "walk"
+step = 0.2
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_el0cj"]
+_data = {
+&"idle": SubResource("Animation_i6ctk"),
+&"walk": SubResource("Animation_el0cj")
+}
+
+[sub_resource type="SkeletonModification2DJiggle" id="Jiggle_Cape"]
+target_nodepath = NodePath("躯干/身体/头/后斗篷")
+
+[sub_resource type="SkeletonModification2DJiggle" id="Jiggle_Tail"]
+target_nodepath = NodePath("躯干/身体/尾巴")
+
+[sub_resource type="SkeletonModification2DTwoBoneIK" id="SkeletonModification2DTwoBoneIK_eou8v"]
+target_nodepath = NodePath("左脚目标")
+joint_one_bone_idx = 2
+joint_one_bone2d_node = NodePath("躯干/身体/左腿")
+joint_two_bone_idx = 3
+joint_two_bone2d_node = NodePath("躯干/身体/左腿/左脚")
+
+[sub_resource type="SkeletonModification2DTwoBoneIK" id="SkeletonModification2DTwoBoneIK_s0lcb"]
+target_nodepath = NodePath("右脚目标")
+joint_one_bone_idx = 4
+joint_one_bone2d_node = NodePath("躯干/身体/右腿")
+joint_two_bone_idx = 5
+joint_two_bone2d_node = NodePath("躯干/身体/右腿/右脚")
+
+[sub_resource type="SkeletonModification2DTwoBoneIK" id="SkeletonModification2DTwoBoneIK_6ae4o"]
+target_nodepath = NodePath("左手目标")
+flip_bend_direction = true
+joint_one_bone_idx = 7
+joint_one_bone2d_node = NodePath("躯干/身体/左臂")
+joint_two_bone_idx = 8
+joint_two_bone2d_node = NodePath("躯干/身体/左臂/左手")
+
+[sub_resource type="SkeletonModification2DTwoBoneIK" id="SkeletonModification2DTwoBoneIK_tgvee"]
+target_nodepath = NodePath("右手目标")
+joint_one_bone_idx = 9
+joint_one_bone2d_node = NodePath("躯干/身体/右臂")
+joint_two_bone_idx = 10
+joint_two_bone2d_node = NodePath("躯干/身体/右臂/右手")
+
+[sub_resource type="SkeletonModification2DLookAt" id="LookAt_EarL"]
+bone_index = 12
+bone2d_node = NodePath("躯干/身体/头/左耳")
+target_nodepath = NodePath("左耳")
+
+[sub_resource type="SkeletonModification2DLookAt" id="LookAt_EarR"]
+bone_index = 13
+bone2d_node = NodePath("躯干/身体/头/右耳")
+target_nodepath = NodePath("右耳")
+
+[sub_resource type="SkeletonModification2DLookAt" id="LookAt_EyeL"]
+bone_index = 14
+bone2d_node = NodePath("躯干/身体/头/左眼")
+target_nodepath = NodePath("左眼")
+
+[sub_resource type="SkeletonModification2DLookAt" id="LookAt_EyeR"]
+bone_index = 15
+bone2d_node = NodePath("躯干/身体/头/右眼")
+target_nodepath = NodePath("右眼")
+
+[sub_resource type="SkeletonModificationStack2D" id="SkeletonModificationStack2D_mwb8w"]
+enabled = true
+modification_count = 10
+modifications/0 = SubResource("Jiggle_Cape")
+modifications/1 = SubResource("Jiggle_Tail")
+modifications/2 = SubResource("SkeletonModification2DTwoBoneIK_eou8v")
+modifications/3 = SubResource("SkeletonModification2DTwoBoneIK_s0lcb")
+modifications/4 = SubResource("SkeletonModification2DTwoBoneIK_6ae4o")
+modifications/5 = SubResource("SkeletonModification2DTwoBoneIK_tgvee")
+modifications/6 = SubResource("LookAt_EarL")
+modifications/7 = SubResource("LookAt_EarR")
+modifications/8 = SubResource("LookAt_EyeL")
+modifications/9 = SubResource("LookAt_EyeR")
+
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=1060204607]
+slide_on_ceiling = false
+metadata/_edit_horizontal_guides_ = [72.0, 181.0, -532.0]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1158092430]
+libraries/ = SubResource("AnimationLibrary_el0cj")
+autoplay = &"idle"
+
+[node name="Camera2D" type="Camera2D" parent="AnimationPlayer" unique_id=1384596357]
+offset = Vector2(0, -380.495)
+zoom = Vector2(0.77, 0.77)
+
+[node name="资源21_4x" type="Sprite2D" parent="." unique_id=1503567432]
+visible = false
+position = Vector2(0, -392)
+texture = ExtResource("1_x1hai")
+metadata/_edit_lock_ = true
+
+[node name="容器" type="Node2D" parent="." unique_id=1715834298]
+
+[node name="Skeleton2D" type="Skeleton2D" parent="容器" unique_id=1017652699]
+position = Vector2(-14, -186)
+modification_stack = SubResource("SkeletonModificationStack2D_mwb8w")
+
+[node name="躯干" type="Bone2D" parent="容器/Skeleton2D" unique_id=1334841555]
+position = Vector2(0, -222)
+
+[node name="身体" type="Bone2D" parent="容器/Skeleton2D/躯干" unique_id=1236011828]
+position = Vector2(0, 170)
+
+[node name="身体_4x" type="Sprite2D" parent="容器/Skeleton2D/躯干/身体" unique_id=1049015762]
+texture = ExtResource("2_rlu1k")
+offset = Vector2(-2.42, -118.34)
+
+[node name="左腿" type="Bone2D" parent="容器/Skeleton2D/躯干/身体" unique_id=895697124]
+position = Vector2(-60, 9)
+metadata/_local_pose_override_enabled_ = true
+
+[node name="左大腿_4x" type="Sprite2D" parent="容器/Skeleton2D/躯干/身体/左腿" unique_id=1514151039]
+texture = ExtResource("4_awya0")
+offset = Vector2(0, 19.225)
+
+[node name="左脚" type="Bone2D" parent="容器/Skeleton2D/躯干/身体/左腿" unique_id=29970802]
+position = Vector2(-7, 54)
+rotation = 1.9024088
+auto_calculate_length_and_angle = false
+length = 126.828
+bone_angle = -1.5
+metadata/_local_pose_override_enabled_ = true
+
+[node name="左脚_4x" type="Sprite2D" parent="容器/Skeleton2D/躯干/身体/左腿/左脚" unique_id=439542202]
+position = Vector2(-53.33725, 10.962097)
+rotation = -1.9024088
+texture = ExtResource("5_70m0a")
+offset = Vector2(-25.025, 112.075)
+
+[node name="右腿" type="Bone2D" parent="容器/Skeleton2D/躯干/身体" unique_id=1647618774]
+position = Vector2(55.39, 0)
+rotation = 0.13377249
+metadata/_local_pose_override_enabled_ = true
+
+[node name="右大腿_4x" type="Sprite2D" parent="容器/Skeleton2D/躯干/身体/右腿" unique_id=1925630218]
+texture = ExtResource("6_qg4lw")
+offset = Vector2(16.18, 23.315)
+
+[node name="右脚" type="Bone2D" parent="容器/Skeleton2D/躯干/身体/右腿" unique_id=1119504109]
+position = Vector2(35, 62)
+rotation = 1.3613569
+auto_calculate_length_and_angle = false
+length = 124.174
+bone_angle = 0.0
+metadata/_local_pose_override_enabled_ = true
+
+[node name="右脚_4x" type="Sprite2D" parent="容器/Skeleton2D/躯干/身体/右腿/右脚" unique_id=808650058]
+position = Vector2(-67.922134, 21.344666)
+rotation = -1.3613569
+texture = ExtResource("7_l0b75")
+offset = Vector2(47.475, 104.885)
+
+[node name="尾巴" type="Bone2D" parent="容器/Skeleton2D/躯干/身体" unique_id=1850236169]
+position = Vector2(-44, -40)
+rotation = 0.7592182
+auto_calculate_length_and_angle = false
+length = 187.0
+bone_angle = 90.0
+
+[node name="尾巴_4x" type="Sprite2D" parent="容器/Skeleton2D/躯干/身体/尾巴" unique_id=1936296846]
+rotation = -0.7592182
+texture = ExtResource("4_tail")
+offset = Vector2(-110.95, 68.695)
+
+[node name="左臂" type="Bone2D" parent="容器/Skeleton2D/躯干/身体" unique_id=158214695]
+position = Vector2(-34, -273)
+metadata/_local_pose_override_enabled_ = true
+
+[node name="左臂_4x" type="Sprite2D" parent="容器/Skeleton2D/躯干/身体/左臂" unique_id=701853966]
+texture = ExtResource("9_i6ctk")
+offset = Vector2(-63.06, 78.64)
+
+[node name="左手" type="Bone2D" parent="容器/Skeleton2D/躯干/身体/左臂" unique_id=985148782]
+position = Vector2(-119, 147)
+rotation = 1.2653637
+auto_calculate_length_and_angle = false
+length = 117.596
+bone_angle = -1.5
+metadata/_local_pose_override_enabled_ = true
+
+[node name="左手_4x" type="Sprite2D" parent="容器/Skeleton2D/躯干/身体/左臂/左手" unique_id=1364458892]
+position = Vector2(-104.412964, -157.69693)
+rotation = -1.2653637
+texture = ExtResource("10_el0cj")
+offset = Vector2(-99.205, 195.795)
+
+[node name="右臂" type="Bone2D" parent="容器/Skeleton2D/躯干/身体" unique_id=1146667776]
+position = Vector2(58, -291)
+metadata/_local_pose_override_enabled_ = true
+
+[node name="右臂_4x" type="Sprite2D" parent="容器/Skeleton2D/躯干/身体/右臂" unique_id=1902659048]
+texture = ExtResource("11_3i87u")
+offset = Vector2(23.215, 83.45)
+
+[node name="右手" type="Bone2D" parent="容器/Skeleton2D/躯干/身体/右臂" unique_id=1994775904]
+position = Vector2(47.000008, 158)
+rotation = 1.2304571
+auto_calculate_length_and_angle = false
+length = 117.596
+bone_angle = -1.5
+metadata/_local_pose_override_enabled_ = true
+
+[node name="右手_4x" type="Sprite2D" parent="容器/Skeleton2D/躯干/身体/右臂/右手" unique_id=823527283]
+position = Vector2(-164.62738, -8.437393)
+rotation = -1.2304571
+texture = ExtResource("12_dcf84")
+offset = Vector2(72.41, 208.475)
+
+[node name="头" type="Bone2D" parent="容器/Skeleton2D/躯干/身体" unique_id=1684541055]
+position = Vector2(14, -283)
+
+[node name="头_4x" type="Sprite2D" parent="容器/Skeleton2D/躯干/身体/头" unique_id=289606270]
+texture = ExtResource("13_qg4lw")
+offset = Vector2(-13.23, -101.21)
+
+[node name="左耳" type="Bone2D" parent="容器/Skeleton2D/躯干/身体/头" unique_id=939950052]
+position = Vector2(-63, -160)
+rotation = -2.6790805
+auto_calculate_length_and_angle = false
+length = 44.041
+bone_angle = 61.499985
+metadata/_local_pose_override_enabled_ = true
+
+[node name="左耳_4x" type="Sprite2D" parent="容器/Skeleton2D/躯干/身体/头/左耳" unique_id=1747280443]
+rotation = 2.6790805
+texture = ExtResource("14_l0b75")
+offset = Vector2(0.69, -11.6)
+
+[node name="右耳" type="Bone2D" parent="容器/Skeleton2D/躯干/身体/头" unique_id=109681662]
+position = Vector2(66, -165)
+rotation = 1.1519173
+auto_calculate_length_and_angle = false
+length = 35.456
+bone_angle = -137.0
+metadata/_local_pose_override_enabled_ = true
+
+[node name="右耳_4x" type="Sprite2D" parent="容器/Skeleton2D/躯干/身体/头/右耳" unique_id=1095951209]
+position = Vector2(-0.86, 0)
+rotation = -1.1170107
+texture = ExtResource("15_el0cj")
+offset = Vector2(-3.68, -10.49)
+
+[node name="左眼" type="Bone2D" parent="容器/Skeleton2D/躯干/身体/头" unique_id=1884363636]
+position = Vector2(-18.999998, -95)
+rotation = 2.0071287
+auto_calculate_length_and_angle = false
+length = 35.0
+bone_angle = 61.499985
+metadata/_local_pose_override_enabled_ = true
+
+[node name="左眼_4x" type="Sprite2D" parent="容器/Skeleton2D/躯干/身体/头/左眼" unique_id=867169562]
+rotation = -2.0071287
+texture = ExtResource("16_3i87u")
+
+[node name="右眼" type="Bone2D" parent="容器/Skeleton2D/躯干/身体/头" unique_id=841619395]
+position = Vector2(63, -97)
+rotation = 2.0071287
+auto_calculate_length_and_angle = false
+length = 35.0
+bone_angle = 61.499985
+metadata/_local_pose_override_enabled_ = true
+
+[node name="右眼_4x" type="Sprite2D" parent="容器/Skeleton2D/躯干/身体/头/右眼" unique_id=1596156743]
+rotation = -2.0071287
+texture = ExtResource("17_dcf84")
+
+[node name="后斗篷" type="Bone2D" parent="容器/Skeleton2D/躯干/身体/头" unique_id=1058846274]
+position = Vector2(-14, -13)
+auto_calculate_length_and_angle = false
+length = 55.0
+bone_angle = 90.0
+
+[node name="后披风_4x" type="Sprite2D" parent="容器/Skeleton2D/躯干/身体/头/后斗篷" unique_id=1732235473]
+z_index = -1
+texture = ExtResource("3_rlu1k")
+offset = Vector2(29.71, 211.635)
+
+[node name="前斗篷" type="Bone2D" parent="容器/Skeleton2D/躯干/身体/头/后斗篷" unique_id=322913489]
+position = Vector2(6, 53)
+auto_calculate_length_and_angle = false
+length = 100.0
+bone_angle = 90.0
+
+[node name="前披风_4x" type="Sprite2D" parent="容器/Skeleton2D/躯干/身体/头/后斗篷/前斗篷" unique_id=368132693]
+z_index = 1
+position = Vector2(0.02, 0.21)
+texture = ExtResource("2_jd47x")
+offset = Vector2(9.595, 16.375)
+
+[node name="左脚目标" type="Marker2D" parent="容器/Skeleton2D" unique_id=941322995]
+position = Vector2(-105, 132)
+
+[node name="右脚目标" type="Marker2D" parent="容器/Skeleton2D" unique_id=1434526971]
+position = Vector2(99.65, 137)
+
+[node name="左手目标" type="Marker2D" parent="容器/Skeleton2D" unique_id=722513627]
+position = Vector2(-115, -65)
+
+[node name="右手目标" type="Marker2D" parent="容器/Skeleton2D" unique_id=1698261830]
+position = Vector2(147, -80)
+
+[node name="尾巴目标" type="Marker2D" parent="容器/Skeleton2D" unique_id=763502986]
+position = Vector2(-288.99997, 6)
+
+[node name="头" type="Marker2D" parent="容器/Skeleton2D" unique_id=544182630]
+position = Vector2(18.86, -345.575)
+
+[node name="左耳" type="Marker2D" parent="容器/Skeleton2D" unique_id=605571091]
+position = Vector2(-51, -543)
+
+[node name="右耳" type="Marker2D" parent="容器/Skeleton2D" unique_id=43415072]
+position = Vector2(93, -539)
+
+[node name="左眼" type="Marker2D" parent="容器/Skeleton2D" unique_id=926177535]
+position = Vector2(-60, -433)
+
+[node name="右眼" type="Marker2D" parent="容器/Skeleton2D" unique_id=476229940]
+position = Vector2(25, -433)
+
+[node name="前披风" type="Marker2D" parent="容器/Skeleton2D" unique_id=1843466166]
+position = Vector2(308.86, -25.575012)
+
+[node name="后披风" type="Marker2D" parent="容器/Skeleton2D" unique_id=1344972511]
+position = Vector2(244.86, -283.57495)
